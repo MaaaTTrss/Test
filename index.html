@@ -201,13 +201,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 {
 // ===== Gewinne & Bilder (echte Fotos einfach in img/ ablegen und hier eintragen) =====
 const P = {
-  leggings: { name: "Teveo Leggings", img: "img/leggings.svg", col: "#e5498f" },
+  schwarz:  { name: "Teveo Wide Leg Jogger Leo Schwarz", img: "img/leggings-schwarz.jpg", col: "#e5498f" },
+  cream:    { name: "Teveo Wide Leg Jogger Leo Cream", img: "img/leggings-cream.jpg", col: "#8a4fd6" },
   car:      { name: "F1-Ausstellung München", img: "img/car.svg", col: "#2f6fd6" },
   star:     { name: "Stern", img: "img/star.svg", col: "#ffc83d" }
 };
-const JACKPOT = { name: "AirPods 5", img: "img/airpods.svg" };
+const JACKPOT = { name: "AirPods 5", img: "img/airpods5.jpg" };
 const MESSAGE = "Frohe Weihnachten, Leonie!\nDein Hauptgewinn liegt unterm Baum.";
-const WHEEL = ["leggings", "car", "star", "leggings", "car", "star"];
+const WHEEL = ["schwarz", "car", "star", "cream", "car", "star"];
 // Wo das Rad bei Dreh 1, 2, 3 stehen bleibt (Index in WHEEL) und wie knapp (0.5 = Mitte, 0.9 = gerade so)
 const PLAN = [[2, 0.5], [5, 0.82], [2, 0.93]];
 // ===================================================================================
@@ -227,11 +228,11 @@ function draw() {
   const defs = el("defs", {}, g);
   WHEEL.forEach((k, i) => {
     el("path", { d: slice(91, i), fill: P[k].col, stroke: "#fff8e6", "stroke-width": 1.6 }, g);
-    const t = el("g", { transform: `rotate(${i * S + S / 2}) translate(0 -58)` }, g);
+    const t = el("g", { transform: `rotate(${i * S + S / 2}) translate(0 -57)` }, g);
     if (k === "star") { el("image", { href: P[k].img, x: -24, y: -24, width: 48, height: 48 }, t); return; }
-    el("clipPath", { id: "c" + i }, defs).appendChild(el("circle", { r: 21 }));
-    el("circle", { r: 23.5, fill: "#fff", stroke: "#0002", "stroke-width": 1 }, t);
-    el("image", { href: P[k].img, x: -21, y: -21, width: 42, height: 42, "clip-path": `url(#c${i})`, preserveAspectRatio: "xMidYMid slice" }, t);
+    el("clipPath", { id: "c" + i }, defs).appendChild(el("circle", { r: 26 }));
+    el("circle", { r: 28.5, fill: "#fff", stroke: "#0002", "stroke-width": 1 }, t);
+    el("image", { href: P[k].img, x: -26, y: -26, width: 52, height: 52, "clip-path": `url(#c${i})`, preserveAspectRatio: "xMidYMid slice" }, t);
   });
   const b = el("g", { id: "bulbs" }, g);
   for (let i = 0; i < 18; i++) { const [x, y] = pt(97.5, i * 20); el("circle", { class: "bulb", cx: x, cy: y, r: 2.7 }, b); }
