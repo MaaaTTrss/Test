@@ -272,7 +272,7 @@ function spin() {
   const [tgt, frac] = PLAN[stars];
   const a = (tgt + frac) * S, want = (360 - a) % 360, cur = ((rot % 360) + 360) % 360;
   const delta = ((want - cur) + 360) % 360 + 360 * (reduced ? 2 : 6 + stars);
-  const from = rot, dur = reduced ? 2500 : [6000, 7200, 9000][stars], t0 = performance.now();
+  const from = rot, dur = (reduced ? 2500 : [6000, 7200, 9000][stars]) / (location.hash === "#schnell" ? 4 : 1), t0 = performance.now();
   let last = segAt(rot);
   const ease = t => 1 - Math.pow(1 - t, stars === 2 ? 5 : 4);
   (function frame(now) {
