@@ -24,7 +24,10 @@ body{background:radial-gradient(circle at 30% 20%,#4a8f55,var(--bg) 60%,#1f4a28)
 .flat #status{height:26px;padding:0 14px;font-size:13px}.flat #home{height:0}
 #island{position:absolute;z-index:2;top:11px;left:50%;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000;pointer-events:none}
 #bar{position:absolute;z-index:2;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#0009;pointer-events:none}
-.flat #island,.flat #bar{display:none}.flat{border-radius:36px!important}.flat #screen{border-radius:22px}
+.flat #island,.flat #bar{display:none}
+.land #status{display:none}.land #screen{padding:0 59px 21px;background:#7cc843}.land #home{display:none}
+.land #island{top:50%;left:11px;transform:translateY(-50%);width:34px;height:120px}
+.land.flat #screen{padding:0 0 0}.flat{border-radius:36px!important}.flat #screen{border-radius:22px}
 aside{flex:0 1 320px;background:var(--panel);border:5px solid var(--wood);border-radius:22px;padding:18px;box-shadow:0 8px 0 var(--wood),0 18px 30px #0005}
 h1{margin:0 0 4px;font:400 30px/1.05 "Lilita One",system-ui,sans-serif;color:#c8352f}
 p{margin:0 0 12px}
@@ -40,7 +43,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #2f8fe0;outline-offs
 #qr svg{width:170px;height:170px;display:block}
 small{display:block;font-size:13px;color:#7a5a3a;margin-top:6px;overflow-wrap:anywhere}
 #size{font-weight:800;color:#2c7d17}
-@media(max-width:760px){body{flex-direction:column-reverse;flex-wrap:nowrap}#stage{height:auto;min-height:0;width:100%}aside{width:100%;flex:none}}
+@media(max-width:900px){body{flex-direction:column-reverse;flex-wrap:nowrap}#stage{height:auto;min-height:0;width:100%}aside{width:100%;flex:none}}
 </style>
 </head>
 <body>
@@ -54,6 +57,7 @@ small{display:block;font-size:13px;color:#7a5a3a;margin-top:6px;overflow-wrap:an
   <div class="btns">
     <button id="reload" type="button">Neu starten</button>
     <button id="fast" type="button" class="alt" aria-pressed="false">Schnell-Modus</button>
+    <button id="rot" type="button" class="alt" aria-pressed="false" style="grid-column:1/-1">Quermodus</button>
   </div>
   <small>Schnell-Modus: Das Rad dreht 4x so schnell, damit du den Ablauf bis zum Jackpot fix durchtesten kannst.</small>
   <label>Auf deinem echten Handy öffnen</label>
@@ -63,6 +67,8 @@ small{display:block;font-size:13px;color:#7a5a3a;margin-top:6px;overflow-wrap:an
 <script>
 {
 const DEV = [
+  { n: "iPhone 17", w: 402, h: 874, notch: true },
+  { n: "iPhone 17 Pro Max", w: 440, h: 956, notch: true },
   { n: "iPhone 15 / 16", w: 393, h: 852, notch: true },
   { n: "iPhone 15 Pro Max", w: 430, h: 932, notch: true },
   { n: "iPhone SE", w: 375, h: 667, notch: false },
@@ -70,27 +76,30 @@ const DEV = [
   { n: "Google Pixel 8", w: 412, h: 915, notch: false }
 ];
 const $ = id => document.getElementById(id);
-let fast = false, dev = DEV[0];
-try { const i = +localStorage.getItem("handytest-dev"); if (DEV[i]) dev = DEV[i]; } catch (e) {}
+let fast = false, land = true, dev = DEV[0];
+try { const v = localStorage.getItem("handytest-dev2"); if (v !== null && DEV[+v]) dev = DEV[+v]; } catch (e) {}
 $("dev").innerHTML = DEV.map((d, i) => `<option value="${i}">${d.n}</option>`).join("");
 $("dev").value = DEV.indexOf(dev);
 
 function fit() {
   const ph = $("phone"), sc = $("screen");
-  sc.style.width = dev.w + "px"; sc.style.height = dev.h + "px";
-  ph.classList.toggle("flat", !dev.notch);
-  const st = $("stage"), small = innerWidth <= 760;
+  const W = land ? dev.h : dev.w, H = land ? dev.w : dev.h;
+  sc.style.width = W + "px"; sc.style.height = H + "px";
+  ph.classList.toggle("flat", !dev.notch); ph.classList.toggle("land", land);
+  const st = $("stage"), small = innerWidth <= 900;
   const availH = small ? innerHeight * 0.8 : st.clientHeight, availW = small ? innerWidth - 40 : st.clientWidth;
-  const s = Math.min(1, availH / (dev.h + 28), availW / (dev.w + 28));
+  const s = Math.min(1, availH / (H + 28), availW / (W + 28));
   ph.style.transform = `scale(${s})`;
-  st.style.height = small ? (dev.h + 28) * s + "px" : "";
-  ph.style.margin = small ? `${-(dev.h + 28) * (1 - s) / 2}px ${-(dev.w + 28) * (1 - s) / 2}px` : "";
-  $("size").textContent = `${dev.w} × ${dev.h} Punkte, angezeigt bei ${Math.round(s * 100)} %`;
+  st.style.height = small ? (H + 28) * s + "px" : "";
+  ph.style.margin = small ? `${-(H + 28) * (1 - s) / 2}px ${-(W + 28) * (1 - s) / 2}px` : "";
+  $("size").textContent = `${W} × ${H} Punkte, angezeigt bei ${Math.round(s * 100)} %`;
 }
 function load() { $("app").src = "app/index.html?t=" + Date.now() + (fast ? "#schnell" : ""); }
 
-$("dev").addEventListener("change", e => { dev = DEV[+e.target.value]; try { localStorage.setItem("handytest-dev", e.target.value); } catch (er) {} fit(); load(); });
+$("dev").addEventListener("change", e => { dev = DEV[+e.target.value]; try { localStorage.setItem("handytest-dev2", e.target.value); } catch (er) {} fit(); load(); });
 $("reload").addEventListener("click", () => load());
+$("rot").addEventListener("click", () => { land = !land; $("rot").setAttribute("aria-pressed", land); $("rot").textContent = land ? "Hochformat" : "Quermodus"; fit(); });
+$("rot").setAttribute("aria-pressed", land); $("rot").textContent = "Hochformat";
 $("fast").addEventListener("click", () => { fast = !fast; $("fast").setAttribute("aria-pressed", fast); load(); });
 addEventListener("resize", fit);
 fit();
