@@ -30,7 +30,7 @@ body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;
 #snow{z-index:3}#fx{z-index:60}
 #cart{position:absolute;width:380px;height:330px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 14px 6px #0003)}
 #cart svg{width:100%;height:100%;display:block;overflow:visible}
-#cwheel{transform-origin:236px 118px;transform-box:view-box;animation:spinIdle 16s linear infinite}
+#cwheel{transform-origin:296px 112px;transform-box:view-box;animation:spinIdle 16s linear infinite}
 @keyframes spinIdle{to{transform:rotate(360deg)}}
 .lamp{animation:lamp 1s steps(2) infinite}.lamp.b{animation-delay:.5s}
 @keyframes lamp{50%{fill:#fff3b0}}
@@ -117,27 +117,54 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     <svg id="world" aria-hidden="true"></svg>
     <button id="cart" type="button" aria-label="Glücksrad öffnen">
       <svg viewBox="0 0 380 330">
-        <ellipse cx="190" cy="300" rx="170" ry="26" fill="#0002"/>
-        <rect x="226" y="196" width="20" height="70" fill="#7a4a24"/>
+        <ellipse cx="196" cy="282" rx="178" ry="28" fill="#0003"/>
+        <!-- hintere Räder -->
+        <circle cx="76" cy="244" r="25" fill="#2a2a30"/><circle cx="196" cy="244" r="25" fill="#2a2a30"/><circle cx="342" cy="252" r="20" fill="#2a2a30"/>
+        <!-- Anhänger -->
+        <path d="M206 236 H240" stroke="#3b3f46" stroke-width="8" stroke-linecap="round"/>
+        <path d="M232 214 L250 202 H372 L354 214Z" fill="#5fd0bd" stroke="#13564d" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M232 214 H354 V244 H232Z" fill="#2aa391" stroke="#13564d" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M354 214 L372 202 V232 L354 244Z" fill="#1d7f72" stroke="#13564d" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M240 226 H346" stroke="#f4efe2" stroke-width="5"/>
+        <circle cx="244" cy="236" r="3" fill="#ffd23f"/><circle cx="342" cy="236" r="3" fill="#ffd23f"/>
+        <path d="M268 176 L278 208 H314 L324 176" fill="#1d7f72" stroke="#13564d" stroke-width="4" stroke-linejoin="round"/>
         <g id="cwheel">
-          <circle cx="236" cy="118" r="104" fill="#6e3d18"/><circle cx="236" cy="118" r="98" fill="#fff"/>
+          <circle cx="296" cy="112" r="94" fill="#13564d"/><circle cx="296" cy="112" r="88" fill="#f4efe2"/>
           <g id="cseg"></g>
-          <circle cx="236" cy="118" r="34" fill="#2f6fd6" stroke="#1b4a9a" stroke-width="6"/><circle cx="236" cy="118" r="20" fill="#8cc3ff"/>
+          <circle cx="296" cy="112" r="30" fill="#2f6fd6" stroke="#1b4a9a" stroke-width="6"/><circle cx="296" cy="112" r="17" fill="#8cc3ff"/><circle cx="290" cy="106" r="5" fill="#fff9"/>
         </g>
-        <path d="M150 40 Q236 -10 322 40" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
-        <circle class="lamp" cx="160" cy="36" r="10" fill="#ff9a2a"/><circle class="lamp b" cx="200" cy="18" r="10" fill="#ff9a2a"/><circle class="lamp" cx="272" cy="18" r="10" fill="#ff9a2a"/><circle class="lamp b" cx="312" cy="36" r="10" fill="#ff9a2a"/>
-        <path d="M224 4 H248 L236 44Z" fill="#ffc83d" stroke="#a35a00" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M150 240 H330 L316 286 H164Z" fill="#e0393e" stroke="#8e2226" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M160 254 H322" stroke="#ffd23f" stroke-width="6"/>
-        <circle cx="290" cy="292" r="24" fill="#333"/><circle cx="290" cy="292" r="11" fill="#ddd"/>
-        <path d="M150 270 H110" stroke="#5a3a1a" stroke-width="8" stroke-linecap="round"/>
-        <path d="M8 232 Q8 200 34 196 H70 V150 Q70 136 84 136 H122 Q136 136 136 150 V280 H8Z" fill="#e0393e" stroke="#8e2226" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M82 148 H124 V196 H82Z" fill="#cdeefc" stroke="#8e2226" stroke-width="4"/>
-        <path d="M64 128 H142 Q146 128 146 134 V140 H60 V134 Q60 128 64 128Z" fill="#fff8e6" stroke="#8e2226" stroke-width="4"/>
-        <path d="M8 232 H136" stroke="#ffd23f" stroke-width="6"/>
-        <rect x="0" y="252" width="20" height="12" rx="4" fill="#ffd23f"/>
-        <circle cx="40" cy="286" r="26" fill="#333"/><circle cx="40" cy="286" r="12" fill="#ddd"/>
-        <circle cx="112" cy="286" r="26" fill="#333"/><circle cx="112" cy="286" r="12" fill="#ddd"/>
+        <circle class="lamp" cx="232" cy="38" r="9" fill="#ff9a2a" stroke="#a35a00" stroke-width="2"/><circle class="lamp b" cx="262" cy="20" r="9" fill="#ff9a2a" stroke="#a35a00" stroke-width="2"/><circle class="lamp" cx="330" cy="20" r="9" fill="#ff9a2a" stroke="#a35a00" stroke-width="2"/><circle class="lamp b" cx="360" cy="38" r="9" fill="#ff9a2a" stroke="#a35a00" stroke-width="2"/>
+        <path d="M284 2 H308 L296 36Z" fill="#e0393e" stroke="#7a1418" stroke-width="4" stroke-linejoin="round"/><circle cx="296" cy="10" r="4" fill="#ffd23f"/>
+        <circle cx="330" cy="256" r="20" fill="#2a2a30"/><circle cx="330" cy="256" r="12" fill="#f4efe2"/><circle cx="330" cy="256" r="6" fill="#9aa1a8"/>
+        <!-- Laster: Ladefläche mit Plane -->
+        <path d="M142 148 L160 136 H232 L214 148Z" fill="#ffe680" stroke="#9a7300" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M142 148 H214 V206 H142Z" fill="#ffd23f" stroke="#9a7300" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M214 148 L232 136 V194 L214 206Z" fill="#e8b51f" stroke="#9a7300" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M160 148 V206 M178 148 V206 M196 148 V206" stroke="#e8b51f" stroke-width="3"/>
+        <path d="M140 176 Q160 186 178 176 Q196 186 216 176" fill="none" stroke="#13564d" stroke-width="5"/>
+        <!-- Fahrgestell -->
+        <path d="M20 200 H214 V228 H20Z" fill="#2aa391" stroke="#13564d" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M214 200 L232 188 V216 L214 228Z" fill="#1d7f72" stroke="#13564d" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M24 212 H210" stroke="#f4efe2" stroke-width="4"/>
+        <!-- Kabine -->
+        <path d="M84 98 L100 88 H152 L140 98Z" fill="#1d7f72" stroke="#13564d" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M84 98 H140 V202 H84Z" fill="#2aa391" stroke="#13564d" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M140 98 L152 88 V194 L140 202Z" fill="#1d7f72" stroke="#13564d" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M94 110 H130 V146 H94Z" fill="#cdeefc" stroke="#f4efe2" stroke-width="5" stroke-linejoin="round"/><path d="M100 140 L122 114" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        <rect x="120" y="160" width="12" height="4" rx="2" fill="#f4efe2"/>
+        <rect x="104" y="70" width="8" height="22" fill="#3b3f46"/><rect x="101" y="66" width="14" height="6" rx="2" fill="#3b3f46"/>
+        <!-- Motorhaube -->
+        <path d="M22 146 Q22 132 36 132 H84 V202 H22Z" fill="#2aa391" stroke="#13564d" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M30 150 H76 M30 162 H76 M30 174 H76" stroke="#1d7f72" stroke-width="3"/>
+        <rect x="8" y="136" width="16" height="62" rx="4" fill="#f4efe2" stroke="#8a8f99" stroke-width="3"/>
+        <path d="M12 144 V190 M16 144 V190 M20 144 V190" stroke="#b9bec6" stroke-width="2"/>
+        <circle cx="14" cy="124" r="11" fill="#ffe27a" stroke="#8a8f99" stroke-width="4"/><circle cx="11" cy="121" r="3.5" fill="#fff"/>
+        <rect x="2" y="204" width="34" height="9" rx="4" fill="#f4efe2" stroke="#8a8f99" stroke-width="2"/>
+        <!-- Kotflügel + vordere Räder -->
+        <path d="M24 230 Q24 196 58 196 Q92 196 92 230" fill="#f4efe2" stroke="#8a8f99" stroke-width="3"/>
+        <path d="M144 230 Q144 196 178 196 Q212 196 212 230" fill="#f4efe2" stroke="#8a8f99" stroke-width="3"/>
+        <circle cx="58" cy="248" r="27" fill="#2a2a30"/><circle cx="58" cy="248" r="17" fill="#f4efe2"/><circle cx="58" cy="248" r="9" fill="#9aa1a8"/><circle cx="58" cy="248" r="3" fill="#555"/>
+        <circle cx="178" cy="248" r="27" fill="#2a2a30"/><circle cx="178" cy="248" r="17" fill="#f4efe2"/><circle cx="178" cy="248" r="9" fill="#9aa1a8"/><circle cx="178" cy="248" r="3" fill="#555"/>
       </svg>
     </button>
     <svg id="arrow1" viewBox="0 0 220 300" aria-hidden="true">
@@ -230,7 +257,7 @@ const P = {
   star:    { name: "Stern", img: "img/star.svg" },
   schwarz: { name: "Teveo Jogger Leo Schwarz", img: "img/leggings-schwarz.jpg", photo: true },
   cream:   { name: "Teveo Jogger Leo Cream", img: "img/leggings-cream.jpg", photo: true },
-  f1:      { name: "F1-Ausstellung München", img: "img/f1.svg", disc: true },
+  f1:      { name: "F1-Ausstellung München", img: "img/f1-ausstellung.jpg", photo: true },
   kino:    { name: "Kinoabend", img: "img/kino.svg" },
   kuss:    { name: "Kuss", img: "img/kuss.svg" },
   frueh:   { name: "Frühstück ans Bett", img: "img/fruehstueck.svg" },
@@ -413,8 +440,8 @@ const CART = iso(17.2, 14.6);
 function placeCart() {
   const mx = CART[0] - VB.x, my = CART[1] - VB.y;
   $("cart").style.left = (mx - 190) + "px"; $("cart").style.top = (my - 310) + "px";
-  $("arrow1").style.left = (mx + 46 - 110) + "px"; $("arrow1").style.top = (my - 310 - 270) + "px";
-  $("cseg").innerHTML = WHEEL.map((k, i) => `<path d="${slice(98, i, 236, 118)}" fill="${segCol(i)}" stroke="#fff" stroke-width="2"/>`).join("");
+  $("arrow1").style.left = (mx + 106 - 110) + "px"; $("arrow1").style.top = (my - 310 - 270) + "px";
+  $("cseg").innerHTML = WHEEL.map((k, i) => `<path d="${slice(88, i, 296, 112)}" fill="${segCol(i)}" stroke="#fff" stroke-width="2"/>`).join("");
 }
 
 // ---------- Kamera: ziehen + zoomen ----------
