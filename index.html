@@ -25,6 +25,8 @@ body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;
 @keyframes bob2{to{transform:translate(5px,-2px)}}
 #world .wag{transform-box:fill-box;transform-origin:100% 100%;animation:wag .35s ease-in-out infinite alternate}
 @keyframes wag{to{transform:rotate(-25deg)}}
+#world .paddle{transform-box:fill-box;transform-origin:center;animation:spinIdle 5s linear infinite}
+#world .spray{animation:glow 1.2s ease-in-out infinite alternate}
 #world .glow{animation:glow 2s ease-in-out infinite alternate}@keyframes glow{to{opacity:.6}}
 #snow,#fx{position:fixed;inset:0;pointer-events:none}
 #snow{z-index:3}#fx{z-index:60}
@@ -39,7 +41,9 @@ body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;
 .hud{position:fixed;z-index:10;top:max(8px,env(safe-area-inset-top));display:flex;align-items:center;gap:8px;pointer-events:none}
 #hl{left:max(8px,env(safe-area-inset-left))}#hr{right:max(8px,env(safe-area-inset-right))}
 .ava{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd1e4,#e5498f);border:4px solid #fff;box-shadow:0 3px 0 #0003,0 0 0 2px #b8336f;display:grid;place-items:center;flex:none}
-.ava svg{width:26px;height:26px}
+.ava>svg{width:26px;height:26px}
+.ava{position:relative}.lvl{position:absolute;right:-14px;bottom:-12px;width:34px;height:34px}.lvl svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 0 #0004)}.lvl b{position:absolute;inset:0;display:grid;place-items:center;padding-top:3px;font:400 13px/1 "Lilita One",sans-serif;color:#fff;text-shadow:0 1px 0 #1b4a9a}
+.plate{margin-left:6px}
 .plate{font:400 20px/1 "Lilita One",system-ui,sans-serif;color:var(--ink);background:linear-gradient(#fff3d6,#f3d9a4);border:3px solid #b8834a;border-radius:12px;padding:6px 14px 7px;box-shadow:0 3px 0 #8a5a2b}
 .pill{display:flex;align-items:center;gap:6px;font:400 18px/1 "Lilita One",system-ui,sans-serif;color:#fff;text-shadow:0 2px 0 #0006;background:#0005;border:2px solid #fff8;border-radius:20px;padding:4px 12px 4px 4px}
 .pill svg{width:26px;height:26px;flex:none}
@@ -168,15 +172,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
       </svg>
     </button>
     <svg id="arrow1" viewBox="0 0 220 300" aria-hidden="true">
-      <path d="M62 10 H158 V170 H210 L110 290 L10 170 H62Z" fill="#ff8a00" stroke="#7a2e00" stroke-width="12" stroke-linejoin="round"/>
-      <path d="M80 26 V176" stroke="#ffd08a" stroke-width="14" stroke-linecap="round"/>
+      <path d="M62 10 H158 V170 H210 L110 290 L10 170 H62Z" fill="#ffd21f" stroke="#6b3d00" stroke-width="12" stroke-linejoin="round"/>
+      <path d="M80 26 V176" stroke="#fff6b8" stroke-width="14" stroke-linecap="round"/>
     </svg>
   </div>
 </div>
 <canvas id="snow"></canvas>
 
 <div class="hud" id="hl">
-  <div class="ava"><svg viewBox="0 0 100 100"><path d="M50 88 C20 66 8 50 8 33 C8 20 18 10 30 10 C40 10 46 16 50 24 C54 16 60 10 70 10 C82 10 92 20 92 33 C92 50 80 66 50 88Z" fill="#fff"/></svg></div>
+  <div class="ava"><div class="lvl"><svg viewBox="0 0 40 40"><path d="M20 2 L25.3 13.4 L37.8 14.6 L28.4 23 L31 35.4 L20 29 L9 35.4 L11.6 23 L2.2 14.6 L14.7 13.4Z" fill="#3d9be0" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><b>74</b></div><svg viewBox="0 0 100 100"><path d="M50 88 C20 66 8 50 8 33 C8 20 18 10 30 10 C40 10 46 16 50 24 C54 16 60 10 70 10 C82 10 92 20 92 33 C92 50 80 66 50 88Z" fill="#fff"/></svg></div>
   <div class="plate">Farmazie</div>
 </div>
 <div class="hud" id="hr">
@@ -210,7 +214,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
         <div><i>★</i><span>Nochmal drehen</span></div>
       </div>
       <div style="position:relative">
-        <div id="arrow2"><svg viewBox="0 0 220 300"><path d="M62 10 H158 V170 H210 L110 290 L10 170 H62Z" fill="#ff8a00" stroke="#7a2e00" stroke-width="14" stroke-linejoin="round"/><path d="M80 26 V176" stroke="#ffd08a" stroke-width="14" stroke-linecap="round"/></svg></div>
+        <div id="arrow2"><svg viewBox="0 0 220 300"><path d="M62 10 H158 V170 H210 L110 290 L10 170 H62Z" fill="#ffd21f" stroke="#6b3d00" stroke-width="14" stroke-linejoin="round"/><path d="M80 26 V176" stroke="#fff6b8" stroke-width="14" stroke-linecap="round"/></svg></div>
         <button id="spin" type="button">Drehen!</button>
       </div>
     </div>
@@ -291,9 +295,9 @@ const isRoad = (x, y) => (x >= 13 && x < 15) || (y >= 16 && y < 18);
 
 const sp = {
   tree(k) {
-    const c = { apple: ["#3f9a3a", "#5cb84a", "#e0393e"], cherry: ["#3d8f36", "#58ad43", "#a3123a"], blossom: ["#f29ac0", "#f9c6dc", "#fff"], frost: ["#b9c9d0", "#e3ecef", "#fff"], lemon: ["#4aa33c", "#68c04e", "#ffd23f"] }[k];
+    const c = { apple: ["#3f9a3a", "#5cb84a", "#e0393e"], cherry: ["#3d8f36", "#58ad43", "#a3123a"], blossom: ["#f29ac0", "#f9c6dc", "#fff"], frost: ["#b9c9d0", "#e3ecef", "#fff"], lemon: ["#4aa33c", "#68c04e", "#ffd23f"], plum: ["#4a2346", "#6e3567", "#e7c8ee"], mint: ["#2f9a6a", "#4fc28a", "#d8ffe9"] }[k];
     let f = "";
-    for (let i = 0; i < 6; i++) f += `<circle cx="${(rnd() * 40 - 20).toFixed(0)}" cy="${(-50 - rnd() * 36).toFixed(0)}" r="${k === "blossom" || k === "frost" ? 3 : 4.5}" fill="${c[2]}"/>`;
+    for (let i = 0; i < 6; i++) f += `<circle cx="${(rnd() * 40 - 20).toFixed(0)}" cy="${(-50 - rnd() * 36).toFixed(0)}" r="${k === "blossom" || k === "frost" || k === "plum" ? 3 : 4.5}" fill="${c[2]}"/>`;
     return `<ellipse cx="0" cy="2" rx="24" ry="9" fill="#0002"/><rect x="-5" y="-36" width="10" height="38" rx="3" fill="#8a5a2b"/>` +
       `<circle cx="-16" cy="-50" r="19" fill="${c[0]}"/><circle cx="16" cy="-50" r="19" fill="${c[0]}"/><circle cx="0" cy="-68" r="22" fill="${c[1]}"/><circle cx="0" cy="-44" r="20" fill="${c[1]}"/><circle cx="-6" cy="-74" r="8" fill="#fff4"/>` + f;
   },
@@ -311,6 +315,33 @@ const sp = {
   pig() { return `<ellipse cx="0" cy="2" rx="20" ry="6" fill="#0002"/><path d="M-10 -6 v8 M8 -6 v8" stroke="#e58aa0" stroke-width="5"/><ellipse cx="0" cy="-14" rx="18" ry="12" fill="#f7a9bd"/><circle cx="16" cy="-16" r="9" fill="#f7a9bd"/><ellipse cx="22" cy="-15" rx="4" ry="3.5" fill="#e58aa0"/><path d="M12 -24 l2 -6 l4 5" fill="#e58aa0"/>`; },
   flower(c) { return `<circle cx="0" cy="-5" r="5" fill="${c}"/><circle cx="0" cy="-5" r="2" fill="#ffd23f"/>`; },
   boat() { return `<ellipse cx="0" cy="6" rx="50" ry="12" fill="#2c7fb8"/><path d="M-44 -6 H44 L34 12 H-34Z" fill="#e0393e" stroke="#8e2226" stroke-width="3"/><rect x="-22" y="-34" width="44" height="28" rx="4" fill="#fff8e6" stroke="#8e2226" stroke-width="3"/><path d="M-26 -34 H26 L20 -46 H-20Z" fill="#2f6fd6"/><rect x="-14" y="-28" width="10" height="10" fill="#8cc3ff"/><rect x="4" y="-28" width="10" height="10" fill="#8cc3ff"/><rect x="-4" y="-66" width="8" height="22" fill="#333"/>`; },
+  coop() { return `<ellipse cx="0" cy="4" rx="30" ry="10" fill="#0002"/><path d="M-24 0 V-30 L0 -52 L24 -30 V0Z" fill="#d6363b" stroke="#7a1418" stroke-width="3" stroke-linejoin="round"/><path d="M-30 -28 L0 -56 L30 -28" fill="none" stroke="#2f2f36" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M-30 -28 L0 -56 L30 -28" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-24 -30 V0 M24 -30 V0" stroke="#fff" stroke-width="3"/><rect x="-9" y="-24" width="18" height="24" fill="#fff"/><rect x="-6" y="-21" width="12" height="21" fill="#4a1212"/><circle cx="0" cy="-38" r="5" fill="#fff"/><path d="M-6 0 L-12 10 M6 0 L12 10" stroke="#a06a3a" stroke-width="3"/><path d="M-10 4 h20 M-11 8 h22" stroke="#a06a3a" stroke-width="2"/>`; },
+  goat() { const h = ["#e0393e", "#2f8fe0", "#9b6ad6", "#ffd23f", "#43b02a"][Math.floor(rnd() * 5)]; return `<ellipse cx="0" cy="2" rx="18" ry="5" fill="#0002"/><path d="M-10 -6 v8 M8 -6 v8 M-4 -6 v8 M2 -6 v8" stroke="#6b5a4a" stroke-width="3"/><ellipse cx="0" cy="-12" rx="15" ry="9" fill="#f1e6d4"/><ellipse cx="-4" cy="-14" rx="6" ry="4" fill="#d9c0a0"/><path d="M10 -14 l8 -12 l7 4 l-4 11z" fill="#f1e6d4"/><path d="M18 -26 q-3 -7 -8 -6 M21 -25 q1 -8 -3 -9" stroke="#8a6a4a" stroke-width="2.5" fill="none"/><circle cx="21" cy="-19" r="1.4" fill="#222"/><path d="M24 -14 q0 6 -3 7" stroke="#d9c8b0" stroke-width="3" fill="none"/><path d="M13 -27 l5 -14 l5 13z" fill="${h}" stroke="#fff" stroke-width="1.5"/><circle cx="18" cy="-42" r="2.5" fill="#fff"/>`; },
+  horse(c) { return `<ellipse cx="0" cy="3" rx="30" ry="7" fill="#0002"/><path d="M-18 -10 v14 M-10 -10 v14 M12 -10 v14 M20 -10 v14" stroke="#3b2210" stroke-width="5"/><ellipse cx="0" cy="-18" rx="26" ry="12" fill="${c}"/><path d="M16 -24 L28 -50 L38 -46 L28 -18Z" fill="${c}"/><ellipse cx="38" cy="-46" rx="9" ry="6" fill="${c}"/><path d="M20 -26 L28 -52 L24 -55 L15 -28Z" fill="#3b2210"/><path d="M-26 -20 q-10 8 -6 20" stroke="#3b2210" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="37" cy="-49" r="1.6" fill="#111"/><path d="M30 -54 l2 -6 l3 5" fill="${c}"/>`; },
+  gazebo() { return `<ellipse cx="0" cy="4" rx="34" ry="11" fill="#0002"/><rect x="-24" y="-46" width="48" height="46" fill="#f7b6d2" stroke="#c45c8e" stroke-width="3"/><rect x="-12" y="-34" width="24" height="34" rx="10" fill="#fff"/><path d="M-24 -20 H24" stroke="#c45c8e" stroke-width="2"/><path d="M-32 -44 L0 -96 L32 -44Z" fill="#ffd23f" stroke="#c9952a" stroke-width="3" stroke-linejoin="round"/><path d="M-16 -44 L0 -96 L16 -44" stroke="#e8b51f" stroke-width="3" fill="none"/><circle cy="-98" r="5" fill="#e0393e"/>`; },
+  steamer() {
+    let w = ""; for (let i = 0; i < 10; i++) w += `<rect x="${-84 + i * 16}" y="-38" width="9" height="14" rx="2" fill="#3b2a50"/>`;
+    for (let i = 0; i < 6; i++) w += `<rect x="${-62 + i * 16}" y="-72" width="9" height="13" rx="2" fill="#3b2a50"/>`;
+    const stack = x => `<rect x="${x}" y="-150" width="12" height="72" fill="#2a2a30"/><path d="M${x - 4} -150 l4 -11 l4 7 l4 -7 l4 7 l4 -7 v11z" fill="#2a2a30"/>`;
+    let sp2 = ""; for (let i = 0; i < 8; i++) sp2 += `<path d="M0 0 L${(26 * Math.cos(i * Math.PI / 4)).toFixed(1)} ${(26 * Math.sin(i * Math.PI / 4)).toFixed(1)}" stroke="#6b2a24" stroke-width="3"/>`;
+    return `<ellipse cx="0" cy="12" rx="130" ry="24" fill="#2d78b0"/><path d="M-110 -8 H96 L122 -26 L108 12 H-100Z" fill="#fff" stroke="#6b2a24" stroke-width="3" stroke-linejoin="round"/><path d="M-104 2 H110" stroke="#c0392b" stroke-width="6"/>` +
+      `<rect x="-92" y="-46" width="170" height="38" fill="#fff" stroke="#6b2a24" stroke-width="3"/><path d="M-98 -46 H84 V-53 H-98Z" fill="#7a2a24"/><rect x="-70" y="-80" width="110" height="28" fill="#fff" stroke="#6b2a24" stroke-width="3"/><path d="M-76 -80 H46 V-87 H-76Z" fill="#7a2a24"/>` + w +
+      `<path d="M-92 -22 H78 M-70 -56 H40" stroke="#fff" stroke-width="3" stroke-dasharray="2 4"/>` + stack(-40) + stack(-16) +
+      `<rect x="12" y="-106" width="30" height="22" fill="#e9d7b0" stroke="#6b2a24" stroke-width="2"/><rect x="17" y="-101" width="20" height="8" fill="#3b2a50"/><path d="M8 -106 H46 L40 -114 H14Z" fill="#7a2a24"/>` +
+      `<g transform="translate(-112 -12)"><circle r="30" fill="#c0392b" stroke="#6b2a24" stroke-width="3"/><g class="paddle">${sp2}<circle r="8" fill="#6b2a24"/></g></g><path d="M60 -120 l0 -34 l26 8 l-26 8" fill="#e0393e" stroke="#6b2a24" stroke-width="2"/>`;
+  },
+  rowboat() { return `<ellipse cx="0" cy="4" rx="42" ry="10" fill="#2d78b0"/><path d="M-38 -6 Q0 14 38 -6 L30 6 Q0 18 -30 6Z" fill="#8a4a2b" stroke="#4a2410" stroke-width="2"/><path d="M-36 -6 Q0 8 36 -6" fill="#b5653a"/><path d="M-14 -2 l30 -12" stroke="#e8d0a0" stroke-width="3" stroke-linecap="round"/>`; },
+  stall() { let st = ""; for (let i = 0; i < 6; i++) st += `<path d="M${-34 + i * 11.4} -64 h5.7 l-1 16 h-5.7z" fill="#e0393e"/>`; return `<ellipse cx="0" cy="4" rx="36" ry="10" fill="#0002"/><rect x="-28" y="-26" width="56" height="26" fill="#c4874a" stroke="#7a4a24" stroke-width="3"/><path d="M-24 -18 H24 M-24 -10 H24" stroke="#a06a3a" stroke-width="2"/><rect x="-26" y="-66" width="4" height="42" fill="#7a4a24"/><rect x="22" y="-66" width="4" height="42" fill="#7a4a24"/><path d="M-34 -64 H34 L30 -48 H-30Z" fill="#fff" stroke="#b72c30" stroke-width="2"/>${st}<circle cx="-14" cy="-30" r="5" fill="#e0393e"/><circle cx="-4" cy="-31" r="5" fill="#ffb627"/><circle cx="8" cy="-30" r="5" fill="#7cc443"/><circle cx="18" cy="-31" r="5" fill="#e0393e"/>`; },
+  bathtub() { return `<ellipse cx="0" cy="2" rx="16" ry="4" fill="#0002"/><path d="M-15 -2 Q-17 -14 -13 -14 H13 Q17 -14 15 -2 Q0 5 -15 -2Z" fill="#fff" stroke="#9aa1a8" stroke-width="2"/><ellipse cx="0" cy="-13" rx="12" ry="3" fill="#8b6a40"/><circle cx="-5" cy="-15" r="2" fill="#f4f4f4"/><circle cx="3" cy="-16" r="2.4" fill="#f4f4f4"/>`; },
+  haypile() { return `<ellipse cx="0" cy="0" rx="22" ry="8" fill="#e8b53a"/><ellipse cx="0" cy="-5" rx="16" ry="7" fill="#f7d46a"/><path d="M-8 -7 l4 -3 M4 -8 l5 -2 M-14 -2 l3 -3" stroke="#c9952a" stroke-width="2"/>`; },
+  trough() { return `<path d="M-18 -4 H18 L14 4 H-14Z" fill="#8a5a2b" stroke="#5a3410" stroke-width="2"/><rect x="-16" y="-7" width="32" height="4" rx="2" fill="#7ec3f0"/>`; },
+  press() { return `<ellipse cx="0" cy="4" rx="32" ry="9" fill="#0002"/><path d="M-22 0 V-30 H22 V0Z" fill="#a0612c" stroke="#5a3410" stroke-width="3"/><path d="M-22 -10 H22 M-22 -20 H22" stroke="#5a3410" stroke-width="2"/><ellipse cx="0" cy="-30" rx="22" ry="7" fill="#ffcf3f" stroke="#5a3410" stroke-width="3"/><path d="M-28 0 V-62 H28 V0" fill="none" stroke="#d6363b" stroke-width="6" stroke-linejoin="round"/><rect x="-8" y="-64" width="16" height="22" fill="#d6363b"/><circle cx="0" cy="-68" r="6" fill="#ffd23f" stroke="#a35a00" stroke-width="2"/>`; },
+  snowrocks() { return `<ellipse cx="0" cy="2" rx="22" ry="6" fill="#0002"/><ellipse cx="-7" cy="-6" rx="12" ry="9" fill="#e8f0f4" stroke="#aebcc5" stroke-width="2"/><ellipse cx="9" cy="-4" rx="10" ry="7" fill="#fff" stroke="#aebcc5" stroke-width="2"/><ellipse cx="0" cy="-14" rx="8" ry="6" fill="#fff" stroke="#aebcc5" stroke-width="2"/>`; },
+  fountain() { return `<ellipse cx="0" cy="0" rx="16" ry="6" fill="#c9d6dc" stroke="#9aaab3" stroke-width="2"/><path d="M-5 0 V-22 H5 V0Z" fill="#dfe8ec" stroke="#9aaab3" stroke-width="2"/><path d="M-3 -22 q-6 -14 4 -20 q-2 8 6 10 q-4 4 -10 10z" fill="#8fb4c8"/><g class="spray"><path d="M0 -36 q-16 -14 -24 2 M0 -36 q16 -14 24 2" stroke="#d7f1ff" stroke-width="3" fill="none" stroke-linecap="round"/></g>`; },
+  fhedge() { return `<ellipse cx="0" cy="-3" rx="11" ry="7" fill="#3f8f3a"/><circle cx="-5" cy="-7" r="3.4" fill="#fff"/><circle cx="3" cy="-9" r="3.4" fill="#fff"/><circle cx="6" cy="-3" r="3" fill="#fff"/><circle cx="-2" cy="-2" r="2.6" fill="#fff"/>`; },
+  bigbush() { return `<ellipse cx="0" cy="2" rx="20" ry="7" fill="#0002"/><circle cx="-10" cy="-10" r="12" fill="#2f7d33"/><circle cx="10" cy="-10" r="12" fill="#2f7d33"/><circle cx="0" cy="-20" r="13" fill="#3f9a3a"/><circle cx="-5" cy="-24" r="4" fill="#6fc25a"/><circle cx="7" cy="-14" r="3" fill="#6fc25a"/>`; },
+  board() { return `<ellipse cx="0" cy="3" rx="30" ry="8" fill="#0002"/><rect x="-24" y="-30" width="5" height="32" fill="#7a4a24"/><rect x="19" y="-30" width="5" height="32" fill="#7a4a24"/><rect x="-30" y="-62" width="60" height="38" rx="4" fill="#a06a3a" stroke="#5a3410" stroke-width="3"/><rect x="-24" y="-56" width="14" height="12" fill="#fff"/><rect x="-6" y="-58" width="12" height="14" fill="#fff8c6"/><rect x="10" y="-55" width="14" height="11" fill="#fff"/><rect x="-18" y="-40" width="16" height="12" fill="#ffe2ef"/><rect x="4" y="-41" width="14" height="13" fill="#fff"/>`; },
+  shell(c) { return `<ellipse cx="0" cy="2" rx="22" ry="7" fill="#0002"/><path d="M-18 0 V-22 Q0 -34 18 -22 V0Z" fill="${c}" stroke="#2f2f36" stroke-width="3"/><path d="M-22 -20 Q0 -40 22 -20" fill="none" stroke="#2f2f36" stroke-width="7" stroke-linecap="round"/><rect x="-6" y="-14" width="12" height="14" rx="5" fill="#3b2210"/><circle cx="-12" cy="4" r="3" fill="#e0393e"/><circle cx="12" cy="5" r="3" fill="#e0393e"/>`; },
   windmill() {
     const blade = a => `<g transform="rotate(${a})"><rect x="-3" y="-74" width="6" height="74" fill="#7a4a24"/><path d="M3 -72 H22 V-20 H3Z" fill="#fff8e6" stroke="#b8956a" stroke-width="2"/><path d="M3 -59 H22 M3 -46 H22 M3 -33 H22" stroke="#d9c49a" stroke-width="1.5"/></g>`;
     return `<ellipse cx="0" cy="4" rx="40" ry="13" fill="#0002"/><path d="M-28 0 L-17 -112 H17 L28 0Z" fill="#f6e7c8" stroke="#b8956a" stroke-width="3" stroke-linejoin="round"/><path d="M0 0 H28 L17 -112 H0Z" fill="#e6d0a6"/>` +
@@ -368,60 +399,111 @@ function pen(x0, y0, w, d, animal, count, floor) {
 }
 function hedge(x1, y1, x2, y2, c) { const k = Math.round(Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1)) * 3); for (let i = 0; i <= k; i++) put(x1 + (x2 - x1) * i / k, y1 + (y2 - y1) * i / k, sp.flower(c)); }
 
+function fenceC(x0, y0, w, d, col) { fence(x0, y0, w, d, col); }
+function line(x1, y1, x2, y2, step, f) { const k = Math.max(1, Math.round(Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1)) / step)); for (let i = 0; i <= k; i++) f(x1 + (x2 - x1) * i / k, y1 + (y2 - y1) * i / k); }
+function wall(x1, y1, x2, y2) {
+  const len = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1)), steps = Math.round(len * 2);
+  for (let i = 0; i < steps; i++) {
+    const xa = x1 + (x2 - x1) * i / steps, ya = y1 + (y2 - y1) * i / steps, xb = x1 + (x2 - x1) * (i + 1) / steps, yb = y1 + (y2 - y1) * (i + 1) / steps;
+    const [X1, Y1] = iso(xa, ya), [X2, Y2] = iso(xb, yb), mx = (X1 + X2) / 2, my = (Y1 + Y2) / 2;
+    items.push({ d: (xa + xb + ya + yb) / 2 - 0.03, s: `<path d="M${X1} ${Y1 - 5} L${X2} ${Y2 - 5}" stroke="#8f897d" stroke-width="18" stroke-linecap="round"/><path d="M${X1} ${Y1 - 11} L${X2} ${Y2 - 11}" stroke="#d8d2c4" stroke-width="10" stroke-linecap="round"/>${rnd() < .35 ? `<ellipse cx="${mx}" cy="${my - 15}" rx="9" ry="4" fill="#fff"/>` : ""}` });
+  }
+}
+function penPlus(x0, y0, w, d, animal, count, floor, col) {
+  ground.push(`<polygon points="${tile(x0, y0, w, d)}" fill="${floor}"/>`);
+  for (let i = 0; i < 6; i++) { const [X, Y] = iso(x0 + .4 + rnd() * (w - .8), y0 + .4 + rnd() * (d - .8)); ground.push(`<ellipse cx="${X.toFixed(0)}" cy="${Y.toFixed(0)}" rx="${(10 + rnd() * 16).toFixed(0)}" ry="5" fill="#0001"/>`); }
+  for (let i = 0; i < count; i++) { const x = x0 + .7 + rnd() * (w - 1.4), y = y0 + .9 + rnd() * (d - 1.6); put(x, y, `<g transform="scale(${rnd() < .5 ? -1 : 1} 1)">${sp[animal]()}</g>`); }
+  fence(x0, y0, w, d, col);
+}
 function buildWorld() {
   const g = [];
-  g.push(`<rect x="${VB.x}" y="${VB.y}" width="${VB.w}" height="${VB.h}" fill="#5d9e3c"/>`);
-  g.push(`<polygon points="${tile(0, 0, N, N)}" fill="#7dc843"/>`);
-  for (let i = 0; i < 380; i++) { const x = rnd() * N, y = rnd() * N; if (isRoad(x, y)) continue; const [X, Y] = iso(x, y); g.push(rnd() < .5 ? `<ellipse cx="${X.toFixed(0)}" cy="${Y.toFixed(0)}" rx="${(20 + rnd() * 40).toFixed(0)}" ry="${(8 + rnd() * 12).toFixed(0)}" fill="#8fd650" opacity=".6"/>` : `<path d="M${X.toFixed(0)} ${Y.toFixed(0)} l-4 -9 M${X.toFixed(0)} ${Y.toFixed(0)} l1 -11 M${X.toFixed(0)} ${Y.toFixed(0)} l5 -8" stroke="#5fae33" stroke-width="2.5" stroke-linecap="round"/>`); }
-  // Fluss oben links
-  g.push(`<polygon points="${tile(-5, -4, 4.6, N + 8)}" fill="#3f9ad6"/><polygon points="${tile(-.5, -4, .5, N + 8)}" fill="#e9d19a"/>`);
-  for (let i = 0; i < 40; i++) { const [X, Y] = iso(-4.5 + rnd() * 3.8, -3 + rnd() * (N + 6)); g.push(`<path d="M${X.toFixed(0)} ${Y.toFixed(0)} q8 -6 16 0 q8 6 16 0" stroke="#bfe6fb" stroke-width="3" fill="none"/>`); }
+  g.push(`<defs><pattern id="forest" width="150" height="96" patternUnits="userSpaceOnUse" patternTransform="scale(1.9) rotate(-8)"><rect width="150" height="96" fill="#4f8a3a"/>` +
+    `<circle cx="22" cy="30" r="22" fill="#c3d3da"/><circle cx="22" cy="24" r="16" fill="#eef4f6"/><path d="M78 6 L100 50 H56Z" fill="#9fb3bb"/><path d="M78 6 L90 30 L78 34Z" fill="#fff"/>` +
+    `<circle cx="128" cy="40" r="20" fill="#3c7d3e"/><circle cx="124" cy="34" r="12" fill="#fff" opacity=".85"/><circle cx="52" cy="78" r="20" fill="#c3d3da"/><circle cx="52" cy="72" r="14" fill="#eef4f6"/><path d="M112 54 L134 96 H90Z" fill="#2e7a3c"/><path d="M112 54 L122 74 L112 78Z" fill="#fff"/></pattern></defs>`);
+  g.push(`<rect x="${VB.x}" y="${VB.y}" width="${VB.w}" height="${VB.h}" fill="url(#forest)"/>`);
+  g.push(`<polygon points="${tile(-1, -1, N + 2, N + 2)}" fill="#5d9e3c"/><polygon points="${tile(0, 0, N, N)}" fill="#7dc843"/>`);
+  for (let i = 0; i < 420; i++) { const x = rnd() * N, y = rnd() * N; if (isRoad(x, y)) continue; const [X, Y] = iso(x, y); g.push(rnd() < .5 ? `<ellipse cx="${X.toFixed(0)}" cy="${Y.toFixed(0)}" rx="${(20 + rnd() * 40).toFixed(0)}" ry="${(8 + rnd() * 12).toFixed(0)}" fill="#8fd650" opacity=".6"/>` : `<path d="M${X.toFixed(0)} ${Y.toFixed(0)} l-4 -9 M${X.toFixed(0)} ${Y.toFixed(0)} l1 -11 M${X.toFixed(0)} ${Y.toFixed(0)} l5 -8" stroke="#5fae33" stroke-width="2.5" stroke-linecap="round"/>`); }
+  // Schneeflecken
+  for (let i = 0; i < 90; i++) { const x = rnd() * N, y = rnd() * N; if (isRoad(x, y)) continue; const [X, Y] = iso(x, y); g.push(`<ellipse cx="${X.toFixed(0)}" cy="${Y.toFixed(0)}" rx="${(24 + rnd() * 50).toFixed(0)}" ry="${(10 + rnd() * 18).toFixed(0)}" fill="#f2f8fb" opacity="${(.35 + rnd() * .3).toFixed(2)}"/>`); }
+  // Fluss links
+  g.push(`<polygon points="${tile(-6.4, -8, 5.6, N + 16)}" fill="#2f86c4"/><polygon points="${tile(-4.6, -8, 2.4, N + 16)}" fill="#3a95d2" opacity=".6"/><polygon points="${tile(-.8, -8, .8, N + 16)}" fill="#d9c38a"/><polygon points="${tile(-.25, -8, .25, N + 16)}" fill="#9ccf5a"/>`);
+  for (let i = 0; i < 70; i++) { const [X, Y] = iso(-6 + rnd() * 5, -6 + rnd() * (N + 12)); g.push(`<path d="M${X.toFixed(0)} ${Y.toFixed(0)} q10 -6 20 0 q10 6 20 0" stroke="#bfe6fb" stroke-width="3" fill="none" opacity=".8"/>`); }
+  // Steg
+  g.push(`<polygon points="${tile(-2.6, 2.2, 2.6, 3.4)}" fill="#c9c2b4" stroke="#8f897d" stroke-width="4"/>`);
+  for (let i = 0; i < 7; i++) g.push(`<polygon points="${tile(-2.5 + i * .35, 2.3, .3, 3.2)}" fill="#a87b4f" opacity=".5"/>`);
+  // Felskante oben rechts mit Hochebene
+  const CH = 150, top = (x, y) => { const [X, Y] = iso(x, y); return [X, Y - CH]; };
+  g.push(`<polygon points="${pts([top(15, -9), top(N + 4, -9), top(N + 4, -.4), top(15, -.4)])}" fill="#dfe9ee"/>`);
+  g.push(`<polygon points="${pts([iso(15, -.4), iso(N + 4, -.4), top(N + 4, -.4), top(15, -.4)])}" fill="#e2b98a"/>`);
+  for (let x = 15; x < N + 4; x += .7) { const [X1, Y1] = iso(x, -.4), h = 20 + rnd() * 60; g.push(`<path d="M${X1.toFixed(0)} ${(Y1 - 8).toFixed(0)} l${(6 + rnd() * 10).toFixed(0)} ${(-h).toFixed(0)}" stroke="#c99a68" stroke-width="${(3 + rnd() * 4).toFixed(1)}" stroke-linecap="round"/>`); }
+  g.push(`<polyline points="${pts([top(15, -.4), top(N + 4, -.4)])}" stroke="#8fc95a" stroke-width="10" fill="none"/>`);
+  { const [X, Y] = iso(25.5, -.4); g.push(`<path d="M${X - 34} ${Y} V${Y - 70} Q${X} ${Y - 98} ${X + 34} ${Y - 70} V${Y}Z" fill="#7a4a24"/><path d="M${X - 24} ${Y} V${Y - 64} Q${X} ${Y - 84} ${X + 24} ${Y - 64} V${Y}Z" fill="#2a1a10"/><path d="M${X - 40} ${Y + 2} L${X + 40} ${Y + 2}" stroke="#7a4a24" stroke-width="6"/><path d="M${X - 18} ${Y} L${X + 30} ${Y + 30} M${X + 2} ${Y} L${X + 50} ${Y + 30}" stroke="#5a5a62" stroke-width="4"/>`); }
+  for (let x = 15.5; x < N + 4; x += 1.1) for (let r = 0; r < 4; r++) { const y = -1.6 - r * 1.6 - rnd() * .5; put(x + rnd() * .4, y, `<g transform="translate(0 -${CH})">${rnd() < .5 ? sp.tree("frost") : sp.pine(true)}</g>`); }
   // Wege
   for (let y = 0; y < N; y++) g.push(`<polygon points="${tile(13, y, 2, 1)}" fill="#cf8141" stroke="#cf8141" stroke-width="2"/>`);
   for (let x = 0; x < N; x++) g.push(`<polygon points="${tile(x, 16, 1, 2)}" fill="#cf8141" stroke="#cf8141" stroke-width="2"/>`);
   for (let i = 0; i < 160; i++) { const r = rnd() < .5, x = r ? 13 + rnd() * 2 : rnd() * N, y = r ? rnd() * N : 16 + rnd() * 2; const [X, Y] = iso(x, y); g.push(`<ellipse cx="${X.toFixed(0)}" cy="${Y.toFixed(0)}" rx="5" ry="2.5" fill="#b66c30"/>`); }
-  // oben links: Felder + Wohnhaus
-  field(1, 1, 5, 5, "wheat"); field(7, 1, 5, 5, "carrot"); field(1, 7, 5, 4, "corn"); field(1, 12, 4, 3, "berry");
-  building(7, 8, 3, 3, 70, 60, "#fff3dc", "#e6d2ac", "#d6453d", "#b5342e", (f, D, C) => `<polygon points="${f(D, C, .38, .62, 0, 44)}" fill="#8a5a2b"/><polygon points="${f(D, C, .1, .28, 30, 52)}" fill="#8cc3ff" stroke="#fff" stroke-width="3"/><polygon points="${f(D, C, .72, .9, 30, 52)}" fill="#8cc3ff" stroke="#fff" stroke-width="3"/>`);
-  put(11.4, 13.4, sp.xmas());
-  // oben rechts: Tiere + Scheune + Silo
-  pen(16, 1, 5, 5, "chicken", 9, "#e9cf7a");
-  pen(22, 1, 6, 6, "cow", 5, "#9ad85a");
-  building(20, 9, 4, 3, 80, 60, "#d6363b", "#b72c30", "#8d6e5a", "#6f5444", (f, D, C) => `<polygon points="${f(D, C, .3, .7, 0, 60)}" fill="#8e2226" stroke="#fff" stroke-width="5"/>`);
-  building(25, 9.6, 1.6, 1.6, 140, 30, "#c7cdd6", "#a7afba", "#e0393e", "#b72c30");
-  // unten links: Obstgarten
-  const fruit = ["apple", "cherry", "blossom", "lemon", "apple", "blossom"];
-  for (let x = 1; x < 12; x += 2.2) for (let y = 19.5; y < 29; y += 2.2) put(x + rnd() * .3, y + rnd() * .3, sp.tree(fruit[Math.floor(rnd() * fruit.length)]));
-  // unten rechts: Schafe, Schweine, Teich, Winterbäume
-  pen(16, 19.5, 5, 4, "sheep", 6, "#9ad85a");
-  pen(22.5, 19.5, 4.5, 4, "pig", 5, "#c9a36a");
-  const [pX, pY] = iso(19.5, 26.5);
-  ground.push(`<ellipse cx="${pX}" cy="${pY}" rx="170" ry="80" fill="#e8f4fb"/><ellipse cx="${pX}" cy="${pY}" rx="150" ry="68" fill="#4aa3d8"/>`);
-  for (let i = 0; i < 14; i++) put(24 + rnd() * 5.5, 24.5 + rnd() * 5, rnd() < .5 ? sp.tree("frost") : sp.pine(true));
-  // Blumenhecken
-  hedge(12.8, .3, 12.8, 15.7, "#fff"); hedge(15.2, .3, 15.2, 11.5, "#fff"); hedge(15.2, 18.3, 15.2, 29.7, "#ffb3d1");
-  hedge(.3, 15.8, 12.7, 15.8, "#fff"); hedge(15.3, 18.2, 29.7, 18.2, "#fff"); hedge(.3, 18.2, 12.7, 18.2, "#ffb3d1"); hedge(19.5, 15.8, 29.7, 15.8, "#fff");
+
+  // ===== oben links: Hühner, Felder, Ziegen =====
+  [[1, 1, 3.6, 3.4], [5, 1, 3.6, 3.4], [9, 1, 3.4, 3.4]].forEach(([x, y, w, d]) => { penPlus(x, y, w, d, "chicken", 5, "#dcb97d", "#fbf3e0"); put(x + .9, y + .9, sp.coop()); });
+  field(1, 5, 6, 2, "wheat"); field(7, 5, 5, 2, "carrot");
+  [[1, 8, 3.6, 3.4], [5, 8, 3.6, 3.4], [9, 8, 3.4, 3.4]].forEach(([x, y, w, d]) => { penPlus(x, y, w, d, "goat", 4, "#c9a36a", "#b07a46"); put(x + w - .7, y + .7, sp.trough()); });
+  line(.6, 7.55, 12.5, 7.55, .55, (x, y) => put(x, y, sp.bigbush())); line(.6, 11.75, 12.5, 11.75, .55, (x, y) => put(x, y, sp.bigbush())); line(.55, 7.6, .55, 11.7, .55, (x, y) => put(x, y, sp.bigbush()));
+  put(2.2, 13.6, sp.stall()); put(4.4, 14.4, sp.board()); put(8.2, 13.6, sp.windmill()); put(11.2, 13.8, sp.xmas());
+  put(5.9, 12.9, sp.hay()); put(6.5, 13.7, sp.hay()); put(12.4, 12.4, sp.mailbox());
+  put(-3.9, 6.4, `<g transform="scale(1.45)">${sp.steamer()}</g>`); put(-2.4, 10.6, sp.rowboat());
+  for (let y = -6; y < N + 6; y += 1.1) put(-7.2 - rnd() * 1.6, y + rnd() * .5, rnd() < .5 ? sp.tree("frost") : sp.pine(rnd() < .6));
+  [[-1.8, 13, "#fff"], [-1.4, 13.6, "#fff"], [-2.2, 13.9, "#ffe27a"]].forEach(([x, y, c]) => put(x, y, sp.duck(c)));
+  put(.5, 2.4, sp.lamp()); put(.5, 5.8, sp.lamp());
+
+  // ===== oben rechts: Kühe, Tierpark, Farmhaus =====
+  penPlus(16, 1, 5, 4, "cow", 3, "#cdb26e", "#fbf3e0"); penPlus(16, 5.8, 5, 3.8, "cow", 3, "#cdb26e", "#fbf3e0");
+  put(17, 2.2, sp.haypile()); put(17.2, 7, sp.haypile()); put(20.2, 4.3, sp.trough()); put(20.2, 8.9, sp.trough());
+  line(15.65, .5, 15.65, 10, .5, (x, y) => put(x, y, sp.bigbush())); line(15.7, 10.05, 21.4, 10.05, .5, (x, y) => put(x, y, sp.bigbush())); line(21.45, .5, 21.45, 10, .5, (x, y) => put(x, y, sp.bigbush()));
+  ground.push(`<polygon points="${tile(22.2, .8, 7.4, 7.6)}" fill="#a9dc6a"/>`);
+  for (let i = 0; i < 14; i++) { const [X, Y] = iso(22.6 + rnd() * 6.6, 1.2 + rnd() * 6.8); ground.push(`<ellipse cx="${X.toFixed(0)}" cy="${Y.toFixed(0)}" rx="14" ry="6" fill="${["#ffb627", "#e0393e", "#fff"][i % 3]}" opacity=".5"/>`); }
+  fence(22.2, .8, 7.4, 7.6, "#ffd6e6");
+  building(27.1, 1.2, 2.3, 2.2, 52, 30, "#a0612c", "#7a4a24", "#3f8a4a", "#2c6b38", (f, D, C) => `<polygon points="${f(D, C, .15, .85, 0, 38)}" fill="#5a3410"/><polygon points="${f(D, C, .15, .85, 30, 38)}" fill="#c4874a"/>`);
+  put(24.8, 5.4, sp.gazebo()); put(23.2, 1.8, sp.shell("#5b86d6")); put(24.5, 1.7, sp.shell("#8a63c9"));
+  put(23.5, 3.6, sp.horse("#a0612c")); put(26.4, 7.3, sp.horse("#d9a066")); put(28.6, 5.4, sp.horse("#6b4226"));
+  put(26.2, 3.2, sp.haypile()); put(23.2, 7.4, sp.doghouse());
+  building(21, 10.6, 3.4, 2.8, 72, 56, "#fbfbf7", "#dcdcd6", "#3a3c44", "#26282e", (f, D, C, B) => `<polygon points="${f(D, C, .4, .6, 0, 40)}" fill="#6b4226"/><polygon points="${f(D, C, .08, .3, 32, 56)}" fill="#8cc3ff" stroke="#3a3c44" stroke-width="3"/><polygon points="${f(D, C, .7, .92, 32, 56)}" fill="#8cc3ff" stroke="#3a3c44" stroke-width="3"/><polygon points="${f(D, C, 0, 1, 26, 30)}" fill="#e7e7e0"/><polygon points="${f(C, B, .15, .45, 32, 56)}" fill="#8cc3ff" stroke="#3a3c44" stroke-width="3"/><polygon points="${f(C, B, .6, .9, 32, 56)}" fill="#8cc3ff" stroke="#3a3c44" stroke-width="3"/><polygon points="${f(D, C, 0, 1, 66, 72)}" fill="#ffe27a" opacity=".8"/>`);
+  { const [X, Y] = iso(21.7, 12.6); items.push({ d: 36.66, s: `<g transform="translate(${X} ${Y - 100})">${sp.smoke()}</g>` }); }
+  put(25.8, 12.2, sp.press()); put(27.2, 12.9, sp.press()); put(28.6, 11.4, sp.crate()); put(28.9, 12.3, sp.crate());
+  put(24.3, 14.6, sp.board());
+  put(12.6, 15.5, sp.lamp()); put(15.5, 18.5, sp.lamp()); put(12.6, 18.5, sp.lamp()); put(29.4, 15.5, sp.lamp());
+
+  // ===== unten rechts: Schweine mit Blumenhecken, Schafe, Apfelbäume =====
+  [[16, 19.4], [20.8, 19.4], [25.6, 19.4]].forEach(([x, y]) => { penPlus(x, y, 4, 3.4, "pig", 4, "#9b7046", "#b07a46"); put(x + 3.1, y + 2.5, sp.bathtub()); });
+  line(15.6, 18.95, 29.8, 18.95, .45, (x, y) => put(x, y, sp.fhedge())); line(15.6, 23.15, 29.8, 23.15, .45, (x, y) => put(x, y, sp.fhedge()));
+  line(15.55, 19, 15.55, 23.1, .45, (x, y) => put(x, y, sp.fhedge())); line(29.85, 19, 29.85, 23.1, .45, (x, y) => put(x, y, sp.fhedge()));
+  penPlus(16, 24.2, 4, 3.4, "sheep", 4, "#c9a36a", "#fbf3e0"); penPlus(20.8, 24.2, 4, 3.4, "sheep", 3, "#c9a36a", "#fbf3e0");
+  [[26, 24.6], [27.7, 25], [29.3, 24.6], [26.4, 26.7], [28.1, 27.1], [29.5, 26.9], [26.2, 28.8], [27.9, 29.2], [29.5, 29]].forEach(([x, y]) => put(x, y, sp.tree("apple")));
+  put(17.2, 28.9, sp.snowman()); put(22.6, 28.6, sp.haypile());
+
+  // ===== unten links: Wintergarten mit Steinmauern =====
+  const WX = [.4, 4.4, 8.4, 12.4], WY = [18.8, 22.5, 26.2, 29.8];
+  WX.forEach(x => wall(x, WY[0], x, WY[3])); WY.forEach(y => wall(WX[0], y, WX[3], y));
+  const ponds = { "0,0": 1, "1,1": 1, "2,2": 1 };
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
+    const x0 = WX[i], y0 = WY[j], w = WX[i + 1] - x0, d = WY[j + 1] - y0, cx = x0 + w / 2, cy = y0 + d / 2;
+    if (ponds[i + "," + j]) {
+      const [X, Y] = iso(cx, cy);
+      ground.push(`<ellipse cx="${X}" cy="${Y}" rx="118" ry="52" fill="#f4fbff"/><ellipse cx="${X}" cy="${Y}" rx="100" ry="42" fill="#9fd4ef"/><ellipse cx="${X - 20}" cy="${Y - 8}" rx="50" ry="14" fill="#d6f0fb"/>`);
+      put(cx, cy, sp.fountain());
+      put(x0 + .8, y0 + .8, sp.pine(true)); put(x0 + w - .7, y0 + d - .6, sp.snowrocks());
+    } else {
+      const kinds = ["frost", "frost", "plum", "pine", "pinef", "mint"];
+      for (let k = 0; k < 5; k++) { const x = x0 + .8 + rnd() * (w - 1.6), y = y0 + .8 + rnd() * (d - 1.6), t = kinds[Math.floor(rnd() * kinds.length)]; put(x, y, t === "pine" ? sp.pine(true) : t === "pinef" ? sp.pine(false) : sp.tree(t)); }
+      put(x0 + .6 + rnd() * (w - 1.2), y0 + .6 + rnd() * (d - 1.2), sp.snowrocks());
+    }
+  }
+  put(13.9, 28.6, sp.snowman());
+
   // Wald ringsum
   for (let x = -1; x < N + 3; x += .9) for (let r = 0; r < 3; r++) put(x + rnd() * .4, N + .4 + r * 1.1 + rnd() * .4, rnd() < .55 ? sp.tree("frost") : sp.pine(rnd() < .6));
-  for (let y = -2; y < N; y += .9) for (let r = 0; r < 3; r++) put(N + .4 + r * 1.1 + rnd() * .4, y + rnd() * .4, rnd() < .55 ? sp.tree("frost") : sp.pine(rnd() < .6));
-  for (let x = 0; x < N + 3; x += .9) for (let r = 0; r < 3; r++) put(x + rnd() * .4, -.6 - r * 1.1 - rnd() * .4, rnd() < .5 ? sp.tree("frost") : sp.pine(rnd() < .5));
-  // Details
-  put(8.4, 12.7, sp.windmill());
-  { const [X, Y] = iso(7.8, 10.3); items.push({ d: 20.05, s: `<g transform="translate(${X} ${Y - 98})">${sp.smoke()}</g>` }); }
-  building(26.2, 12, 2.3, 2.3, 58, 44, "#ffe9c4", "#ecc98f", "#5b86d6", "#3f66b0", (f, D, C, B) => `<polygon points="${f(D, C, .38, .64, 0, 36)}" fill="#8a5a2b"/><polygon points="${f(D, C, .08, .3, 18, 40)}" fill="#8cc3ff" stroke="#fff" stroke-width="3"/><polygon points="${f(D, C, .72, .94, 18, 40)}" fill="#8cc3ff" stroke="#fff" stroke-width="3"/><polygon points="${f(D, C, 0, 1, 42, 52)}" fill="#e0393e"/><polygon points="${f(C, B, .2, .8, 18, 40)}" fill="#8cc3ff" stroke="#fff" stroke-width="3"/>`);
-  put(25.7, 14.7, sp.sign("Café"));
-  put(28.2, 8.7, sp.doghouse());
-  put(21.5, 13.3, sp.hay()); put(22.4, 13.8, sp.hay()); put(21.8, 14.5, sp.hay());
-  put(23.9, 13.0, sp.crate()); put(24.4, 13.8, sp.crate());
-  put(11.9, 11.2, sp.hay()); put(12.2, 10.3, sp.hay());
-  put(12.5, 12.2, sp.mailbox());
-  put(12.6, 15.5, sp.lamp()); put(12.6, 18.5, sp.lamp()); put(15.5, 18.5, sp.lamp()); put(15.5, 0.6, sp.lamp()); put(29.4, 15.5, sp.lamp());
-  put(17.1, 25.9, sp.snowman()); put(13.9, 28.6, sp.snowman());
-  [[18.9, 26.3, "#fff"], [20.3, 26.2, "#ffe27a"], [19.8, 27.1, "#fff"]].forEach(([x, y, c]) => put(x, y, sp.duck(c)));
-  ground.push(`<g transform="translate(${iso(19.2, 27.4).join(" ")})">${sp.lily()}</g><g transform="translate(${iso(20.6, 25.8).join(" ")})">${sp.lily()}</g><g transform="translate(${iso(18.4, 26.9).join(" ")})">${sp.lily()}</g>`);
-  [[6.5, 6.4], [12.3, 6.4], [21.2, 7.5], [15.8, 6.6], [28.7, 6.2], [21.7, 21.4], [16.3, 24.4], [22, 24.6], [0.6, 6.5]].forEach(([x, y]) => put(x, y, sp.bush()));
-  [[15.9, 28.4], [23.2, 28.6], [0.7, 11.6], [28.5, 17.3]].forEach(([x, y]) => put(x, y, sp.rock()));
-  put(-2.4, 6, sp.boat());
+  for (let y = .6; y < N; y += .9) for (let r = 0; r < 3; r++) put(N + .4 + r * 1.1 + rnd() * .4, y + rnd() * .4, rnd() < .55 ? sp.tree("frost") : sp.pine(rnd() < .6));
+  for (let x = .2; x < 14.6; x += .9) for (let r = 0; r < 3; r++) put(x + rnd() * .4, -.6 - r * 1.1 - rnd() * .4, rnd() < .5 ? sp.tree("frost") : sp.pine(rnd() < .5));
   items.sort((a, b) => a.d - b.d);
   const w = $("world");
   w.setAttribute("viewBox", `${VB.x} ${VB.y} ${VB.w} ${VB.h}`);
