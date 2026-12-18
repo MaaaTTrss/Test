@@ -699,6 +699,7 @@ $("again").addEventListener("click", reset);
 $("mute").addEventListener("click", () => { muted = !muted; $("mute").textContent = muted ? "Aus" : "Ton"; $("mute").setAttribute("aria-label", muted ? "Ton an" : "Ton aus"); });
 
 buildWorld(); placeCart(); drawWheel(); startCam();
+requestAnimationFrame(() => requestAnimationFrame(() => { try { window.webkit.messageHandlers.ready.postMessage(1); } catch (e) {} }));
 }
 </script>
 </body>
