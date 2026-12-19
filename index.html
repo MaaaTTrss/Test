@@ -95,7 +95,9 @@ body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;
 .item{position:relative;background:#fff8e6;border:3px solid #e0a000;border-radius:14px;padding:8px 6px;text-align:center;cursor:pointer;font:400 15px/1.1 "Lilita One",sans-serif;color:var(--ink)}
 .item svg{width:56px;height:56px;display:block;margin:0 auto 4px}
 .item small{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:4px;font:400 14px/1 "Lilita One",sans-serif;color:#c46d00}
-.item::after{content:"Ausverkauft";position:absolute;top:6px;right:-4px;transform:rotate(12deg);font:400 10px/1 "Lilita One",sans-serif;color:#fff;background:#e0393e;border-radius:6px;padding:3px 6px}
+.item.owned::after{content:"Gekauft";position:absolute;top:6px;right:-4px;transform:rotate(12deg);font:400 10px/1 "Lilita One",sans-serif;color:#fff;background:#43b02a;border-radius:6px;padding:3px 6px}
+.item.poor{opacity:.55}
+.item::after{content:none;position:absolute;top:6px;right:-4px;transform:rotate(12deg);font:400 10px/1 "Lilita One",sans-serif;color:#fff;background:#e0393e;border-radius:6px;padding:3px 6px}
 .tog{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff8e6;border:3px solid #e0a000;border-radius:14px;padding:8px 12px;margin-bottom:8px;font:400 19px/1 "Lilita One",sans-serif;color:var(--ink)}
 .sw{position:relative;width:58px;height:32px;border-radius:16px;border:0;background:#bbb;cursor:pointer;flex:none;transition:.2s}.sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 2px #0004;transition:.2s}
 .sw[aria-checked="true"]{background:#43b02a}.sw[aria-checked="true"]::after{left:29px}
@@ -108,8 +110,48 @@ body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;
 #world .hop{transform-box:fill-box;transform-origin:50% 100%;animation:hop .55s ease-out}
 @keyframes hop{30%{transform:translateY(-14px) scale(1.06)}60%{transform:translateY(0) scale(1,.92)}}
 #cart{transform:scale(1.22);transform-origin:50% 88%}
+.side-r{position:fixed;z-index:10;right:max(10px,env(safe-area-inset-right));top:max(78px,calc(env(safe-area-inset-top) + 70px));display:flex;flex-direction:column;gap:24px}
+.rb.cal{background:linear-gradient(#ff8a8a,#d8282e);box-shadow:0 4px 0 #8a1418,0 6px 10px #0004}
+.rb.moon{background:linear-gradient(#7d7fe0,#3b3fa8);box-shadow:0 4px 0 #23266e,0 6px 10px #0004}
+body.night .rb.moon{background:linear-gradient(#ffe27a,#ffaf1a);box-shadow:0 4px 0 #a35a00,0 6px 10px #0004}
+#barnbtn{position:fixed;z-index:10;right:calc(max(10px,env(safe-area-inset-right)) + 150px);bottom:max(16px,env(safe-area-inset-bottom));background:linear-gradient(#ff7a6a,#c8282e);box-shadow:0 4px 0 #7a1418,0 6px 10px #0004}
+@media(max-height:360px){.side-r{gap:18px;top:64px}}
+#night{position:absolute;left:0;top:0;width:4560px;height:2540px;pointer-events:none;background:#14205a;mix-blend-mode:multiply;opacity:0;transition:opacity 1.2s}
+#lights{position:absolute;left:0;top:0;width:4560px;height:2540px;pointer-events:none;opacity:0;transition:opacity 1.2s;mix-blend-mode:screen}
+body.night #night{opacity:.62}body.night #lights{opacity:1}
+body.night #snow{opacity:.6}
+#world .crop{transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .3s;transform-box:fill-box;transform-origin:50% 100%}
+#world .crop.cut{transform:scale(.15);opacity:.25}
+#world .prod{cursor:pointer;transition:transform .35s,opacity .35s;transform-box:fill-box;transform-origin:50% 100%}
+#world .prod.got{transform:translateY(-40px) scale(.2);opacity:0}
+.float{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-50%);font:400 20px/1 "Lilita One",sans-serif;color:#fff;text-shadow:0 2px 0 #000a,0 0 4px #000;white-space:nowrap;animation:floatup 1.4s ease-out forwards}
+@keyframes floatup{0%{transform:translate(-50%,-30%) scale(.6);opacity:0}15%{transform:translate(-50%,-60%) scale(1.15);opacity:1}100%{transform:translate(-50%,-230%) scale(1);opacity:0}}
+#lvlup{position:fixed;inset:0;z-index:65;display:none;place-items:center;pointer-events:none}
+#lvlup.show{display:grid}
+.lvbox{position:relative;display:grid;place-items:center;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.lvbox svg{width:180px;height:180px;filter:drop-shadow(0 8px 0 #0004)}
+.lvbox b{position:absolute;top:70px;font:400 52px/1 "Lilita One",sans-serif;color:#fff;text-shadow:0 3px 0 #1b4a9a}
+.lvbox p{margin:4px 0 0;font:400 34px/1 "Lilita One",sans-serif;color:#ffd23f;text-shadow:0 3px 0 #8a4a00,0 0 12px #000a}
+.lvbox small{font:400 20px/1.4 "Lilita One",sans-serif;color:#fff;text-shadow:0 2px 0 #000a}
+.inv{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}@media(max-width:520px){.inv{grid-template-columns:repeat(4,1fr)}}
+.inv .slot2{background:#fff8e6;border:3px solid #e0a000;border-radius:14px;padding:6px 4px 8px;text-align:center;font:400 14px/1.1 "Lilita One",sans-serif;color:var(--ink)}
+.inv .slot2 i{display:block;font-style:normal;font-size:30px;line-height:1.2}
+.inv .slot2 em{display:block;font-style:normal;color:#c46d00;margin:2px 0 6px}
+.inv .slot2 .btn{font-size:14px;padding:6px 8px 8px;min-height:36px;width:100%}
+.inv .slot2.empty{opacity:.45}
+.cap{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:400 17px/1 "Lilita One",sans-serif;color:var(--ink)}.cap .bar{flex:1;margin:0}
+.cal-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
+.door{position:relative;aspect-ratio:1;border-radius:10px;border:3px solid #8a2226;background:linear-gradient(#e85a5a,#b8262c);color:#fff;font:400 20px/1 "Lilita One",sans-serif;text-shadow:0 2px 0 #6e1418;cursor:pointer;padding:0;box-shadow:0 3px 0 #6e1418}
+.door:nth-child(3n){background:linear-gradient(#4cbf62,#2c8a3c);border-color:#1d5a28;box-shadow:0 3px 0 #1d5a28}
+.door:nth-child(4n){background:linear-gradient(#ffd23f,#e0a000);border-color:#8a5a00;color:#fff;box-shadow:0 3px 0 #8a5a00}
+.door.today{outline:4px solid #fff;animation:pulse 1.2s infinite}
+.door.locked{filter:grayscale(.7) brightness(.85);cursor:default}
+.door.open{background:#fff8e6;border-color:#e0a000;box-shadow:none;color:#c46d00;text-shadow:none;font-size:22px}
+.calmsg{margin:12px 2px 0;text-align:center;font:400 19px/1.3 "Lilita One",sans-serif;color:#7a3a00;min-height:26px}
 #game{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:24px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left));background:#0006}
 #game.show{display:grid}
+#game .board{zoom:.84}
+#jack>*{zoom:.9}
 .board{position:relative;display:grid;grid-template-columns:auto minmax(0,240px);gap:14px;align-items:center;background:linear-gradient(#ffcf3f,#ffaf1a);border:5px solid #c46d00;border-radius:26px;padding:26px 16px 12px;box-shadow:0 8px 0 #8a4a00,0 20px 40px #0006;animation:pop .45s cubic-bezier(.2,1.5,.4,1)}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
 .ribbon{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font:400 24px/1 "Lilita One",system-ui,sans-serif;color:#fff;text-shadow:0 2px 0 #8a2a00;background:linear-gradient(#ff8a3d,#e8551b);border:4px solid #8a2a00;border-radius:12px;padding:6px 26px 8px;white-space:nowrap}
@@ -134,7 +176,7 @@ body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;
 #spin{position:relative;font:400 24px/1 "Lilita One",system-ui,sans-serif;color:#fff;background:linear-gradient(#7ad85a,var(--go));border:4px solid var(--go2);border-radius:16px;padding:10px 16px 12px;min-height:50px;box-shadow:0 6px 0 var(--go2);text-shadow:0 2px 0 var(--go2);cursor:pointer;width:100%}
 #spin:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 var(--go2)}
 #spin:disabled{filter:grayscale(.7);cursor:default}
-#arrow2{position:absolute;z-index:3;width:76px;height:104px;right:calc(100% + 2px);top:-58px;pointer-events:none;transform:rotate(-50deg)}
+#arrow2{display:none!important;position:absolute;z-index:3;width:76px;height:104px;right:calc(100% + 2px);top:-58px;pointer-events:none;transform:rotate(-50deg)}
 #arrow2 svg{width:100%;height:100%;animation:bob .7s ease-in-out infinite alternate;filter:drop-shadow(0 6px 0 #0003)}
 #toast{position:absolute;left:50%;top:50%;z-index:5;transform:translate(-50%,-50%) scale(0);font:400 clamp(24px,6vmin,38px)/1.05 "Lilita One",sans-serif;color:#fff;text-align:center;text-shadow:0 3px 0 #a3300a;pointer-events:none;white-space:nowrap;background:linear-gradient(#ffb627,#e07b00);border:4px solid #a3300a;border-radius:18px;padding:8px 18px 10px;box-shadow:0 5px 0 #a3300a;transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
 #toast small{display:block;font-size:.5em;text-shadow:0 2px 0 #7a4a00}
@@ -176,6 +218,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <div id="view">
   <div id="map">
     <svg id="world" aria-hidden="true"></svg>
+    <div id="night"></div><svg id="lights"></svg>
     <button id="cart" type="button" aria-label="Glücksrad öffnen">
       <svg viewBox="0 0 380 330">
         <defs>
@@ -258,11 +301,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
 <div class="hud" id="hl">
   <div class="ava"><div class="lvl"><svg viewBox="0 0 40 40"><path d="M20 2 L25.3 13.4 L37.8 14.6 L28.4 23 L31 35.4 L20 29 L9 35.4 L11.6 23 L2.2 14.6 L14.7 13.4Z" fill="#3d9be0" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><b>74</b></div><svg viewBox="0 0 100 100"><path d="M50 88 C20 66 8 50 8 33 C8 20 18 10 30 10 C40 10 46 16 50 24 C54 16 60 10 70 10 C82 10 92 20 92 33 C92 50 80 66 50 88Z" fill="#fff"/></svg></div>
-  <div class="who"><div class="plate">Farmazie</div><div class="xp"><i style="width:64%"></i><span>3 840 / 6 000 XP</span></div></div>
+  <div class="who"><div class="plate">Farmazie</div><div class="xp"><i id="xpbar" style="width:64%"></i><span id="xptxt">3 840 / 6 000 XP</span></div></div>
 </div>
 <div class="hud" id="hr">
   <div class="pill"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#ffd23f" stroke="#c46d00" stroke-width="4"/><circle cx="20" cy="20" r="9" fill="none" stroke="#e8a000" stroke-width="3"/></svg><b id="coins">56 212</b><button class="plus" type="button" data-note="Münzen gibt's heute nur am Glücksrad!" aria-label="Münzen kaufen">+</button></div>
-  <div class="pill"><svg viewBox="0 0 40 40"><path d="M10 6 H30 L38 16 L20 36 L2 16Z" fill="#43c06a" stroke="#1d7a3a" stroke-width="3" stroke-linejoin="round"/><path d="M2 16 H38 M14 6 L20 36 L26 6" fill="none" stroke="#1d7a3a" stroke-width="2"/></svg><b>3</b><button class="plus" type="button" data-note="Diamanten sind gerade ausverkauft." aria-label="Diamanten kaufen">+</button></div>
+  <div class="pill"><svg viewBox="0 0 40 40"><path d="M10 6 H30 L38 16 L20 36 L2 16Z" fill="#43c06a" stroke="#1d7a3a" stroke-width="3" stroke-linejoin="round"/><path d="M2 16 H38 M14 6 L20 36 L26 6" fill="none" stroke="#1d7a3a" stroke-width="2"/></svg><b id="gems">3</b><button class="plus" type="button" data-note="Diamanten sind gerade ausverkauft." aria-label="Diamanten kaufen">+</button></div>
 </div>
 <div class="side-l">
   <button class="rb" type="button" data-open="mail"><svg viewBox="0 0 40 40"><rect x="4" y="9" width="32" height="23" rx="3" fill="#fff" stroke="#b8834a" stroke-width="2.5"/><path d="M5 11 L20 23 L35 11" fill="none" stroke="#b8834a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="20" cy="23" r="4" fill="#e0393e"/></svg><b class="badge" id="mailbadge">1</b><span>Post</span></button>
@@ -270,11 +313,17 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   <button class="rb" type="button" data-open="goals"><svg viewBox="0 0 40 40"><path d="M11 6 H29 V14 Q29 24 20 25 Q11 24 11 14Z" fill="#ffd23f" stroke="#c46d00" stroke-width="2.5"/><path d="M11 9 H5 Q5 17 12 18 M29 9 H35 Q35 17 28 18" fill="none" stroke="#c46d00" stroke-width="2.5"/><rect x="17" y="25" width="6" height="5" fill="#c46d00"/><rect x="11" y="30" width="18" height="5" rx="2" fill="#8a5a2b"/></svg><b class="badge" id="goalbadge" hidden>!</b><span>Erfolge</span></button>
 </div>
 <button class="rb gear" id="setbtn" type="button" data-open="settings" aria-label="Einstellungen"><svg viewBox="0 0 40 40"><path d="M20 4 l3 5 l6 -1 l1 6 l5 3 l-3 5 l3 5 l-5 3 l-1 6 l-6 -1 l-3 5 l-3 -5 l-6 1 l-1 -6 l-5 -3 l3 -5 l-3 -5 l5 -3 l1 -6 l6 1z" fill="#fff" stroke="#5b6470" stroke-width="2" stroke-linejoin="round"/><circle cx="20" cy="20" r="6" fill="#5b6470"/></svg></button>
+<div class="side-r">
+  <button class="rb cal" type="button" data-open="calendar"><svg viewBox="0 0 40 40"><rect x="4" y="8" width="32" height="28" rx="4" fill="#fff" stroke="#8a2226" stroke-width="2.5"/><rect x="4" y="8" width="32" height="9" rx="3" fill="#e0393e"/><rect x="11" y="4" width="4" height="8" rx="2" fill="#5a3410"/><rect x="25" y="4" width="4" height="8" rx="2" fill="#5a3410"/><text x="20" y="32" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="14" fill="#8a2226" id="calday">19</text></svg><b class="badge" id="calbadge" hidden>!</b><span>Kalender</span></button>
+  <button class="rb moon" id="nightbtn" type="button" aria-label="Tag oder Nacht"><svg viewBox="0 0 40 40" id="nighticon"></svg><span id="nightlbl">Nacht</span></button>
+</div>
+<button class="rb barn" id="barnbtn" type="button" data-open="barn"><svg viewBox="0 0 40 40"><path d="M4 18 L20 6 L36 18 V36 H4Z" fill="#d6363b" stroke="#7a1418" stroke-width="2.5" stroke-linejoin="round"/><path d="M2 19 L20 5 L38 19" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="13" y="22" width="14" height="14" fill="#fff"/><path d="M13 22 L27 36 M27 22 L13 36" stroke="#d6363b" stroke-width="2.5"/><circle cx="20" cy="15" r="3" fill="#fff"/></svg><b class="badge" id="barnbadge" hidden>0</b><span>Scheune</span></button>
 <button class="rb shop" id="shopbtn" type="button" data-open="shop"><svg viewBox="0 0 40 40"><path d="M5 16 H35 V34 H5Z" fill="#fff3d6" stroke="#8a5a2b" stroke-width="2.5"/><path d="M3 9 H37 L35 17 H5Z" fill="#e0393e" stroke="#8a2226" stroke-width="2"/><path d="M10 9 L9 17 M17 9 V17 M23 9 V17 M30 9 L31 17" stroke="#fff" stroke-width="3"/><rect x="15" y="22" width="10" height="12" fill="#8a5a2b"/></svg><span>Laden</span></button>
 <button id="wheelbtn" type="button" aria-label="Glücksrad öffnen"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" fill="#fff" stroke="#6e3d18" stroke-width="4"/><path d="M30 30 L30 7 A23 23 0 0 1 50 19Z" fill="#9b6ad6"/><path d="M30 30 L50 19 A23 23 0 0 1 50 41Z" fill="#ffd23f"/><path d="M30 30 L50 41 A23 23 0 0 1 30 53Z" fill="#3d8fe0"/><path d="M30 30 L30 53 A23 23 0 0 1 10 41Z" fill="#4caf3e"/><path d="M30 30 L10 41 A23 23 0 0 1 10 19Z" fill="#ffd23f"/><path d="M30 30 L10 19 A23 23 0 0 1 30 7Z" fill="#3d8fe0"/><circle cx="30" cy="30" r="7" fill="#2f6fd6" stroke="#1b4a9a" stroke-width="3"/><path d="M24 0 H36 L30 12Z" fill="#ffc83d" stroke="#a35a00" stroke-width="2.5" stroke-linejoin="round"/></svg></button>
 
 <div id="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle"><div class="board pnl"><div class="ribbon" id="ptitle"></div><button class="px" type="button" aria-label="Schließen">X</button><div id="pbody"></div></div></div>
 <div id="bubble" aria-live="polite"></div>
+<div id="lvlup" aria-live="polite"><div class="lvbox"><svg viewBox="0 0 40 40"><path d="M20 2 L25.3 13.4 L37.8 14.6 L28.4 23 L31 35.4 L20 29 L9 35.4 L11.6 23 L2.2 14.6 L14.7 13.4Z" fill="#3d9be0" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg><b id="lvnum">75</b><p>Level aufgestiegen!</p><small>+ 1 Diamant</small></div></div>
 <div id="note" aria-live="polite"></div>
 <div id="game" role="dialog" aria-modal="true" aria-label="Glücksrad">
   <div class="board">
@@ -376,7 +425,8 @@ const pts = a => a.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
 const tile = (x, y, w = 1, h = 1) => pts([iso(x, y), iso(x + w, y), iso(x + w, y + h), iso(x, y + h)]);
 let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 const ground = [], items = [];
-const put = (x, y, svg) => { const [X, Y] = iso(x, y); items.push({ d: x + y, s: `<g transform="translate(${X.toFixed(1)} ${Y.toFixed(1)})">${svg}</g>` }); };
+const LAMPS = [];
+const put = (x, y, svg) => { if (svg.includes('class="glow"')) LAMPS.push(iso(x, y)); const [X, Y] = iso(x, y); items.push({ d: x + y, s: `<g transform="translate(${X.toFixed(1)} ${Y.toFixed(1)})">${svg}</g>` }); };
 const isRoad = (x, y) => (x >= 13 && x < 15) || (y >= 16 && y < 18);
 
 const sp = {
@@ -483,7 +533,7 @@ function fence(x0, y0, w, d, col = "#fbf3e0") {
 function field(x0, y0, w, d, crop) {
   for (let x = x0; x < x0 + w; x++) for (let y = y0; y < y0 + d; y++) {
     ground.push(`<polygon points="${tile(x + .05, y + .05, .9, .9)}" fill="#9b6b3f" stroke="#7d5230" stroke-width="3"/>`);
-    if (crop) put(x + .5, y + .5, sp[crop]());
+    if (crop) put(x + .5, y + .5, `<g class="crop" data-c="${crop}">${sp[crop]()}</g>`);
   }
 }
 function pen(x0, y0, w, d, animal, count, floor) {
@@ -520,7 +570,7 @@ function factory(x, y, name, wl, wr, rf1, rf2, icon, deco) {
   const w = 2, d = 1.8;
   building(x, y, w, d, 46, 28, wl, wr, rf1, rf2, deco);
   const [X, Y] = iso(x + w / 2, y + d / 2);
-  items.push({ d: x + y + w + d - .9, s: `<g transform="translate(${X.toFixed(0)} ${(Y - 122).toFixed(0)}) scale(1.25)">${sp.bubble(ICON[icon])}</g>` });
+  items.push({ d: x + y + w + d - .9, s: `<g transform="translate(${X.toFixed(0)} ${(Y - 122).toFixed(0)}) scale(1.25)"><g class="prod" data-p="${icon}">${sp.bubble(ICON[icon])}</g></g>` });
   PLACES.push([name, x + w / 2, y + d / 2, 80]);
 }
 function buildWorld() {
@@ -587,7 +637,7 @@ function buildWorld() {
   put(21.4, 14, sp.flowers()); put(23.2, 14.1, sp.flowers("#b98cff")); put(20.1, 9.9, sp.bench());
   put(15.6, 15.6, sp.signpost()); put(11.2, 15.2, sp.well()); put(10.1, 18.6, sp.bench());
   [[19.2, 28.9], [20.4, 29.3], [21.6, 28.9]].forEach(([x, y]) => put(x, y, sp.hive()));
-  { const [X, Y] = iso(20.4, 28.2); items.push({ d: 49.5, s: `<g transform="translate(${X} ${Y - 70})">${sp.bubble(ICON.honey)}</g>` }); PLACES.push(["Bienenstöcke", 20.4, 29, 70]); }
+  { const [X, Y] = iso(20.4, 28.2); items.push({ d: 49.5, s: `<g transform="translate(${X} ${Y - 70})"><g class="prod" data-p="honey">${sp.bubble(ICON.honey)}</g></g>` }); PLACES.push(["Bienenstöcke", 20.4, 29, 70]); }
   put(24.3, 14.6, sp.board());
   put(12.6, 15.5, sp.lamp()); put(15.5, 18.5, sp.lamp()); put(12.6, 18.5, sp.lamp()); put(29.4, 15.5, sp.lamp());
 
@@ -811,13 +861,13 @@ if (!reduced) {
   })(0);
 }
 
-function openGame() { audio(); $("arrow1").style.display = "none"; $("game").classList.add("show"); }
+function openGame() { audio(); $("arrow1").style.display = "none"; ST.sawWheel = 1; save(); $("game").classList.add("show"); }
 function reset() {
   stars = 0; spinning = false; document.querySelectorAll(".slot").forEach(s => s.classList.remove("got"));
   $("spin").disabled = false; $("spin").textContent = "Drehen!"; $("arrow2").style.visibility = "";
   $("jack").classList.remove("show", "open"); $("gift").classList.remove("open"); $("gift").disabled = false;
   $("jsub").textContent = "3 Sterne! Dein geheimer Hauptgewinn wartet …";
-  $("game").classList.remove("show"); $("arrow1").style.display = "";
+  $("game").classList.remove("show");
 }
 $("gift").querySelector("svg").innerHTML = $("giftsym").innerHTML;
 $("gift").addEventListener("click", () => {
@@ -828,7 +878,7 @@ $("gift").addEventListener("click", () => {
 });
 $("spin").addEventListener("click", spin);
 $("wheelbtn").addEventListener("click", () => { if (stars >= 3 && !spinning) { $("jack").classList.add("show"); return; } openGame(); });
-$("x").addEventListener("click", () => { if (!spinning) { $("game").classList.remove("show"); if (stars < 3) $("arrow1").style.display = ""; } });
+$("x").addEventListener("click", () => { if (!spinning) $("game").classList.remove("show"); });
 $("again").addEventListener("click", reset);
 
 
@@ -844,12 +894,25 @@ let nt = 0;
 function note(text) { const n = $("note"); n.textContent = text; n.classList.add("show"); clearTimeout(nt); nt = setTimeout(() => n.classList.remove("show"), 2200); }
 function tapWorld(e, t) {
   audio();
+  const pr = t && t.closest && t.closest(".prod");
+  if (pr && !pr.classList.contains("got")) {
+    const k = PROD[pr.dataset.p]; pr.classList.add("got"); gain(k, 1, 10, e.clientX, e.clientY); chime2();
+    setTimeout(() => pr.classList.remove("got"), 25000); return;
+  }
+  const cr = t && t.closest && t.closest(".crop");
+  if (cr) {
+    if (cr.classList.contains("cut")) { bubble(e.clientX, e.clientY, "Wächst noch …"); return; }
+    cr.classList.add("cut"); gain(cr.dataset.c, 1, 3, e.clientX, e.clientY); tone(520, 0, .05, "square", .05); tone(780, .05, .07, "triangle", .07);
+    setTimeout(() => cr.classList.remove("cut"), 20000); return;
+  }
   const a = t && t.closest && t.closest(".ani");
   if (a) {
     const k = a.dataset.a, [txt, f] = SOUNDS[k];
     a.classList.remove("hop"); void a.getBBox(); a.classList.add("hop");
     tone(f, 0, .12, "triangle", .12); tone(f * 1.25, .1, .16, "triangle", .1);
     bubble(e.clientX, e.clientY, "♥ " + txt);
+    const ap = ANIPROD[k], now = Date.now();
+    if (ap && !(+a.dataset.cd > now)) { a.dataset.cd = now + 30000; setTimeout(() => gain(ap, 1, 5, e.clientX, e.clientY + 30), 250); }
     if (!petted.has(k)) { petted.add(k); if (petted.size === KINDS.length) { note("Erfolg: Alle Tiere begrüßt!"); $("goalbadge").hidden = false; } }
     return;
   }
@@ -862,10 +925,76 @@ const SHOP = [["Schneemann", 450, sp.snowman()], ["Lichterkette", 1200, '<g tran
 const PANELS = {
   mail: () => ["Post", `<div class="letter"></div><p style="text-align:center;margin:14px 0 0"><button class="btn" type="button" data-go="wheel">Zum Glücksrad!</button></p>`, b => { b.querySelector(".letter").textContent = LETTER; mailRead = true; $("mailbadge").hidden = true; }],
   friends: () => ["Freunde", [["M", "#2f8fe0", "Matthias", "Level ∞ · Bester Nachbar", "Seine Farm ist noch im Bau …"], ["W", "#e0393e", "Weihnachtsmann", "Level 99 · Nordpol", "Der hat gerade sehr viel zu tun!"], ["R", "#a0612c", "Rudi Rentier", "Level 12 · Fliegt gern", "Rudi ist gerade unterwegs."]].map(([l, c, n, t, m]) => `<div class="prow"><div class="pav" style="background:${c}">${l}</div><div class="pt"><b>${n}</b>${t}</div><button class="btn blue" type="button" data-note="${m}">Besuchen</button></div>`).join("")],
-  goals: () => ["Erfolge", [["Post lesen", mailRead ? 1 : 0, 1], ["Alle Tiere begrüßen (antippen)", petted.size, KINDS.length], ["Am Glücksrad drehen", Math.min(spins, 3), 3], ["Den Jackpot knacken", stars >= 3 ? 1 : 0, 1]].map(([n, v, m]) => `<div class="prow"><div class="pav" style="background:${v >= m ? "#43b02a" : "#c9a36a"}">${v >= m ? "✓" : "★"}</div><div class="pt"><b class="${v >= m ? "done" : ""}">${n}</b>${v} / ${m}<div class="bar"><i style="width:${(v / m * 100).toFixed(0)}%"></i></div></div></div>`).join(""), () => { $("goalbadge").hidden = true; }],
-  shop: () => ["Laden", `<div class="grid">${SHOP.map(([n, p, svg]) => `<div class="item" role="button" tabindex="0" data-note="Ausverkauft! Schau lieber mal beim Glücksrad vorbei."><svg viewBox="-38 -76 76 84">${svg}</svg>${n}<small><svg viewBox="0 0 40 40" style="width:16px;height:16px;margin:0"><circle cx="20" cy="20" r="17" fill="#ffd23f" stroke="#c46d00" stroke-width="4"/></svg>${p.toLocaleString("de-DE")}</small></div>`).join("")}</div>`],
-  settings: () => ["Einstellungen", `<div class="tog">Ton<button class="sw" type="button" role="switch" data-sw="sound" aria-checked="${!muted}" aria-label="Ton"></button></div><div class="tog">Schneefall<button class="sw" type="button" role="switch" data-sw="snow" aria-checked="${$("snow").style.display !== "none"}" aria-label="Schneefall"></button></div><p class="help">Ziehen: Farm verschieben · Zwei Finger: zoomen · Tiere und Gebäude antippen!</p><p class="help" style="text-align:center">Farmazie · mit ♥ gemacht</p>`]
+  goals: () => ["Erfolge", [["Post lesen", mailRead ? 1 : 0, 1], ["Alle Tiere begrüßen (antippen)", petted.size, KINDS.length], ["Am Glücksrad drehen", Math.min(spins, 3), 3], ["10 Sachen ernten oder sammeln", Math.min(ST.got, 10), 10], ["Etwas in der Scheune verkaufen", Math.min(ST.sold, 1), 1], ["Etwas im Laden kaufen", Math.min(ST.bought.length, 1), 1], ["Ein Kalendertürchen öffnen", Math.min(ST.cal.length, 1), 1], ["Den Jackpot knacken", stars >= 3 ? 1 : 0, 1]].map(([n, v, m]) => `<div class="prow"><div class="pav" style="background:${v >= m ? "#43b02a" : "#c9a36a"}">${v >= m ? "✓" : "★"}</div><div class="pt"><b class="${v >= m ? "done" : ""}">${n}</b>${v} / ${m}<div class="bar"><i style="width:${(v / m * 100).toFixed(0)}%"></i></div></div></div>`).join(""), () => { $("goalbadge").hidden = true; }],
+  shop: () => ["Laden", `<div class="grid">${SHOP.map(([n, p, svg], i) => `<div class="item${ST.bought.includes(i) ? " owned" : ST.coins < p ? " poor" : ""}" role="button" tabindex="0" data-buy="${i}"><svg viewBox="-38 -76 76 84">${svg}</svg>${n}<small><svg viewBox="0 0 40 40" style="width:16px;height:16px;margin:0"><circle cx="20" cy="20" r="17" fill="#ffd23f" stroke="#c46d00" stroke-width="4"/></svg>${fmt(p)}</small></div>`).join("")}</div><p class="help" style="text-align:center">Gekauftes steht sofort auf deiner Farm!</p>`],
+  barn: () => { const tot = Object.values(ST.inv).reduce((a, b) => a + b, 0); return ["Scheune", `<div class="cap">Lager ${tot} / 100<div class="bar"><i style="width:${Math.min(100, tot)}%"></i></div></div><div class="inv">${Object.entries(GOODS).map(([k, [n, e, pr]]) => `<div class="slot2${ST.inv[k] ? "" : " empty"}"><i>${e}</i>${n}<em>× ${ST.inv[k] || 0}</em>${ST.inv[k] ? `<button class="btn" type="button" data-sell="${k}">+${fmt(ST.inv[k] * pr)}</button>` : ""}</div>`).join("")}</div><p class="help" style="text-align:center">Ernte Felder, tippe Tiere und die Blasen über den Fabriken an!</p>`]; },
+  calendar: () => ["Adventskalender", `<div class="cal-grid">${Array.from({ length: 24 }, (_, i) => { const d = i + 1, op = ST.cal.includes(d), lk = d > today(); return `<button type="button" class="door${op ? " open" : ""}${lk ? " locked" : ""}${d === today() && !op ? " today" : ""}" data-door="${d}">${op ? "✓" : d}</button>`; }).join("")}</div><div class="calmsg" id="calmsg">${today() >= 1 ? "Tippe auf das heutige Türchen!" : "Ab dem 1. Dezember geht's los!"}</div>`],
+  settings: () => ["Einstellungen", `<div class="tog">Nachtmodus<button class="sw" type="button" role="switch" data-sw="night" aria-checked="${document.body.classList.contains("night")}" aria-label="Nachtmodus"></button></div><div class="tog">Ton<button class="sw" type="button" role="switch" data-sw="sound" aria-checked="${!muted}" aria-label="Ton"></button></div><div class="tog">Schneefall<button class="sw" type="button" role="switch" data-sw="snow" aria-checked="${$("snow").style.display !== "none"}" aria-label="Schneefall"></button></div><p class="help">Ziehen: Farm verschieben · Zwei Finger: zoomen · Tiere und Gebäude antippen!</p><p class="help" style="text-align:center">Farmazie · mit ♥ gemacht</p>`]
 };
+const GOODS = { wheat: ["Weizen", "🌾", 6], carrot: ["Karotten", "🥕", 8], egg: ["Eier", "🥚", 12], milk: ["Milch", "🥛", 18], wool: ["Wolle", "🧶", 24], goatmilk: ["Ziegenmilch", "🍼", 20], truffle: ["Trüffel", "🍄", 30], feather: ["Federn", "🪶", 10], bread: ["Brot", "🍞", 35], feed: ["Futter", "🌽", 15], butter: ["Butter", "🧈", 40], sugar: ["Zucker", "🍬", 28], honey: ["Honig", "🍯", 45] };
+const PROD = { bread: "bread", feed: "feed", milk: "butter", sugar: "sugar", honey: "honey" };
+const ANIPROD = { chicken: "egg", cow: "milk", sheep: "wool", goat: "goatmilk", pig: "truffle", duck: "feather" };
+const LV = l => 6000 + (l - 74) * 1000;
+const ST = Object.assign({ coins: 56212, gems: 3, xp: 5600, lvl: 74, inv: {}, bought: [], cal: [], got: 0, sold: 0, sawWheel: 0 }, (() => { try { return JSON.parse(localStorage.getItem("giftday1")) || {}; } catch (e) { return {}; } })());
+function save() { try { localStorage.setItem("giftday1", JSON.stringify(ST)); } catch (e) {} }
+const fmt = n => Math.round(n).toLocaleString("de-DE").replace(/\./g, " ");
+function today() { const d = new Date(); return d.getMonth() === 11 ? d.getDate() : d.getMonth() < 11 && d.getFullYear() <= 2026 ? 0 : 24; }
+let shown = ST.coins;
+function hud() {
+  $("gems").textContent = ST.gems;
+  const need = LV(ST.lvl); $("xpbar").style.width = Math.min(100, ST.xp / need * 100) + "%"; $("xptxt").textContent = `${fmt(ST.xp)} / ${fmt(need)} XP`;
+  document.querySelector(".lvl b").textContent = ST.lvl;
+  const tot = Object.values(ST.inv).reduce((a, b) => a + b, 0); $("barnbadge").hidden = !tot; $("barnbadge").textContent = tot;
+  $("calday").textContent = Math.max(1, Math.min(24, today() || 1)); $("calbadge").hidden = !(today() >= 1 && today() <= 24 && !ST.cal.includes(today()));
+  const step = () => { const d = ST.coins - shown; if (Math.abs(d) < 1) shown = ST.coins; else { shown += d * .2; requestAnimationFrame(step); } $("coins").textContent = fmt(shown); };
+  step();
+}
+function floatText(x, y, txt) { const f = document.createElement("div"); f.className = "float"; f.textContent = txt; f.style.left = x + "px"; f.style.top = y + "px"; document.body.appendChild(f); setTimeout(() => f.remove(), 1500); }
+function addXP(n) {
+  ST.xp += n;
+  if (ST.xp >= LV(ST.lvl)) { ST.xp -= LV(ST.lvl); ST.lvl++; ST.gems++; $("lvnum").textContent = ST.lvl; $("lvlup").classList.add("show"); fanfare(); burst(innerWidth / 2, innerHeight / 2, 120, ["#ffd23f", "#3d9be0", "#fff", "#e0393e"]); setTimeout(() => $("lvlup").classList.remove("show"), 2600); }
+}
+function gain(k, n, xp, x, y) {
+  ST.inv[k] = (ST.inv[k] || 0) + n; ST.got += n; addXP(xp);
+  floatText(x, y, `+${n} ${GOODS[k][1]} ${GOODS[k][0]}`); setTimeout(() => floatText(x + 30, y + 26, `+${xp} XP`), 180);
+  save(); hud();
+}
+function chime2() { tone(880, 0, .08, "triangle", .1); tone(1320, .08, .12, "triangle", .08); }
+function sell(k, e) {
+  const n = ST.inv[k] || 0; if (!n) return; const c = n * GOODS[k][2];
+  ST.coins += c; ST.sold += n; delete ST.inv[k]; addXP(n); save(); hud();
+  floatText(e.clientX, e.clientY, `+${fmt(c)} Münzen`); tone(988, 0, .07, "square", .05); tone(1319, .07, .12, "square", .05);
+  $("pbody").innerHTML = PANELS.barn()[1];
+}
+const SLOTS = [[16.1, 11], [19.7, 11.2], [16.2, 12.8], [19.9, 13.1], [1.3, 15.3], [3.2, 15.6], [6.3, 15.4], [24.6, 9], [22.2, 15.3], [18.3, 10.6]];
+function placeBought(i) {
+  const [x, y] = SLOTS[ST.bought.indexOf(i) % SLOTS.length], [X, Y] = iso(x, y), g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  g.setAttribute("transform", `translate(${X} ${Y})`); g.innerHTML = SHOP[i][2]; $("world").appendChild(g); return [X, Y];
+}
+function buy(i, e) {
+  const [n, p] = SHOP[i];
+  if (ST.bought.includes(i)) { note(`${n} steht schon auf deiner Farm.`); return; }
+  if (ST.coins < p) { note("Nicht genug Münzen – verkauf was aus der Scheune!"); return; }
+  ST.coins -= p; ST.bought.push(i); addXP(25); save(); hud(); placeBought(i);
+  $("panel").classList.remove("show"); note(`${n} steht jetzt auf deiner Farm!`); chime2();
+}
+const CAL = ["Heute gibt's extra Münzen für dich!", "Kuschelzeit mit den Kühen!", "Heißer Kakao wartet auf dich.", "Die Hühner sagen: Gack, du bist toll!", "Schneeballschlacht? Du gewinnst!", "Die Schafe haben dir was gespart."];
+function openDoor(d, el) {
+  if (d > today()) { $("calmsg").textContent = `Noch ${d - today()} Tag${d - today() > 1 ? "e" : ""} warten!`; return; }
+  if (ST.cal.includes(d)) { $("calmsg").textContent = "Das Türchen ist schon offen."; return; }
+  ST.cal.push(d);
+  let msg;
+  if (d === 24) { ST.gems += 5; ST.coins += 5000; msg = "Frohe Weihnachten! +5 000 Münzen, +5 Diamanten. Und schau mal ins Glücksrad …"; fanfare(); rain && rain(); }
+  else if (d % 3 === 0) { ST.gems += 1; msg = "Ein Diamant – weil du ein Schatz bist! +1 Diamant"; }
+  else { const c = 500 + (d * 137) % 1500; ST.coins += c; msg = `${CAL[d % CAL.length]} +${fmt(c)} Münzen`; }
+  addXP(50); save(); hud(); chime(); const r = el.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 40, ["#ffd23f", "#fff", "#e0393e"]);
+  $("pbody").innerHTML = PANELS.calendar()[1]; $("calmsg").textContent = msg;
+}
+const SUN = '<circle cx="20" cy="20" r="8" fill="#ffd23f" stroke="#c46d00" stroke-width="2"/><g stroke="#ffd23f" stroke-width="3" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M8 32l3.5-3.5M28.5 11.5L32 8"/></g>';
+const MOON = '<path d="M26 6 A15 15 0 1 0 34 26 A12 12 0 1 1 26 6Z" fill="#fff6c8" stroke="#c9b25a" stroke-width="2"/><circle cx="10" cy="9" r="1.6" fill="#fff"/><circle cx="33" cy="12" r="1.2" fill="#fff"/>';
+function setNight(on) { document.body.classList.toggle("night", on); $("nighticon").innerHTML = on ? SUN : MOON; $("nightlbl").textContent = on ? "Tag" : "Nacht"; }
+$("nightbtn").addEventListener("click", () => { audio(); tone(on2() ? 523 : 392, 0, .15, "sine", .1); setNight(!document.body.classList.contains("night")); });
+const on2 = () => document.body.classList.contains("night");
 function openPanel(k) {
   audio(); tone(880, 0, .05, "triangle", .08);
   const [title, html, after] = PANELS[k]();
@@ -877,14 +1006,23 @@ document.querySelectorAll(".plus").forEach(b => b.addEventListener("click", () =
 $("panel").addEventListener("click", e => {
   if (e.target === $("panel") || e.target.closest(".px")) { $("panel").classList.remove("show"); return; }
   const n = e.target.closest("[data-note]"); if (n) note(n.dataset.note);
+  const b = e.target.closest("[data-buy]"); if (b) buy(+b.dataset.buy, e);
+  const sl = e.target.closest("[data-sell]"); if (sl) sell(sl.dataset.sell, e);
+  const dr = e.target.closest("[data-door]"); if (dr) openDoor(+dr.dataset.door, dr);
   if (e.target.closest("[data-go]")) { $("panel").classList.remove("show"); openGame(); }
   const sw = e.target.closest("[data-sw]");
   if (sw) {
     const on = sw.getAttribute("aria-checked") !== "true"; sw.setAttribute("aria-checked", on);
-    if (sw.dataset.sw === "sound") muted = !on; else $("snow").style.display = on ? "" : "none";
+    if (sw.dataset.sw === "sound") muted = !on; else if (sw.dataset.sw === "night") setNight(on); else $("snow").style.display = on ? "" : "none";
   }
 });
 buildWorld(); placeCart(); drawWheel(); startCam();
+$("lights").setAttribute("viewBox", `${VB.x} ${VB.y} ${VB.w} ${VB.h}`);
+$("lights").innerHTML = '<defs><radialGradient id="lg"><stop offset="0" stop-color="#ffd98a" stop-opacity=".95"/><stop offset=".4" stop-color="#ffb84a" stop-opacity=".45"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></radialGradient></defs>' + LAMPS.map(([X, Y]) => `<ellipse cx="${X}" cy="${Y - 40}" rx="170" ry="120" fill="url(#lg)"/>`).join("") + `<ellipse cx="${CART[0]}" cy="${CART[1] - 120}" rx="300" ry="220" fill="url(#lg)"/>`;
+ST.bought.forEach(placeBought);
+if (ST.sawWheel) $("arrow1").style.display = "none";
+{ const h = new Date().getHours(); setNight(h >= 17 || h < 7); }
+hud();
 requestAnimationFrame(() => requestAnimationFrame(() => { try { window.webkit.messageHandlers.ready.postMessage(1); } catch (e) {} }));
 }
 </script>
