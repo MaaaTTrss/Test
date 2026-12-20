@@ -48,6 +48,12 @@ body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;
 #world .glow{animation:glow 2s ease-in-out infinite alternate}@keyframes glow{to{opacity:.6}}
 #snow,#fx{position:fixed;inset:0;pointer-events:none}
 #snow{z-index:3}#fx{z-index:60}
+#juck{position:absolute;width:100px;height:130px;padding:0;border:0;background:none;cursor:pointer;animation:jbob 2.4s ease-in-out infinite;transform-origin:50% 100%}
+#juck svg{width:100%;height:100%;display:block;overflow:visible}
+@keyframes jbob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-3px)}}
+#juck .jbub{position:absolute;right:-14px;top:-10px;width:34px;height:34px;border-radius:50%;background:#ffd23f;border:3px solid #fff;font:400 22px/28px "Lilita One",sans-serif;color:#7a4a00;box-shadow:0 2px 6px #0004;animation:jpulse 1.2s ease-in-out infinite}
+#juck.calm .jbub{display:none}
+@keyframes jpulse{50%{transform:scale(1.18)}}
 #cart{position:absolute;width:380px;height:330px;padding:0;border:0;background:none;cursor:pointer}
 #cart svg{width:100%;height:100%;display:block;overflow:visible}
 #cwheel{transform-origin:296px 112px;transform-box:view-box;animation:spinIdle 16s linear infinite}
@@ -271,6 +277,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   </div>
   <canvas id="scene"></canvas>
   <div id="cw">
+    <button id="juck" type="button" aria-label="Juck, der Schneemann"><svg viewBox="-50 -120 100 130"><ellipse cx="0" cy="4" rx="30" ry="8" fill="#0002"/><circle cx="0" cy="-20" r="26" fill="#fff" stroke="#c9d8e0" stroke-width="2.5"/><circle cx="0" cy="-60" r="19" fill="#fff" stroke="#c9d8e0" stroke-width="2.5"/><circle cx="-6" cy="-64" r="2.6" fill="#222"/><circle cx="7" cy="-64" r="2.6" fill="#222"/><path d="M1 -58 l16 4 l-16 3z" fill="#ff8a00"/><path d="M-8 -52 q8 6 16 0" stroke="#222" stroke-width="2" fill="none"/><path d="M-17 -45 q17 10 34 0 l3 7 q-20 10 -40 0z" fill="#e0393e"/><path d="M10 -42 l4 18 l7 -2 l-4 -16z" fill="#c62a2f"/><path d="M-15 -78 h30 l-4 -30 h-22z" fill="#c8a868" stroke="#7a5a2a" stroke-width="2"/><rect x="-20" y="-80" width="40" height="6" rx="3" fill="#c8a868" stroke="#7a5a2a" stroke-width="2"/><rect x="-15" y="-86" width="30" height="5" fill="#2f6bd6"/><circle cx="0" cy="-28" r="2.6" fill="#333"/><circle cx="0" cy="-17" r="2.6" fill="#333"/><circle cx="0" cy="-6" r="2.6" fill="#333"/><path d="M-24 -28 L-46 -46 M-38 -39 l-6 -2 M24 -28 L46 -50 M40 -45 l6 -3" stroke="#6b4a2a" stroke-width="3" stroke-linecap="round"/></svg><span class="jbub">?</span></button>
     <button id="cart" type="button" aria-label="Glücksrad öffnen">
       <svg viewBox="0 0 380 330">
         <g class="cfix">
@@ -835,6 +842,7 @@ const CART = iso(17.2, 14.6);
 function placeCart() {
   const mx = CART[0] - VB.x, my = CART[1] - VB.y;
   $("cart").style.left = (mx - 190) + "px"; $("cart").style.top = (my - 310) + "px";
+  $("juck").style.left = (mx - 300) + "px"; $("juck").style.top = (my - 120) + "px";
  
   $("cseg").innerHTML = WHEEL.map((k, i) => `<path d="${slice(88, i, 296, 112)}" fill="${segCol(i)}" stroke="#fff" stroke-width="2"/>`).join("");
 }
@@ -860,11 +868,11 @@ function startCam() {
   const [cx, cy] = iso(13.6, 17.4);
   tx = innerWidth / 2 - (cx - VB.x) * z; ty = innerHeight / 2 - (cy - VB.y) * z; clamp();
 }
-const ptrs = new Map(); let moved = 0, pinch = null, downOnCart = false, downT = null;
+const ptrs = new Map(); let moved = 0, pinch = null, downOnJuck = false, downOnCart = false, downT = null;
 const view = $("view");
 view.addEventListener("pointerdown", e => {
   view.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
-  if (ptrs.size === 1) { moved = 0; downT = e.target; downOnCart = !!e.target.closest("#cart"); view.classList.add("drag"); }
+  if (ptrs.size === 1) { moved = 0; downT = e.target; downOnCart = !!e.target.closest("#cart"); downOnJuck = !!e.target.closest("#juck"); view.classList.add("drag"); }
   if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z }; }
 });
 view.addEventListener("pointermove", e => {
@@ -879,7 +887,7 @@ view.addEventListener("pointermove", e => {
 const up = e => {
   if (!ptrs.has(e.pointerId)) return; ptrs.delete(e.pointerId);
   if (ptrs.size < 2) pinch = null;
-  if (ptrs.size === 0) { view.classList.remove("drag"); if (downOnCart && moved < 12) openGame(); else if (moved < 12) tapWorld(e, hitTest(e.clientX, e.clientY) || downT); }
+  if (ptrs.size === 0) { view.classList.remove("drag"); if (downOnJuck && moved < 12) juckTap(); else if (downOnCart && moved < 12) openGame(); else if (moved < 12) tapWorld(e, hitTest(e.clientX, e.clientY) || downT); }
 };
 view.addEventListener("pointerup", up); view.addEventListener("pointercancel", up);
 view.addEventListener("wheel", e => { e.preventDefault(); const nz = Math.min(ZMAX, Math.max(zMin(), z * (e.deltaY < 0 ? 1.1 : .9))); tx = e.clientX - (e.clientX - tx) * nz / z; ty = e.clientY - (e.clientY - ty) * nz / z; z = nz; clamp(); }, { passive: false });
@@ -1103,7 +1111,7 @@ const PLACES = [["Farmhaus", 22.7, 12, 90], ["Hühnerstall", 1.9, 1.9], ["Hühne
 let bt = 0;
 function bubble(x, y, text) { const b = $("bubble"); b.textContent = text; b.style.left = x + "px"; b.style.top = (y - 14) + "px"; b.classList.add("show"); clearTimeout(bt); bt = setTimeout(() => b.classList.remove("show"), 1300); }
 let nt = 0;
-function note(text) { const n = $("note"); n.textContent = text; n.classList.add("show"); clearTimeout(nt); nt = setTimeout(() => n.classList.remove("show"), 2200); }
+function note(text, ms) { const n = $("note"); n.textContent = text; n.classList.add("show"); clearTimeout(nt); nt = setTimeout(() => n.classList.remove("show"), ms || 2200); }
 const PICKCD = new Map(), ANICNT = {}, ANIMAP = new WeakMap();
 function aniName(o, kind) { if (!ANIMAP.has(o)) { const l = NAMES[kind] || ["Schnuffel"]; ANICNT[kind] = (ANICNT[kind] || 0) + 1; ANIMAP.set(o, l[(ANICNT[kind] - 1) % l.length]); } return ANIMAP.get(o); }
 let HUNT = [];
@@ -1112,6 +1120,30 @@ function findGold(i, e) {
   if (ST.gold.length >= 5) { unlock("gold"); setTimeout(repairCart, 1200); note("Alle 5 Sterne gefunden! Jetzt wird repariert …"); }
   else note(`Goldener Stern gefunden! ${ST.gold.length}/5`);
   redraw();
+}
+let juckN = 0, juckLast = -1;
+function juckArea(x, y) {
+  if (x > 15 && y > 18) return "bei den Schweinen und Schafen";
+  if (x < 12.5 && y > 15) return "im Wintergarten bei den Eisbrunnen";
+  if (x < 12.5 && y < 12) return "bei den Hühnern und Ziegen am Fluss";
+  if (x > 15 && y < 10) return "bei den Kühen und Pferden";
+  if (x > 18) return "beim Farmhaus";
+  return "ganz in der Nähe der Kreuzung";
+}
+function juckTap() {
+  audio(); tone(660, 0, .08, "triangle", .08); tone(880, .08, .1, "triangle", .08);
+  const r = $("juck").getBoundingClientRect(), bx = r.left + r.width / 2, by = r.top;
+  if (ST.gold.length >= 5) { bubble(bx, by, stars >= 3 ? "Frohe Weihnachten, Leonie! ☃" : "Der Wagen läuft wieder! Tipp ihn an!"); return; }
+  const left = ST.hunt.map((p, i) => i).filter(i => !ST.gold.includes(i));
+  const [jx, jy] = [15.9, 17.6], d = i => Math.hypot(ST.hunt[i][0] - jx, ST.hunt[i][1] - jy);
+  const i = left.sort((a, b) => d(a) - d(b))[0], [x, y] = ST.hunt[i];
+  if (i !== juckLast) { juckLast = i; juckN = 0; }
+  juckN++;
+  const sx = (x - y) - (jx - jy), sy = (x + y) - (jx + jy);
+  const dir = [sy < -4 ? "oben" : sy > 4 ? "unten" : "", sx > 4 ? "rechts" : sx < -4 ? "links" : ""].filter(Boolean).join(" ") || "gleich hier";
+  if (juckN === 1) { bubble(bx, by, "Psst, Leonie!"); note(`Juck: „Ich hab einen Stern gesehen – ${juckArea(x, y)}, ${dir === "gleich hier" ? "ganz in meiner Nähe" : dir + " von mir"}!“`, 5000); }
+  else if (juckN === 2) { bubble(bx, by, "Ich zeig's dir!"); note("Juck: „Komm, ich bring dich hin. Schau genau hin, er funkelt!“", 4000); const [X, Y] = iso(x, y); flyTo(X, Y + 20); }
+  else { bubble(bx, by, "Da, da, da! ☃"); note(`Juck: „Noch ${left.length} ${left.length === 1 ? "Stern" : "Sterne"}! Der funkelnde da – tipp ihn an!“`, 4000); const [X, Y] = iso(x, y); flyTo(X, Y + 20); }
 }
 function cartState() { const br = ST.gold.length < 5, c = $("cart"); c.classList.toggle("broken", br); c.querySelector(".cfix").setAttribute("filter", br ? "url(#rusty)" : ""); c.setAttribute("aria-label", br ? "Kaputter alter Wagen" : "Glücksrad öffnen"); }
 function repairCart() {
@@ -1122,7 +1154,7 @@ function repairCart() {
       const r = c.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 90, ["#ffd23f", "#fff2a8", "#e0393e", "#43b02a", "#4fb6ff"]); fanfare();
       note("Der Wagen ist repariert! Tipp ihn an …"); }, 1600); }, 900);
 }
-function goldHud() { const h = $("goldhud"); h.innerHTML = `<b>★</b> ${ST.gold.length}/5`; h.classList.toggle("done", ST.gold.length >= 5); }
+function goldHud() { $("juck").classList.toggle("calm", ST.gold.length >= 5); const h = $("goldhud"); h.innerHTML = `<b>★</b> ${ST.gold.length}/5`; h.classList.toggle("done", ST.gold.length >= 5); }
 function pickUp(q, e) {
   const now = Date.now(), k = q[0];
   if (PICKCD.get(q) > now) { bubble(e.clientX, e.clientY, k === "sm" ? "Brrr, kalt!" : "Gleich wieder …"); return; }
