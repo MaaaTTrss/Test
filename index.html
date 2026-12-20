@@ -167,6 +167,11 @@ body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;
 .flymail{position:fixed;left:0;top:0;z-index:60;width:44px;height:44px;font-size:38px;line-height:44px;text-align:center;pointer-events:none;filter:drop-shadow(0 3px 4px #0006)}
 .rb.ping{animation:ping .6s}
 @keyframes ping{30%{transform:scale(1.3) rotate(-8deg)}60%{transform:scale(.95) rotate(5deg)}}
+.crates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.crate{background:#d9a35c;background-image:repeating-linear-gradient(90deg,#0000 0 30px,#b97e3a 30px 33px);border:3px solid #7a4a1a;border-radius:12px;padding:8px 6px 10px;text-align:center;color:#3b2208;display:flex;flex-direction:column;align-items:center;gap:3px}
+.crate .ce{font-size:34px;line-height:1.1}.crate b{font:400 16px/1.1 "Lilita One",sans-serif}.crate small{font:800 13px Nunito,sans-serif}
+.crate .btn{font-size:15px;padding:6px 12px;margin-top:4px}.crate .btn.off{filter:grayscale(.8);opacity:.75}
+.crate.done{background:#9fd27f;background-image:none;border-color:#2c7d17}
 .prow{display:flex;align-items:center;gap:12px;background:#fff8e6;border:3px solid #e0a000;border-radius:14px;padding:8px 12px;margin-bottom:8px}
 .prow .pav{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:400 24px/1 "Lilita One",sans-serif;color:#fff;border:3px solid #fff;box-shadow:0 0 0 2px #b8834a;flex:none}
 .prow .pt{flex:1;font:800 15px/1.25 Nunito,sans-serif;color:#5a3410}.prow .pt b{display:block;font:400 19px/1.1 "Lilita One",sans-serif;color:var(--ink)}.prow .pt b small{display:block;font:700 13px/1.2 Nunito,sans-serif;color:#8a6a3a;margin:2px 0 3px}
@@ -1134,17 +1139,16 @@ const LETTERS = [
   { id: "code", when: "buy", title: "Psst … ein Geheimnis", text: "Liebe Leonie,\n\noben im Laden gibt es ein geheimes Feld. Der Code dazu ist ein Datum, das nur wir zwei kennen: der Tag, an dem aus uns ein Uns wurde.\n\nTag und Monat, 4 Ziffern. Viel Glück!\n\n♥" },
   { id: "collect", when: "collect", title: "Fleißige Bäuerin", text: "Liebe Leonie,\n\nschon 15 Sachen gesammelt – die Tiere lieben dich!\n\nFrohe Weihnachten!" },
   { id: "gold", when: "gold", title: "Alle Sterne gefunden!", text: "Liebe Leonie,\n\ndu hast alle 5 goldenen Sterne gefunden! Der alte Wagen ist wieder wie neu! Schau ihn dir mal genauer an …\n\nFrohe Weihnachten!" },
-  { id: "gold1", when: "gold1", title: "Der erste Stern!", text: "Liebe Leonie,\n\nda funkelt er – dein erster goldener Stern! Noch 4, dann läuft der alte Wagen wieder.\n\nIch wusste, dass du gute Augen hast.\n\nMatthias ♥" },
   { id: "gold3", when: "gold3", title: "Schon 3 von 5!", text: "Liebe Leonie,\n\ndrei Sterne hast du schon! Juck behauptet zwar, du schaffst das nie, aber Juck ist ein Schneemann. Was weiß der schon.\n\nNur noch zwei!\n\nMatthias" },
   { id: "drop", when: "drop", title: "Post vom Nordpol", text: "Ho ho ho, Leonie!\n\nHast du mein Geschenk gefunden? Ich fliege jeden Tag über deine Farm und werfe ab und zu noch eins ab. Schau einfach mal nach oben!\n\nDein Weihnachtsmann 🎅" },
   { id: "animals", when: "animals", title: "Die Tiere haben abgestimmt", text: "Liebe Leonie,\n\nalle Tiere haben sich beraten und sind sich einig: Du bist offiziell die beste Bäuerin der Welt. Bella die Kuh hat vor Rührung geweint.\n\nIch auch ein bisschen.\n\nMatthias" },
   { id: "album", when: "album", title: "Unsere Fotos", text: "Liebe Leonie,\n\nhast du dir unsere Fotos angeschaut? Ich hätte noch hundert mehr reinpacken können – mit dir wird einfach jedes Foto schön.\n\nAuf noch ganz viele mehr ♥\n\nMatthias" },
-  { id: "day", when: "day", title: "Guten Morgen, Farm!", text: "Guten Morgen, Leonie!\n\nDie Hühner sind wach, die Kühe auch, und der Kaffee wäre fertig, wenn es hier einen gäbe.\n\nSchönen Tag auf deiner Farm!\n\nMatthias ☀" },
   { id: "sb", when: "sb", title: "Revanche!", text: "Leonie,\n\ndas war pures Glück. Nächstes Mal treffe ICH DICH. Mit einem riesigen Schneeball. Mitten ins Gesicht.\n\nOkay, ich hab keine Arme. Aber trotzdem.\n\nJuck ☃" },
   { id: "beatM", when: "beatM", title: "Offizielle Beschwerde", text: "Liebe Leonie,\n\nhiermit lege ich offiziell Beschwerde ein. Das war Betrug. Juck hat dir bestimmt geholfen.\n\n… Okay. Du bist besser. Gratuliere.\n\nMatthias (beleidigt)" },
   { id: "lvl", when: "lvl", title: "Level 75!", text: "Liebe Leonie,\n\nLevel 75! Deine Farm wird langsam zur Legende. Bald kennt dich jeder Bauer im ganzen Land.\n\nIch bin stolz auf dich ♥\n\nMatthias" },
   { id: "secret", when: "secret", title: "Natürlich weißt du's noch", text: "Liebe Leonie,\n\nnatürlich hast du unseren Tag nicht vergessen. Ich auch nicht – und ich werd ihn nie vergessen.\n\nDanke für jeden einzelnen Tag seitdem ♥\n\nMatthias" },
   { id: "x24", when: "x24", title: "Heiligabend!", text: "Liebe Leonie,\n\nheute ist Heiligabend! Das letzte Türchen ist offen – und ich freu mich so sehr, diesen Abend mit dir zu verbringen.\n\nFrohe Weihnachten, mein Schatz ♥\n\nMatthias" },
+  { id: "boat", when: "boat", title: "Ahoi aus dem Hafen!", text: "Ahoi, Leonie!\n\ndeine Waren waren der Hit auf dem Weihnachtsmarkt! Die Leute haben sich um deinen Honig fast geprügelt. Füll ruhig wieder meine Kisten – ich leg an, sooft du willst.\n\nKäpt'n Kuno ⚓" },
   { id: "jackpot", when: "jackpot", title: "Du hast es geschafft!", text: "Liebe Leonie,\n\nJACKPOT! Deine Gutscheine findest du jetzt hier in der Post und beim Wagen.\n\nFrohe Weihnachten!" },
   { id: "finale", when: "finale", title: "P.S.", text: "Liebe Leonie,\n\nP.S.: Ich hab dich lieb. Und Juck auch, auch wenn er das niemals zugeben würde.\n\nMatthias ♥" }
 ];
@@ -1153,7 +1157,7 @@ const CALTXT = ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", 
 // Namen für die Tiere
 const NAMES = { cow: ["Bella", "Lotte", "Milka", "Rosi", "Elsa", "Kuni"], sheep: ["Wolke", "Flocke", "Shaun", "Lämmi", "Bärbel"], pig: ["Rosalie", "Speckie", "Peppa", "Trüffel", "Babe"], goat: ["Heidi", "Meckie", "Zicke", "Gerti"], chicken: ["Henriette", "Gackie", "Frieda", "Erna", "Lilo", "Paula"], horse: ["Blitz", "Sternchen", "Fury"], duck: ["Quacki", "Daisy"] };
 // Gutscheine nach dem Jackpot
-const VOUCHERS = { airpods: "Neue AirPods 5 – für deine Lieblingsmusik.", schwarz: "Teveo Jogger Leo in Schwarz – kuschelig und schick.", cream: "Teveo Jogger Leo in Cream – das zweite Lieblingsteil.", f1: "Wir zwei gehen zusammen in die F1-Ausstellung in München!" };
+const VOUCHERS = { airpods: "Neue AirPods 5 – mit passender Hülle dazu, für deine Lieblingsmusik.", schwarz: "Teveo Jogger Leo in Schwarz – kuschelig und schick.", cream: "Teveo Jogger Leo in Cream – das zweite Lieblingsteil.", f1: "2 Tickets für die F1-Ausstellung in München – für dich und Vika! Die Tickets sind schon gekauft, du musst dich um nichts kümmern." };
 // =========================================================================
 // Rekord von Matthias im Juck-Spiel
 const MREC = 38;
@@ -1172,12 +1176,12 @@ function aniName(o, kind) { if (!ANIMAP.has(o)) { const l = NAMES[kind] || ["Sch
 let HUNT = [];
 function findGold(i, e) {
   ST.gold.push(i); save(); addXP(30); hud(); goldHud(); chime(); burst(e.clientX, e.clientY, 60, ["#ffd23f", "#fff2a8", "#ffb627", "#fff"]);
-  if (ST.gold.length === 1) unlock("gold1"); if (ST.gold.length === 3) unlock("gold3");
+  if (ST.gold.length === 3) unlock("gold3");
   if (ST.gold.length >= 5) { unlock("gold"); setTimeout(repairCart, 1200); note("Alle 5 Sterne gefunden! Jetzt wird repariert …"); }
   else note(`Goldener Stern gefunden! ${ST.gold.length}/5`);
   redraw();
 }
-const JUCK = ["Was guckst du? Ich bin nur ein Schneemann.", "Sterne? Keine Ahnung. Ich bin hier nur Deko.", "Ich würd dir ja helfen, aber ich hab keine Arme. Okay, Äste.", "Du findest die Sterne eh nie. Juck glaubt nicht an dich.", "Mein Hut ist schöner als deiner. Fakt.", "Ich schmelze nur für Matthias.", "Schneller suchen, Leonie! Ich werd hier nicht jünger.", "Ich hab genau gesehen, wie du die Kuh angeguckt hast …", "Bester Schneemann der ganzen Farm. Keine Diskussion.", "Der Wagen ist kaputt? Nicht mein Problem.", "Tipp mich noch einmal an und ich werd zur Pfütze.", "Psst … ich weiß, wo ein Stern ist. Sag ich aber nicht.", "Bei der Schneeballschlacht hättest du gegen mich null Chance.", "Ich steh hier seit Stunden. Und du so?", "Karottennase, Strohhut, Ausstrahlung. Ich hab einfach alles.", "Kalt? Ich? Niemals.", "Wenn ich Beine hätte, wär ich längst im Urlaub.", "Ich kenn den Geheimcode im Laden. Ist euer Jahrestag. Mehr sag ich nicht.", "Du hast den Code im Laden noch nicht? Peinlich. Es ist doch euer Jahrestag!"];
+const JUCK = ["Was guckst du? Ich bin nur ein Schneemann.", "Sterne? Keine Ahnung. Ich bin hier nur Deko.", "Ich würd dir ja helfen, aber ich hab keine Arme. Okay, Äste.", "Du findest die Sterne eh nie. Juck glaubt nicht an dich.", "Mein Hut ist schöner als deiner. Fakt.", "Ich schmelze nur für Matthias.", "Schneller suchen, Leonie! Ich werd hier nicht jünger.", "Ich hab genau gesehen, wie du die Kuh angeguckt hast …", "Bester Schneemann der ganzen Farm. Keine Diskussion.", "Der Wagen ist kaputt? Nicht mein Problem.", "Tipp mich noch einmal an und ich werd zur Pfütze.", "Psst … ich weiß, wo ein Stern ist. Sag ich aber nicht.", "Bei der Schneeballschlacht hättest du gegen mich null Chance.", "Ich steh hier seit Stunden. Und du so?", "Karottennase, Strohhut, Ausstrahlung. Ich hab einfach alles.", "Kalt? Ich? Niemals.", "Wenn ich Beine hätte, wär ich längst im Urlaub.", "Ich kenn den Geheimcode im Laden. Ist euer Jahrestag. Mehr sag ich nicht.", "Du hast den Code im Laden noch nicht? Peinlich. Es ist doch euer Jahrestag!", "Ich hab mehr Charisma in meiner Karotte als du im ganzen Körper.", "Schöne Farm. Also … für eine Anfängerin.", "Du tippst mich an, als hättest du sonst nichts zu tun. Hast du auch nicht, oder?", "Matthias hat mir erzählt, du verlierst bei Mario Kart. Immer.", "Ich bin aus Schnee und trotzdem cooler als du.", "Die Hühner lachen über dich. Ich hab's gehört.", "Wenn Faulheit ein Level wäre, wärst du Level 200.", "Ich würd ja weglaufen, aber ich hab keine Beine. Glück gehabt, Leonie.", "Hast du die Kühe schon gefüttert? Nein? Typisch.", "Ich wurde gebaut, um zu frieren. Und um dich zu roasten.", "Lass mich raten: Du suchst die Sterne immer noch. Süß.", "Ich hab heute schon mehr geleistet als du. Ich hab gestanden.", "Mein Lieblingshobby? Dir beim Scheitern zuschauen.", "Wenn du so weitermachst, schmelz ich vor Langeweile.", "Bei der Schneeballschlacht hab ich mich extra klein gemacht. Hat dir trotzdem nix gebracht.", "Die Ziegen haben bessere Ideen als du. Und die essen Papier.", "Du bist wie ein Weihnachtsbaum ohne Lichter. Steht halt rum."];
 const JUCKDONE = ["Okay, okay. Respekt, du hast's geschafft.", "Ich hab nie an dir gezweifelt. Na gut, ein bisschen.", "Frohe Weihnachten, Leonie! Trotzdem bin ich schöner.", "Jetzt bin ich nur noch Deko. Wie immer eigentlich."];
 let juckPrev = -1;
 function juckTap() { q("juck");
@@ -1242,6 +1246,7 @@ function tapWorld(e, t) {
   let best = null, bd = 1e9;
   for (const [n, x, y, r = 60] of PLACES) { const [X, Y] = iso(x, y), d = Math.hypot(wx - X, wy - (Y - 40)); if (d < r && d < bd) { bd = d; best = n; } }
   if (best === "Farmhaus") { openPanel("album"); return; }
+  if (best && best.startsWith("Raddampfer")) { boatHorn(); openPanel("boat"); return; }
   if (best) { tone(660, 0, .06, "triangle", .08); bubble(e.clientX, e.clientY, best); }
 }
 const SHOP = [["Schneemann", 450, sp.snowman()], ["Lichterkette", 1200, '<g transform="translate(0 -30)"><path d="M-34 0 Q0 18 34 0" fill="none" stroke="#2a2a30" stroke-width="2"/>' + [-26, -13, 0, 13, 26].map((x, i) => `<ellipse cx="${x}" cy="${8 - Math.abs(x) / 5}" rx="4.5" ry="7" fill="${["#ff4d4d", "#ffd23f", "#3db1ff", "#5be06a", "#ff4d4d"][i]}"/>`).join("") + "</g>"], ["Heuballen", 300, sp.hay()], ["Obstkiste", 800, sp.crate()], ["Weihnachtsbaum", 2500, `<g transform="scale(.55) translate(0 20)">${sp.xmas()}</g>`], ["Windmühle", 9999, `<g transform="scale(.42) translate(0 40)">${sp.windmill()}</g>`], ["Geschenke", 600, sp.gifts()], ["Zuckerstangen", 250, `<g transform="translate(-26 6)">${sp.cane()}</g>${sp.cane()}<g transform="translate(26 6)">${sp.cane()}</g>`], ["Laterne", 700, sp.lamp()], ["Schlitten", 6000, `<g transform="scale(.7)">${sp.sleigh()}</g>`], ["Brunnen", 3500, `<g transform="scale(.6)">${sp.well()}</g>`], ["Bank", 400, sp.bench()], ["Blumen", 350, sp.flowers()], ["Hundehütte", 1800, `<g transform="scale(.8)">${sp.doghouse()}</g>`], ["Bienenstock", 1500, sp.hive()], ["Huhn", 900, sp.chicken(), "chicken"], ["Schaf", 2200, sp.sheep(), "sheep"], ["Kuh", 4000, `<g transform="scale(.85)">${sp.cow()}</g>`, "cow"], ["Schwein", 2600, sp.pig(), "pig"], ["Ziege", 2400, sp.goat(), "goat"]];
@@ -1252,6 +1257,8 @@ const PANELS = {
   vouchers: () => ["Deine Gutscheine", `<div class="vlist">${JACKPOT.map(k => `<div class="vc"><img src="${P[k].img}" alt=""><div><small>GUTSCHEIN</small><b>${P[k].name}</b><p>${VOUCHERS[k] || ""}</p><em>Einzulösen bei Matthias ♥ · gültig ab 24.12.2026</em></div></div>`).join("")}</div><button class="btn" type="button" id="fingo" style="display:block;margin:14px auto 0;font-size:19px">Weiter ♥</button>`],
   reset: () => ["Neu starten?", `<p class="help" style="text-align:center;font-size:16px"><b>Willst du das Spiel wirklich von vorne starten?</b><br>Alle Münzen, Käufe, Sterne, Briefe und Türchen gehen dabei verloren. Das kann man nicht rückgängig machen.</p><div style="display:flex;gap:12px;justify-content:center;margin-top:12px"><button class="btn red" type="button" id="resetyes">Ja, neu starten</button><button class="btn blue" type="button" data-open2="settings">Abbrechen</button></div>`],
   secret: () => { const S = window.SECRET || {}; return [S.title || "Geheim!", `<div class="secret">${S.img ? `<img src="${S.img}" alt="">` : ""}<p>${S.text || ""}</p></div>`]; },
+  boat: () => { const b = boatOrder(), ready = b.crates.every(c => c.done);
+    return ["Raddampfer „Farmazie“", `<p class="help" style="text-align:center;margin:0 0 10px">Ahoi, Leonie! Ich bin Käpt'n Kuno. Füll meine Kisten mit Waren aus deiner Scheune, dann bring ich sie zum Weihnachtsmarkt – und du bekommst eine fette Belohnung!</p><div class="crates">${b.crates.map((c, i) => { const g = GOODS[c.k], have = ST.inv[c.k] || 0; return `<div class="crate${c.done ? " done" : ""}"><div class="ce">${c.done ? "📦" : g[1]}</div><b>${c.n}× ${g[0]}</b><small>${c.done ? "Eingeladen ✓" : "Du hast " + have}</small>${c.done ? "" : `<button class="btn${have >= c.n ? "" : " off"}" type="button" data-crate="${i}">${have >= c.n ? "Einladen" : "Zu wenig"}</button>`}</div>`; }).join("")}</div><div style="text-align:center;margin-top:12px">${ready ? `<button class="btn blue" type="button" id="boatgo">Ablegen! ⚓</button>` : `<p class="help" style="margin:0">Belohnung: <b>${fmt(boatPay(b))}</b> Münzen, 60 XP und 1 Diamant · Fahrten bisher: ${ST.boat.trips}</p>`}</div>`]; },
   snowball: () => ["Juck ☃", `<p class="help" style="text-align:center;font-size:16px"><b>Hey Leonie, ich bin Juck!</b><br>Lust auf eine Schneeballschlacht? Triff in 30 Sekunden so viele Jucks wie möglich – jeder Treffer bringt 25 Münzen.</p><div class="lboard"><div class="${(ST.sbBest || 0) > MREC ? "" : "top"}"><span>🏆 Matthias</span><b>${MREC}</b></div><div class="${(ST.sbBest || 0) > MREC ? "top" : ""}"><span>${(ST.sbBest || 0) > MREC ? "🏆 " : ""}Leonie</span><b>${ST.sbBest || 0}</b></div></div><p class="help" style="text-align:center">${(ST.sbBest || 0) > MREC ? "Du bist die Juck-Königin!" : "Schlag den Rekord von Matthias!"}</p><button class="btn" type="button" id="sbgo" style="display:block;margin:10px auto 0;font-size:20px;padding:10px 28px">Los geht's!</button>`],
   friends: () => ["Freunde", [["M", "#2f8fe0", "Matthias", "Level ∞ · Bester Nachbar", "Seine Farm ist noch im Bau …"], ["W", "#e0393e", "Weihnachtsmann", "Level 99 · Nordpol", "Der hat gerade sehr viel zu tun!"], ["R", "#a0612c", "Rudi Rentier", "Level 12 · Fliegt gern", "Rudi ist gerade unterwegs."]].map(([l, c, n, t, m]) => `<div class="prow"><div class="pav" style="background:${c}">${l}</div><div class="pt"><b>${n}</b>${t}</div><button class="btn blue" type="button" data-note="${m}">Besuchen</button></div>`).join("")],
   goals: () => ["Erfolge", `<p class="help" style="text-align:center;margin:0 0 8px">Hier siehst du alles, was du auf deiner Farm machen kannst!</p>` + [
@@ -1260,6 +1267,7 @@ const PANELS = {
     ["Ernte oder sammle 25 Sachen", "Felder, Tiere, Fabriken, Bäume und Bienenstöcke antippen", Math.min(ST.got, 25), 25],
     ["Verkaufe etwas in der Scheune", "Unten rechts bei der Scheune", Math.min(ST.sold, 1), 1],
     ["Kauf 5 Sachen im Laden", "Unten rechts – alles erscheint auf deiner Farm", Math.min(ST.bought.length, 5), 5],
+    ["Belade den Raddampfer", "Tippe das große Schiff am Steg an", Math.min(qv("boat"), 1), 1],
     ["Öffne ein Türchen im Adventskalender", "Oben rechts beim Kalender", Math.min(ST.cal.length, 1), 1],
     ["Schau dir das Fotoalbum an", "Tippe auf das weiße Farmhaus", Math.min(qv("p_album"), 1), 1],
     ["Quatsch mit Juck", "Der Schneemann neben dem alten Wagen", Math.min(qv("juck"), 3), 3],
@@ -1380,7 +1388,7 @@ function openDoor(d, el) {
 const SUN = '<circle cx="20" cy="20" r="8" fill="#ffd23f" stroke="#c46d00" stroke-width="2"/><g stroke="#ffd23f" stroke-width="3" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M8 32l3.5-3.5M28.5 11.5L32 8"/></g>';
 const MOON = '<path d="M26 6 A15 15 0 1 0 34 26 A12 12 0 1 1 26 6Z" fill="#fff6c8" stroke="#c9b25a" stroke-width="2"/><circle cx="10" cy="9" r="1.6" fill="#fff"/><circle cx="33" cy="12" r="1.2" fill="#fff"/>';
 function setNight(on) { if (on !== document.body.classList.contains("night") && typeof ST !== "undefined" && ST.q) q("night"); document.body.classList.toggle("night", on); redraw(); $("nighticon").innerHTML = on ? SUN : MOON; $("nightlbl").textContent = on ? "Tag" : "Nacht"; }
-$("nightbtn").addEventListener("click", () => { audio(); tone(on2() ? 523 : 392, 0, .15, "sine", .1); setNight(!document.body.classList.contains("night")); if (!document.body.classList.contains("night")) unlock("day"); });
+$("nightbtn").addEventListener("click", () => { audio(); tone(on2() ? 523 : 392, 0, .15, "sine", .1); setNight(!document.body.classList.contains("night")); });
 const on2 = () => document.body.classList.contains("night");
 function musBtn() { const off = ST.music === 0 || muted; $("musbtn").classList.toggle("muted", off); $("musbtn").setAttribute("aria-pressed", !off); }
 $("musbtn").addEventListener("click", () => { const off = ST.music === 0 || muted; ST.music = off ? 1 : 0; if (off) muted = false; save(); audio(); music(); musBtn(); });
@@ -1451,6 +1459,24 @@ function tryCode() {
   const inp = $("codein"); inp.classList.remove("bad"); void inp.offsetWidth; inp.classList.add("bad"); tone(196, 0, .2, "sawtooth", .05); tryCode.n = (tryCode.n || 0) + (v ? 1 : 0); const H = ["Falscher Code … Tipp: ein ganz besonderes Datum.", "Immer noch falsch! Denk an unseren Jahrestag ♥", "Fast … unser Jahrestag als Tag und Monat, also 4 Ziffern (TTMM)."]; $("codehint").textContent = v ? H[Math.min(H.length, tryCode.n) - 1] : "Gib einen Code ein!";
 }
 document.addEventListener("keydown", e => { if (e.key === "Enter" && document.activeElement && document.activeElement.id === "codein") tryCode(); });
+const BOATGOODS = ["wheat", "carrot", "egg", "milk", "wool", "goatmilk", "feather", "bread", "feed", "honey", "apple", "cookie"];
+function boatOrder() {
+  if (!ST.boat) ST.boat = { trips: 0, crates: null };
+  if (!ST.boat.crates) { const pool = BOATGOODS.slice().sort(() => Math.random() - .5), lvl = Math.min(ST.boat.trips, 6); ST.boat.crates = pool.slice(0, 3).map(k => ({ k, n: 1 + Math.floor(Math.random() * 2) + Math.floor(lvl / 2), done: 0 })); save(); }
+  return ST.boat;
+}
+const boatPay = b => 150 + b.crates.reduce((a, c) => a + c.n * GOODS[c.k][2] * 3, 0);
+function boatHorn() { audio(); tone(147, 0, .7, "sawtooth", .05); tone(110, 0, .7, "sawtooth", .05); tone(147, .85, .5, "sawtooth", .05); tone(110, .85, .5, "sawtooth", .05); }
+function boatLoad(i) {
+  const b = boatOrder(), c = b.crates[i]; if (!c || c.done || (ST.inv[c.k] || 0) < c.n) { if (c && !c.done) note("Dafür hast du noch nicht genug in der Scheune. Ernte und sammle mehr!", 2600); return; }
+  ST.inv[c.k] -= c.n; if (!ST.inv[c.k]) delete ST.inv[c.k]; c.done = 1; addXP(10); save(); hud(); tone(330, 0, .08, "square", .05); tone(262, .09, .1, "square", .05); openPanel("boat");
+}
+function boatGo() {
+  const b = boatOrder(); if (!b.crates.every(c => c.done)) return;
+  const pay = boatPay(b); ST.coins += pay; ST.gems += 1; addXP(60); b.trips++; b.crates = null; save(); hud(); q("boat");
+  $("panel").classList.remove("show"); boatHorn(); rain(); fanfare(); note("Leinen los! Käpt'n Kuno bringt deine Waren zum Weihnachtsmarkt. +" + fmt(pay) + " Münzen, +1 💎", 4000);
+  if (b.trips === 1) setTimeout(() => unlock("boat"), 3500);
+}
 function mailBadge() { const n = LETTERS.filter(l => ST.unl.includes(l.when) && !ST.read.includes(l.id)).length; $("mailbadge").hidden = !n; $("mailbadge").textContent = n; }
 function unlock(when) { if (ST.unl.includes(when)) return; ST.unl.push(when); save(); if (!LETTERS.some(l => l.when === when)) { mailBadge(); return; } flyMail(() => { mailBadge(); note("Neuer Brief in der Post! ✉"); }); }
 function flyMail(done) {
@@ -1481,6 +1507,8 @@ $("panel").addEventListener("click", e => {
   const o2 = e.target.closest("[data-open2]"); if (o2) { openPanel(o2.dataset.open2); return; }
   if (e.target.closest("[data-vouch]")) { openPanel("vouchers"); return; }
   const ph = e.target.closest("[data-photo]"); if (ph) { showPhoto(+ph.dataset.photo); return; }
+  const cr = e.target.closest("[data-crate]"); if (cr) { boatLoad(+cr.dataset.crate); return; }
+  if (e.target.closest("#boatgo")) { boatGo(); return; }
   if (e.target.closest("#resetyes")) { try { localStorage.removeItem("giftday2"); } catch (er) {} ST.reset = 1; save = () => {}; location.reload(); return; }
   if (e.target.closest("#codego")) { tryCode(); return; }
   if (e.target.closest("#fingo")) { finale(); return; }
@@ -1488,7 +1516,7 @@ $("panel").addEventListener("click", e => {
   const sw = e.target.closest("[data-sw]");
   if (sw) {
     const on = sw.getAttribute("aria-checked") !== "true"; sw.setAttribute("aria-checked", on);
-    if (sw.dataset.sw === "sound") { muted = !on; music(); musBtn(); } else if (sw.dataset.sw === "music") { ST.music = on ? 1 : 0; save(); music(); musBtn(); } else if (sw.dataset.sw === "night") { setNight(on); if (!on) unlock("day"); } else $("snow").style.display = on ? "" : "none";
+    if (sw.dataset.sw === "sound") { muted = !on; music(); musBtn(); } else if (sw.dataset.sw === "music") { ST.music = on ? 1 : 0; save(); music(); musBtn(); } else if (sw.dataset.sw === "night") setNight(on); else $("snow").style.display = on ? "" : "none";
   }
 });
 buildWorld(); placeCart(); drawWheel(); startCam();
