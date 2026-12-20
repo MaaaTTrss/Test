@@ -142,6 +142,10 @@ body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;
 #sb::after{content:"❄ ❅ ❆ ❄ ❅ ❆ ❄";position:absolute;left:0;right:0;top:64px;text-align:center;font-size:28px;letter-spacing:40px;color:#ffffffaa;pointer-events:none}
 .sbhud{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:18px;font:400 22px/1 "Lilita One",sans-serif;color:#fff;text-shadow:0 2px 0 #1b4a9a}
 .sbhud span{background:#2f8fe0;border:3px solid #fff;border-radius:14px;padding:6px 14px}
+.lboard{display:flex;flex-direction:column;gap:6px;max-width:260px;margin:8px auto 0}
+.lboard div{display:flex;justify-content:space-between;background:#fff8e6;border:3px solid #e0a000;border-radius:12px;padding:6px 12px;font:400 18px "Lilita One",sans-serif;color:var(--ink)}
+.lboard div.top{border-color:#43b02a;background:#effbe9}
+#sbend p{max-width:80vw;text-align:center}
 #sbcd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font:400 120px/1 "Lilita One",sans-serif;color:#fff;text-shadow:0 6px 0 #2f8fe0,0 0 30px #2f8fe0}
 #sbcd.pop{animation:cdpop .7s ease-out}
 @keyframes cdpop{0%{transform:scale(2);opacity:0}30%{transform:scale(1);opacity:1}100%{transform:scale(.8);opacity:.2}}
@@ -151,6 +155,14 @@ body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;
 @keyframes sbhit{to{transform:scale(1.4) rotate(20deg);opacity:0}}
 #sbend{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#fff8}
 #sbend.show{display:flex}#sbend h3{margin:0;font:400 40px/1 "Lilita One",sans-serif;color:#e0393e;text-shadow:0 3px 0 #fff}#sbend p{margin:0 0 8px;font:400 24px "Lilita One",sans-serif;color:#c46d00}
+.code{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.code span{font:400 17px "Lilita One",sans-serif;color:var(--ink)}
+.code input{width:110px;font:400 22px "Lilita One",sans-serif;text-align:center;letter-spacing:6px;padding:6px 8px;border:3px solid #e0a000;border-radius:12px;background:#fffdf3;color:var(--ink);outline:none}
+.code input.bad{animation:shake .4s;border-color:#e0393e}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.code .btn{font-size:17px;padding:8px 14px}
+.secret{display:flex;flex-direction:column;align-items:center;gap:8px}.secret img{display:block;max-width:100%;height:min(36vh,190px);width:auto;object-fit:contain;border-radius:12px;border:4px solid #fff;box-shadow:0 4px 14px #0004}
+.secret p{font:400 17px/1.25 "Lilita One",sans-serif;color:var(--ink);margin:0;text-align:center}
 .prow{display:flex;align-items:center;gap:12px;background:#fff8e6;border:3px solid #e0a000;border-radius:14px;padding:8px 12px;margin-bottom:8px}
 .prow .pav{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:400 24px/1 "Lilita One",sans-serif;color:#fff;border:3px solid #fff;box-shadow:0 0 0 2px #b8834a;flex:none}
 .prow .pt{flex:1;font:800 15px/1.25 Nunito,sans-serif;color:#5a3410}.prow .pt b{display:block;font:400 19px/1.1 "Lilita One",sans-serif;color:var(--ink)}
@@ -1126,6 +1138,8 @@ const NAMES = { cow: ["Bella", "Lotte", "Milka", "Rosi", "Elsa", "Kuni"], sheep:
 // Gutscheine nach dem Jackpot
 const VOUCHERS = { airpods: "Neue AirPods 5 – für deine Lieblingsmusik.", schwarz: "Teveo Jogger Leo in Schwarz – kuschelig und schick.", cream: "Teveo Jogger Leo in Cream – das zweite Lieblingsteil.", f1: "Wir zwei gehen zusammen in die F1-Ausstellung in München!" };
 // =========================================================================
+// Rekord von Matthias im Juck-Spiel
+const MREC = 38;
 const SOUNDS = { chicken: ["Gack gack!", 900], cow: ["Muuuh!", 180], sheep: ["Määäh!", 420], pig: ["Oink!", 300], goat: ["Meck meck!", 520], horse: ["Wiiieher!", 640], duck: ["Quak!", 700] };
 const KINDS = Object.keys(SOUNDS);
 const petted = new Set(); let spins = 0, mailRead = false;
@@ -1217,10 +1231,11 @@ const PANELS = {
   album: () => ["Unsere Fotos", PHOTOS.length ? `<div class="album">${PHOTOS.map(([src, cap], i) => `<button class="ph" type="button" data-photo="${i}"><img src="${src}" alt="${cap}"><span>${cap}</span></button>`).join("")}</div>` : `<p class="help" style="text-align:center">Hier kommen bald Fotos hin ♥</p>`],
   vouchers: () => ["Deine Gutscheine", `<div class="vlist">${JACKPOT.map(k => `<div class="vc"><img src="${P[k].img}" alt=""><div><small>GUTSCHEIN</small><b>${P[k].name}</b><p>${VOUCHERS[k] || ""}</p><em>Einzulösen bei Matthias ♥ · gültig ab 24.12.2026</em></div></div>`).join("")}</div><button class="btn" type="button" id="fingo" style="display:block;margin:14px auto 0;font-size:19px">Weiter ♥</button>`],
   reset: () => ["Neu starten?", `<p class="help" style="text-align:center;font-size:16px"><b>Willst du das Spiel wirklich von vorne starten?</b><br>Alle Münzen, Käufe, Sterne, Briefe und Türchen gehen dabei verloren. Das kann man nicht rückgängig machen.</p><div style="display:flex;gap:12px;justify-content:center;margin-top:12px"><button class="btn red" type="button" id="resetyes">Ja, neu starten</button><button class="btn blue" type="button" data-open2="settings">Abbrechen</button></div>`],
-  snowball: () => ["Juck ☃", `<p class="help" style="text-align:center;font-size:16px"><b>Hey Leonie, ich bin Juck!</b><br>Lust auf eine Schneeballschlacht? Triff in 30 Sekunden so viele Jucks wie möglich – jeder Treffer bringt 25 Münzen.</p><p class="help" style="text-align:center">Bestwert: <b>${ST.sbBest || 0}</b> Treffer</p><button class="btn" type="button" id="sbgo" style="display:block;margin:10px auto 0;font-size:20px;padding:10px 28px">Los geht's!</button>`],
+  secret: () => { const S = window.SECRET || {}; return [S.title || "Geheim!", `<div class="secret">${S.img ? `<img src="${S.img}" alt="">` : ""}<p>${S.text || ""}</p></div>`]; },
+  snowball: () => ["Juck ☃", `<p class="help" style="text-align:center;font-size:16px"><b>Hey Leonie, ich bin Juck!</b><br>Lust auf eine Schneeballschlacht? Triff in 30 Sekunden so viele Jucks wie möglich – jeder Treffer bringt 25 Münzen.</p><div class="lboard"><div class="${(ST.sbBest || 0) > MREC ? "" : "top"}"><span>🏆 Matthias</span><b>${MREC}</b></div><div class="${(ST.sbBest || 0) > MREC ? "top" : ""}"><span>${(ST.sbBest || 0) > MREC ? "🏆 " : ""}Leonie</span><b>${ST.sbBest || 0}</b></div></div><p class="help" style="text-align:center">${(ST.sbBest || 0) > MREC ? "Du bist die Juck-Königin!" : "Schlag den Rekord von Matthias!"}</p><button class="btn" type="button" id="sbgo" style="display:block;margin:10px auto 0;font-size:20px;padding:10px 28px">Los geht's!</button>`],
   friends: () => ["Freunde", [["M", "#2f8fe0", "Matthias", "Level ∞ · Bester Nachbar", "Seine Farm ist noch im Bau …"], ["W", "#e0393e", "Weihnachtsmann", "Level 99 · Nordpol", "Der hat gerade sehr viel zu tun!"], ["R", "#a0612c", "Rudi Rentier", "Level 12 · Fliegt gern", "Rudi ist gerade unterwegs."]].map(([l, c, n, t, m]) => `<div class="prow"><div class="pav" style="background:${c}">${l}</div><div class="pt"><b>${n}</b>${t}</div><button class="btn blue" type="button" data-note="${m}">Besuchen</button></div>`).join("")],
   goals: () => ["Erfolge", [["Post lesen", mailRead ? 1 : 0, 1], ["Alle Tiere begrüßen (antippen)", petted.size, KINDS.length], ["Am Glücksrad drehen", Math.min(spins, 3), 3], ["10 Sachen ernten oder sammeln", Math.min(ST.got, 10), 10], ["Etwas in der Scheune verkaufen", Math.min(ST.sold, 1), 1], ["Etwas im Laden kaufen", Math.min(ST.bought.length, 1), 1], ["Ein Kalendertürchen öffnen", Math.min(ST.cal.length, 1), 1], ["Den Jackpot knacken", stars >= 3 ? 1 : 0, 1]].map(([n, v, m]) => `<div class="prow"><div class="pav" style="background:${v >= m ? "#43b02a" : "#c9a36a"}">${v >= m ? "✓" : "★"}</div><div class="pt"><b class="${v >= m ? "done" : ""}">${n}</b>${v} / ${m}<div class="bar"><i style="width:${(v / m * 100).toFixed(0)}%"></i></div></div></div>`).join(""), () => { $("goalbadge").hidden = true; }],
-  shop: () => ["Laden", `<div class="grid">${SHOP.map(([n, p, svg], i) => `<div class="item${ST.coins < p ? " poor" : ""}" role="button" tabindex="0" data-buy="${i}">${ST.bought.filter(b => b === i).length ? `<em class="cnt">× ${ST.bought.filter(b => b === i).length}</em>` : ""}<svg viewBox="-38 -76 76 84">${svg}</svg>${n}<small><svg viewBox="0 0 40 40" style="width:16px;height:16px;margin:0"><circle cx="20" cy="20" r="17" fill="#ffd23f" stroke="#c46d00" stroke-width="4"/></svg>${fmt(p)}</small></div>`).join("")}</div><p class="help" style="text-align:center">Gekauftes steht sofort auf deiner Farm – du kannst alles so oft kaufen, wie du willst!</p>`],
+  shop: () => ["Laden", `<div class="grid">${SHOP.map(([n, p, svg], i) => `<div class="item${ST.coins < p ? " poor" : ""}" role="button" tabindex="0" data-buy="${i}">${ST.bought.filter(b => b === i).length ? `<em class="cnt">× ${ST.bought.filter(b => b === i).length}</em>` : ""}<svg viewBox="-38 -76 76 84">${svg}</svg>${n}<small><svg viewBox="0 0 40 40" style="width:16px;height:16px;margin:0"><circle cx="20" cy="20" r="17" fill="#ffd23f" stroke="#c46d00" stroke-width="4"/></svg>${fmt(p)}</small></div>`).join("")}</div><p class="help" style="text-align:center">Gekauftes steht sofort auf deiner Farm – du kannst alles so oft kaufen, wie du willst!</p><div class="code"><span>Geheimcode?</span><input id="codein" type="text" inputmode="numeric" maxlength="12" placeholder="····" autocomplete="off"><button class="btn" type="button" id="codego">Einlösen</button></div>`],
   barn: () => { const tot = Object.values(ST.inv).reduce((a, b) => a + b, 0); return ["Scheune", `<div class="cap">Lager ${tot} / 100<div class="bar"><i style="width:${Math.min(100, tot)}%"></i></div></div><div class="inv">${Object.entries(GOODS).map(([k, [n, e, pr]]) => `<div class="slot2${ST.inv[k] ? "" : " empty"}"><i>${e}</i>${n}<em>× ${ST.inv[k] || 0}</em>${ST.inv[k] ? `<button class="btn" type="button" data-sell="${k}">+${fmt(ST.inv[k] * pr)}</button>` : ""}</div>`).join("")}</div><p class="help" style="text-align:center">Ernte Felder, tippe Tiere und die Blasen über den Fabriken an!</p>`]; },
   calendar: () => ["Adventskalender", `<div class="cal-grid">${Array.from({ length: 24 }, (_, i) => { const d = i + 1, op = ST.cal.includes(d), lk = d > today(); return `<button type="button" class="door${op ? " open" : ""}${lk ? " locked" : ""}${d === today() && !op ? " today" : ""}" data-door="${d}">${op ? "✓" : d}</button>`; }).join("")}</div><div class="calmsg" id="calmsg">${today() >= 1 ? "Tippe auf das heutige Türchen!" : "Ab dem 1. Dezember geht's los!"}</div>`],
   settings: () => ["Einstellungen", `<div class="tog">Nachtmodus<button class="sw" type="button" role="switch" data-sw="night" aria-checked="${document.body.classList.contains("night")}" aria-label="Nachtmodus"></button></div><div class="tog">Ton<button class="sw" type="button" role="switch" data-sw="sound" aria-checked="${!muted}" aria-label="Ton"></button></div><div class="tog">Weihnachtsmusik<button class="sw" type="button" role="switch" data-sw="music" aria-checked="${ST.music !== 0}" aria-label="Weihnachtsmusik"></button></div><div class="tog">Schneefall<button class="sw" type="button" role="switch" data-sw="snow" aria-checked="${$("snow").style.display !== "none"}" aria-label="Schneefall"></button></div><p class="help">Ziehen: Farm verschieben · Zwei Finger: zoomen · Tiere und Gebäude antippen!</p><p class="help" style="text-align:center">Farmazie · mit ♥ gemacht</p><button class="btn red reset" type="button" data-open2="reset">Spiel neu starten</button>`]
@@ -1381,11 +1396,20 @@ function startSnowball() {
 function endSnowball() {
   if (!SB) return; clearTimeout(SB.cd); clearTimeout(SB.timer); clearInterval(SB.tick); const n = SB.hits; SB = null; $("sbf").innerHTML = "";
   const c = n * 25; ST.coins += c; addXP(n); const best = n > (ST.sbBest || 0); if (best) ST.sbBest = n; save(); hud();
-  $("sbend").querySelector("h3").textContent = n + " Treffer!" + (best ? " Neuer Rekord!" : ""); $("sbend").querySelector("p").textContent = "+" + fmt(c) + " Münzen"; $("sbend").classList.add("show"); fanfare();
+  const beat = n > MREC && !ST.beatM; if (beat) { ST.beatM = 1; save(); rain(); }
+  const MEAN = ["Matthias ist offiziell schlechter als du. Peinlich für ihn.", "Ich hab's immer gewusst: Matthias kann nur reden.", "Matthias muss jetzt eine Woche lang abspülen. Juck hat gesprochen.", "Rekord gebrochen! Matthias, setz dich."];
+  $("sbend").querySelector("h3").textContent = n + " Treffer!" + (beat ? " Rekord von Matthias geknackt!" : best ? " Neuer Bestwert!" : "");
+  $("sbend").querySelector("p").textContent = "+" + fmt(c) + " Münzen" + (beat ? " · Juck: „" + MEAN[Math.floor(Math.random() * MEAN.length)] + "“" : n <= MREC ? " · Noch " + (MREC + 1 - n) + " bis zum Rekord von Matthias" : ""); $("sbend").classList.add("show"); fanfare();
 }
 $("sbagain").addEventListener("click", startSnowball);
 $("sbdone").addEventListener("click", () => $("sb").classList.remove("show"));
 $("sbx").addEventListener("click", () => { if (SB) { clearTimeout(SB.cd); clearTimeout(SB.timer); clearInterval(SB.tick); SB = null; } $("sb").classList.remove("show"); });
+function tryCode() {
+  const v = ($("codein").value || "").replace(/\D/g, ""), S = window.SECRET;
+  if (S && v === S.code) { $("note").classList.remove("show"); ST.secret = 1; save(); chime(); fanfare(); rain(); openPanel("secret"); return; }
+  const inp = $("codein"); inp.classList.remove("bad"); void inp.offsetWidth; inp.classList.add("bad"); tone(196, 0, .2, "sawtooth", .05); note(v ? "Falscher Code … Tipp: ein ganz besonderes Datum." : "Gib einen Code ein!", 2600);
+}
+document.addEventListener("keydown", e => { if (e.key === "Enter" && document.activeElement && document.activeElement.id === "codein") tryCode(); });
 function mailBadge() { const n = LETTERS.filter(l => ST.unl.includes(l.when) && !ST.read.includes(l.id)).length; $("mailbadge").hidden = !n; $("mailbadge").textContent = n; }
 function unlock(when) { if (ST.unl.includes(when)) return; ST.unl.push(when); save(); mailBadge(); if (LETTERS.some(l => l.when === when)) setTimeout(() => note("Neuer Brief in der Post! ✉"), 1600); }
 function openPanel(k, arg) {
@@ -1408,6 +1432,7 @@ $("panel").addEventListener("click", e => {
   if (e.target.closest("[data-vouch]")) { openPanel("vouchers"); return; }
   const ph = e.target.closest("[data-photo]"); if (ph) { showPhoto(+ph.dataset.photo); return; }
   if (e.target.closest("#resetyes")) { try { localStorage.removeItem("giftday2"); } catch (er) {} ST.reset = 1; save = () => {}; location.reload(); return; }
+  if (e.target.closest("#codego")) { tryCode(); return; }
   if (e.target.closest("#fingo")) { finale(); return; }
   if (e.target.closest("#sbgo")) { $("panel").classList.remove("show"); startSnowball(); return; }
   const sw = e.target.closest("[data-sw]");
