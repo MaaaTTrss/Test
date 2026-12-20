@@ -121,8 +121,8 @@ body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;
 body.night .rb.moon{background:linear-gradient(#ffe27a,#ffaf1a);box-shadow:0 4px 0 #a35a00,0 6px 10px #0004}
 #barnbtn{position:fixed;z-index:10;right:calc(max(10px,env(safe-area-inset-right)) + 76px);bottom:max(16px,env(safe-area-inset-bottom));background:linear-gradient(#ff7a6a,#c8282e);box-shadow:0 4px 0 #7a1418,0 6px 10px #0004}
 @media(max-height:360px){.side-r{gap:18px;top:64px}}
-#night{position:absolute;left:0;top:0;width:4560px;height:2540px;pointer-events:none;background:#0d1640;opacity:0;transition:opacity 1.2s;display:none}
-#lights{position:absolute;left:0;top:0;width:4560px;height:2540px;pointer-events:none;opacity:0;transition:opacity 1.2s;display:none}
+#night{position:absolute;left:0;top:0;width:4560px;height:2540px;pointer-events:none;background:#0d1640;opacity:0;display:none}
+#lights{position:absolute;left:0;top:0;width:4560px;height:2540px;pointer-events:none;display:none}
 body.night #night{display:block;opacity:.5}body.night #lights{display:block;opacity:1}
 body.night #snow{opacity:.6}
 #world .crop{transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .3s;transform-box:fill-box;transform-origin:50% 100%}
@@ -1085,17 +1085,18 @@ ST.bought.forEach(placeBought);
 setNight(true);
 // Eigener Takt für die Farm-Animationen: ~24 Bilder pro Sekunde, beim Ziehen kurz angehalten, außerhalb des Bildes gar nicht
 const TINY = /\b(bee|fly|flap|wag|peck|splash|fish|spray|bub|glow|walk)\b/;
-const CLOCK = { list: [], svgs: [], t0: performance.now(), hz: 42 };
+const CLOCK = { list: [], svgs: [], t0: performance.now(), hz: 50 };
 function collectAnims() {
   CLOCK.list = document.getAnimations().filter(a => { const t = a.effect && a.effect.target; return t && t.closest && a.effect.getTiming().iterations === Infinity && t.closest("#world"); }).map(a => { a.pause(); const t = a.effect.target; return [a, t.closest(".dz"), TINY.test(t.getAttribute("class") || "") || !!t.closest(".fly,.bee,.flap")]; });
+  document.querySelectorAll("#world .dz").forEach(v => { if (v.innerHTML.includes("<!--mv-->")) v.dataset.mv = 1; });
   CLOCK.svgs = [...document.querySelectorAll("#world .dz")].filter(v => v.querySelector("animateMotion,animateTransform,animate")).map(v => (v.pauseAnimations(), [v, !v.innerHTML.includes("<!--mv-->")]));
 }
 function clockTick() {
   if (document.body.classList.contains("paused") || ptrs.size) return;
   const t = performance.now() - CLOCK.t0;
   const far = z < .62; // weit draußen: winzige Details nicht bewegen
-  for (const [a, v, tiny] of CLOCK.list) if ((!v || !v.classList.contains("off")) && !(far && tiny)) a.currentTime = t;
-  for (const [v, tiny] of CLOCK.svgs) if (!v.classList.contains("off") && !(far && tiny)) v.setCurrentTime(t / 1000);
+  for (const [a, v] of CLOCK.list) if (v && v.dataset.mv) a.currentTime = t;
+  for (const [v, notMv] of CLOCK.svgs) if (!notMv) v.setCurrentTime(t / 1000);
 }
 requestAnimationFrame(() => { collectAnims(); setInterval(clockTick, CLOCK.hz); });
 { const upd = () => { const on = ["game", "panel", "jack"].some(id => $(id) && $(id).classList.contains("show")); document.body.classList.toggle("paused", on);  };
