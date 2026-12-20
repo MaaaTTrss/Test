@@ -1053,7 +1053,8 @@ if (!reduced) {
   })(0);
 }
 
-function openGame() { audio(); if (stars >= 3 && !spinning) { $("jack").classList.add("show"); return; }
+let gameAt = 0;
+function openGame() { audio(); gameAt = Date.now(); if (stars >= 3 && !spinning) { $("jack").classList.add("show"); return; }
   if (ST.gold.length < 5) { tone(196, 0, .25, "sawtooth", .05); tone(147, .18, .3, "sawtooth", .05); note(`Der alte Wagen ist kaputt … Finde die 5 goldenen Sterne, um ihn zu reparieren! (${ST.gold.length}/5)`); return; } ST.sawWheel = 1; save(); $("game").classList.add("show"); }
 function reset() {
   stars = 0; spinning = false; document.querySelectorAll(".slot").forEach(s => s.classList.remove("got"));
@@ -1069,7 +1070,7 @@ $("gift").addEventListener("click", () => {
   const r = g.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 90, ["#ffd23f", "#fff2a8", "#e0393e", "#43b02a"]);
   setTimeout(() => { $("jack").classList.add("open"); $("jsub").textContent = "Das alles gehört dir!"; fanfare(); rain(); unlock("jackpot"); }, 700);
 });
-$("spin").addEventListener("click", spin);
+$("spin").addEventListener("click", () => { if (Date.now() - gameAt < 700) return; spin(); });
 $("x").addEventListener("click", () => { if (!spinning) $("game").classList.remove("show"); });
 $("again").addEventListener("click", reset);
 $("vbtn").addEventListener("click", () => { $("jack").classList.remove("show"); openPanel("vouchers"); });
@@ -1127,8 +1128,8 @@ function pickUp(q, e) {
   if (PICKCD.get(q) > now) { bubble(e.clientX, e.clientY, k === "sm" ? "Brrr, kalt!" : "Gleich wieder …"); return; }
   PICKCD.set(q, now + (k === "gf" ? 30000 : k === "sm" ? 0 : k.startsWith("an:") ? 8000 : 12000)); burst(e.clientX, e.clientY, 22, ["#ffd23f", "#fff", "#e0393e", "#43b02a"]); chime2();
   if (k === "gf") { const c = 50 + Math.floor(Math.random() * 400); ST.coins += c; floatText(e.clientX, e.clientY, `+${fmt(c)} Münzen`); gain("gift", 1, 15, e.clientX, e.clientY + 30); }
-  else if (k === "sm" && Math.random() < 2) { openPanel("snowball"); }
-  else if (k === "sm") { const c = 20 + Math.floor(Math.random() * 60); ST.coins += c; addXP(5); save(); hud(); bubble(e.clientX, e.clientY, ["Hallo Leonie! ☃", "Schneeballschlacht?", "Mir ist gar nicht kalt!", "Frohe Weihnachten!"][Math.floor(Math.random() * 4)]); floatText(e.clientX, e.clientY + 20, `+${c} Münzen`); }
+  else if (k === "sm") { const c = 20 + Math.floor(Math.random() * 40); ST.coins += c; addXP(5); save(); hud(); tone(523, 0, .08, "triangle", .08); tone(784, .08, .12, "triangle", .08); bubble(e.clientX, e.clientY, ["Hallo, ich bin Juck! ☃", "Juck hier! Frohe Weihnachten!", "Ich bin Juck – mir ist gar nicht kalt!", "Juck sagt Hallo, Leonie!"][Math.floor(Math.random() * 4)]); floatText(e.clientX, e.clientY - 30, "+" + c + " Münzen"); setTimeout(() => openPanel("snowball"), 900); }
+  else if (k === "sm-old") { const c = 20 + Math.floor(Math.random() * 60); ST.coins += c; addXP(5); save(); hud(); bubble(e.clientX, e.clientY, ["Hallo Leonie! ☃", "Schneeballschlacht?", "Mir ist gar nicht kalt!", "Frohe Weihnachten!"][Math.floor(Math.random() * 4)]); floatText(e.clientX, e.clientY + 20, `+${c} Münzen`); }
   else if (k.startsWith("an:")) { const a = k.slice(3), [txt, f] = SOUNDS[a]; tone(f, 0, .12, "triangle", .12); tone(f * 1.25, .1, .16, "triangle", .1); bubble(e.clientX, e.clientY, "♥ " + txt + " Ich bin " + aniName(q, a) + "!"); if (ANIPROD[a]) gain(ANIPROD[a], 1, 5, e.clientX, e.clientY + 30); }
   else if (k === "hv") gain("honey", 1, 8, e.clientX, e.clientY);
   else if (k === "xm") gain("cookie", 1, 10, e.clientX, e.clientY);
@@ -1173,7 +1174,7 @@ const PANELS = {
   letter: id => { const l = LETTERS.find(x => x.id === id); return [l.title, `<div class="letter"></div><button class="btn blue back" type="button" data-open2="mail">Zurück zur Post</button>`, b => { b.querySelector(".letter").textContent = l.text; if (!ST.read.includes(id)) { ST.read.push(id); save(); } mailRead = true; mailBadge(); }]; },
   album: () => ["Unsere Fotos", PHOTOS.length ? `<div class="album">${PHOTOS.map(([src, cap], i) => `<button class="ph" type="button" data-photo="${i}"><img src="${src}" alt="${cap}"><span>${cap}</span></button>`).join("")}</div>` : `<p class="help" style="text-align:center">Hier kommen bald Fotos hin ♥</p>`],
   vouchers: () => ["Deine Gutscheine", `<div class="vlist">${JACKPOT.map(k => `<div class="vc"><img src="${P[k].img}" alt=""><div><small>GUTSCHEIN</small><b>${P[k].name}</b><p>${VOUCHERS[k] || ""}</p><em>Einzulösen bei Matthias ♥ · gültig ab 24.12.2026</em></div></div>`).join("")}</div>`],
-  snowball: () => ["Schneeballschlacht", `<p class="help" style="text-align:center;font-size:15px">Triff in 30 Sekunden so viele Schneemänner wie möglich!<br>Jeder Treffer bringt 25 Münzen.</p><p class="help" style="text-align:center">Bestwert: <b>${ST.sbBest || 0}</b> Treffer</p><button class="btn" type="button" id="sbgo" style="display:block;margin:10px auto 0;font-size:20px;padding:10px 28px">Los geht's!</button>`],
+  snowball: () => ["Juck ☃", `<p class="help" style="text-align:center;font-size:16px"><b>Hey Leonie, ich bin Juck!</b><br>Lust auf eine Schneeballschlacht? Triff in 30 Sekunden so viele Jucks wie möglich – jeder Treffer bringt 25 Münzen.</p><p class="help" style="text-align:center">Bestwert: <b>${ST.sbBest || 0}</b> Treffer</p><button class="btn" type="button" id="sbgo" style="display:block;margin:10px auto 0;font-size:20px;padding:10px 28px">Los geht's!</button>`],
   friends: () => ["Freunde", [["M", "#2f8fe0", "Matthias", "Level ∞ · Bester Nachbar", "Seine Farm ist noch im Bau …"], ["W", "#e0393e", "Weihnachtsmann", "Level 99 · Nordpol", "Der hat gerade sehr viel zu tun!"], ["R", "#a0612c", "Rudi Rentier", "Level 12 · Fliegt gern", "Rudi ist gerade unterwegs."]].map(([l, c, n, t, m]) => `<div class="prow"><div class="pav" style="background:${c}">${l}</div><div class="pt"><b>${n}</b>${t}</div><button class="btn blue" type="button" data-note="${m}">Besuchen</button></div>`).join("")],
   goals: () => ["Erfolge", [["Post lesen", mailRead ? 1 : 0, 1], ["Alle Tiere begrüßen (antippen)", petted.size, KINDS.length], ["Am Glücksrad drehen", Math.min(spins, 3), 3], ["10 Sachen ernten oder sammeln", Math.min(ST.got, 10), 10], ["Etwas in der Scheune verkaufen", Math.min(ST.sold, 1), 1], ["Etwas im Laden kaufen", Math.min(ST.bought.length, 1), 1], ["Ein Kalendertürchen öffnen", Math.min(ST.cal.length, 1), 1], ["Den Jackpot knacken", stars >= 3 ? 1 : 0, 1]].map(([n, v, m]) => `<div class="prow"><div class="pav" style="background:${v >= m ? "#43b02a" : "#c9a36a"}">${v >= m ? "✓" : "★"}</div><div class="pt"><b class="${v >= m ? "done" : ""}">${n}</b>${v} / ${m}<div class="bar"><i style="width:${(v / m * 100).toFixed(0)}%"></i></div></div></div>`).join(""), () => { $("goalbadge").hidden = true; }],
   shop: () => ["Laden", `<div class="grid">${SHOP.map(([n, p, svg], i) => `<div class="item${ST.coins < p ? " poor" : ""}" role="button" tabindex="0" data-buy="${i}">${ST.bought.filter(b => b === i).length ? `<em class="cnt">× ${ST.bought.filter(b => b === i).length}</em>` : ""}<svg viewBox="-38 -76 76 84">${svg}</svg>${n}<small><svg viewBox="0 0 40 40" style="width:16px;height:16px;margin:0"><circle cx="20" cy="20" r="17" fill="#ffd23f" stroke="#c46d00" stroke-width="4"/></svg>${fmt(p)}</small></div>`).join("")}</div><p class="help" style="text-align:center">Gekauftes steht sofort auf deiner Farm – du kannst alles so oft kaufen, wie du willst!</p>`],
