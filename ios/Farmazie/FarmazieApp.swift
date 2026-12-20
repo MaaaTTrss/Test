@@ -54,7 +54,7 @@ struct LoadingView: View {
 
     static let tips = [
         "Willkommen zurück auf deiner Farm!",
-        "Tipp: Der gelbe Pfeil zeigt dir, wo es losgeht.",
+        "Tipp: Schau dich gut um – irgendwo ist etwas versteckt.",
         "Tipp: Mit zwei Fingern kannst du die Farm zoomen.",
         "Die Hühner haben heute extra früh gelegt.",
         "Psst … auf der Farm wartet eine Überraschung."
