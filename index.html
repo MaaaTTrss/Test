@@ -105,6 +105,8 @@ body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;
 .mrow{display:flex;align-items:center;gap:12px;background:#fff8e6;border:3px solid #e0a000;border-radius:14px;padding:10px 12px;font:400 17px/1.1 "Lilita One",sans-serif;color:var(--ink);text-align:left;cursor:pointer}
 .mrow span{font-size:22px}.mrow.new{border-color:#e0393e;background:#fff0ee}.mrow.new b::after{content:" · NEU";color:#e0393e}.mrow.gold{border-color:#43b02a;background:#effbe9}
 .back{display:block;margin:12px auto 0}
+.btn.red{background:linear-gradient(#ff6a5e,#d6363b);border-color:#8a1418}
+.reset{display:block;margin:16px auto 0}
 .album{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}
 .ph{background:#fff;border:3px solid #e0a000;border-radius:12px;padding:6px;cursor:pointer;transform:rotate(-1.5deg)}.ph:nth-child(2n){transform:rotate(1.5deg)}
 .ph img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 30%;border-radius:6px;display:block}.ph span{display:block;font:700 12px/1.2 Nunito,sans-serif;margin-top:4px;color:var(--ink)}
@@ -119,6 +121,21 @@ body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;
 .vbtn{display:none;margin:6px auto 0}#jack.open .vbtn{display:inline-block}
 .goldhud{display:inline-flex;align-items:center;gap:4px;margin-top:4px;background:#0006;color:#fff;border-radius:10px;padding:2px 10px;font:400 14px/1.2 "Lilita One",sans-serif}
 .goldhud b{color:#ffd23f;font-weight:400}.goldhud.done{display:none}.goldhud{align-self:flex-start;width:auto}
+#flake{position:fixed;z-index:40;left:0;top:0;width:64px;height:64px;padding:0;border:0;background:none;display:none;cursor:pointer;filter:drop-shadow(0 0 8px #9fd8ff) drop-shadow(0 0 16px #fff)}
+#flake.fly{display:block;animation:flk 9s linear forwards}
+#flake svg{width:100%;height:100%;animation:flspin 3s linear infinite}
+@keyframes flspin{to{transform:rotate(360deg)}}
+@keyframes flk{0%{transform:translate(var(--x0),-80px)}25%{transform:translate(calc(var(--x0) + 60px),25vh)}50%{transform:translate(calc(var(--x0) - 40px),50vh)}75%{transform:translate(calc(var(--x0) + 50px),75vh)}100%{transform:translate(var(--x0),110vh)}}
+#finale{position:fixed;inset:0;z-index:90;display:none;background:radial-gradient(ellipse at 50% 120%,#2b3a7a,#0b1030 60%,#05061a)}
+#finale.show{display:block}#fw{position:absolute;inset:0;width:100%;height:100%}
+#finale .fin{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:28px;padding:20px;pointer-events:none;animation:finin 1.6s ease-out}
+@keyframes finin{from{opacity:0;transform:scale(.9)}}
+#finale .pol{background:#fff;padding:8px 8px 30px;border-radius:4px;transform:rotate(-4deg);box-shadow:0 10px 40px #000c;position:relative}
+#finale .pol img{display:block;width:min(34vh,240px);height:min(42vh,300px);object-fit:cover;object-position:50% 35%}
+#finale .pol span{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:700 14px Nunito,sans-serif;color:#5a3410}
+#finale h2{margin:0;font:400 clamp(28px,6vh,48px)/1.1 "Lilita One",sans-serif;color:#ffd23f;text-shadow:0 3px 0 #a3550a,0 0 30px #ffd23f88;text-align:center}
+#finale p{margin:10px 0 0;font:700 17px Nunito,sans-serif;color:#fff;text-align:center}
+#finale .px{position:absolute;top:12px;right:max(14px,env(safe-area-inset-right))}
 #sb{position:fixed;inset:0;z-index:70;display:none;background:linear-gradient(#9fd0f5,#e8f4fb 60%,#fff);overflow:hidden;touch-action:none}
 #sb.show{display:block}
 #sb::before{content:"";position:absolute;left:-10%;right:-10%;bottom:0;height:38%;background:radial-gradient(60% 90% at 20% 100%,#fff 60%,transparent 61%),radial-gradient(55% 80% at 75% 100%,#f4f9fc 60%,transparent 61%),radial-gradient(40% 70% at 50% 100%,#e6f1f7 60%,transparent 61%)}
@@ -373,6 +390,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </div>
 <script src="img/album/album.js"></script>
 <canvas id="snow"></canvas>
+<button id="flake" type="button" aria-label="Glitzernde Schneeflocke"><svg viewBox="-50 -50 100 100"><g stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M0 -42 V42 M-36 -21 L36 21 M-36 21 L36 -21"/><path d="M0 -30 l-10 -10 M0 -30 l10 -10 M0 30 l-10 10 M0 30 l10 10 M-26 -15 l-14 -2 M-26 -15 l-4 -13 M26 15 l14 2 M26 15 l4 13 M-26 15 l-4 13 M-26 15 l-14 2 M26 -15 l4 -13 M26 -15 l14 -2"/></g><circle r="9" fill="#bfe8fb"/></svg></button>
+<div id="finale" role="dialog" aria-modal="true"><canvas id="fw"></canvas><div class="fin"><div class="pol"><img alt=""><span></span></div><div><h2>Frohe Weihnachten,<br>Leonie ♥</h2><p>Danke, dass es dich gibt.</p></div></div><button class="px" type="button" id="finx" aria-label="Schließen">X</button></div>
 <div id="photo" role="dialog" aria-modal="true"><img alt=""><p></p><button class="px" type="button" aria-label="Schließen">X</button></div>
 <div id="sb" role="dialog" aria-modal="true"><div class="sbhud"><span id="sbt">30</span><span id="sbs">0 Treffer</span></div><div id="sbf"></div><div id="sbend"><h3></h3><p></p><button class="btn" type="button" id="sbagain">Nochmal</button><button class="btn blue" type="button" id="sbdone">Fertig</button></div><button class="px" type="button" id="sbx" aria-label="Schließen">X</button></div>
 
@@ -1169,6 +1188,9 @@ function pickUp(q, e) {
 }
 function tapWorld(e, t) {
   audio();
+  { const mx = (e.clientX - tx) / z, my = (e.clientY - ty) / z, now = performance.now();
+    const di = DROPS.findIndex(d => now - d.t0 > 2200 && Math.hypot(mx - d.X, my - (d.Y - 45)) < Math.max(60, 30 / z));
+    if (di >= 0) { DROPS.splice(di, 1); const c = 150 + Math.floor(Math.random() * 350); ST.coins += c; addXP(15); save(); hud(); chime(); burst(e.clientX, e.clientY, 50, ["#e0393e", "#ffd23f", "#fff", "#43b02a"]); floatText(e.clientX, e.clientY - 20, "+" + fmt(c) + " Münzen"); note(DROPMSG[Math.floor(Math.random() * DROPMSG.length)], 2600); redraw(); return; } }
   { const mx = (e.clientX - tx) / z, my = (e.clientY - ty) / z; for (let i = 0; i < HUNT.length; i++) { if (ST.gold.includes(i)) continue; const [hx, hy] = HUNT[i]; if (Math.hypot(mx - hx, my - (hy - 40)) < Math.max(55, 26 / z)) { findGold(i, e); return; } } }
   const pr = t && t.closest && t.closest(".prod");
   if (pr && !pr.classList.contains("got")) {
@@ -1205,23 +1227,25 @@ const PANELS = {
   mail: () => ["Post", `<div class="mlist">${LETTERS.filter(l => ST.unl.includes(l.when)).reverse().map(l => `<button class="mrow${ST.read.includes(l.id) ? "" : " new"}" type="button" data-letter="${l.id}"><span>✉</span><b>${l.title}</b></button>`).join("")}${stars >= 3 ? `<button class="mrow gold" type="button" data-vouch="1"><span>🎁</span><b>Deine Gutscheine</b></button>` : ""}</div>`],
   letter: id => { const l = LETTERS.find(x => x.id === id); return [l.title, `<div class="letter"></div><button class="btn blue back" type="button" data-open2="mail">Zurück zur Post</button>`, b => { b.querySelector(".letter").textContent = l.text; if (!ST.read.includes(id)) { ST.read.push(id); save(); } mailRead = true; mailBadge(); }]; },
   album: () => ["Unsere Fotos", PHOTOS.length ? `<div class="album">${PHOTOS.map(([src, cap], i) => `<button class="ph" type="button" data-photo="${i}"><img src="${src}" alt="${cap}"><span>${cap}</span></button>`).join("")}</div>` : `<p class="help" style="text-align:center">Hier kommen bald Fotos hin ♥</p>`],
-  vouchers: () => ["Deine Gutscheine", `<div class="vlist">${JACKPOT.map(k => `<div class="vc"><img src="${P[k].img}" alt=""><div><small>GUTSCHEIN</small><b>${P[k].name}</b><p>${VOUCHERS[k] || ""}</p><em>Einzulösen bei Matthias ♥ · gültig ab 24.12.2026</em></div></div>`).join("")}</div>`],
+  vouchers: () => ["Deine Gutscheine", `<div class="vlist">${JACKPOT.map(k => `<div class="vc"><img src="${P[k].img}" alt=""><div><small>GUTSCHEIN</small><b>${P[k].name}</b><p>${VOUCHERS[k] || ""}</p><em>Einzulösen bei Matthias ♥ · gültig ab 24.12.2026</em></div></div>`).join("")}</div><button class="btn" type="button" id="fingo" style="display:block;margin:14px auto 0;font-size:19px">Weiter ♥</button>`],
+  reset: () => ["Neu starten?", `<p class="help" style="text-align:center;font-size:16px"><b>Willst du das Spiel wirklich von vorne starten?</b><br>Alle Münzen, Käufe, Sterne, Briefe und Türchen gehen dabei verloren. Das kann man nicht rückgängig machen.</p><div style="display:flex;gap:12px;justify-content:center;margin-top:12px"><button class="btn red" type="button" id="resetyes">Ja, neu starten</button><button class="btn blue" type="button" data-open2="settings">Abbrechen</button></div>`],
   snowball: () => ["Juck ☃", `<p class="help" style="text-align:center;font-size:16px"><b>Hey Leonie, ich bin Juck!</b><br>Lust auf eine Schneeballschlacht? Triff in 30 Sekunden so viele Jucks wie möglich – jeder Treffer bringt 25 Münzen.</p><p class="help" style="text-align:center">Bestwert: <b>${ST.sbBest || 0}</b> Treffer</p><button class="btn" type="button" id="sbgo" style="display:block;margin:10px auto 0;font-size:20px;padding:10px 28px">Los geht's!</button>`],
   friends: () => ["Freunde", [["M", "#2f8fe0", "Matthias", "Level ∞ · Bester Nachbar", "Seine Farm ist noch im Bau …"], ["W", "#e0393e", "Weihnachtsmann", "Level 99 · Nordpol", "Der hat gerade sehr viel zu tun!"], ["R", "#a0612c", "Rudi Rentier", "Level 12 · Fliegt gern", "Rudi ist gerade unterwegs."]].map(([l, c, n, t, m]) => `<div class="prow"><div class="pav" style="background:${c}">${l}</div><div class="pt"><b>${n}</b>${t}</div><button class="btn blue" type="button" data-note="${m}">Besuchen</button></div>`).join("")],
   goals: () => ["Erfolge", [["Post lesen", mailRead ? 1 : 0, 1], ["Alle Tiere begrüßen (antippen)", petted.size, KINDS.length], ["Am Glücksrad drehen", Math.min(spins, 3), 3], ["10 Sachen ernten oder sammeln", Math.min(ST.got, 10), 10], ["Etwas in der Scheune verkaufen", Math.min(ST.sold, 1), 1], ["Etwas im Laden kaufen", Math.min(ST.bought.length, 1), 1], ["Ein Kalendertürchen öffnen", Math.min(ST.cal.length, 1), 1], ["Den Jackpot knacken", stars >= 3 ? 1 : 0, 1]].map(([n, v, m]) => `<div class="prow"><div class="pav" style="background:${v >= m ? "#43b02a" : "#c9a36a"}">${v >= m ? "✓" : "★"}</div><div class="pt"><b class="${v >= m ? "done" : ""}">${n}</b>${v} / ${m}<div class="bar"><i style="width:${(v / m * 100).toFixed(0)}%"></i></div></div></div>`).join(""), () => { $("goalbadge").hidden = true; }],
   shop: () => ["Laden", `<div class="grid">${SHOP.map(([n, p, svg], i) => `<div class="item${ST.coins < p ? " poor" : ""}" role="button" tabindex="0" data-buy="${i}">${ST.bought.filter(b => b === i).length ? `<em class="cnt">× ${ST.bought.filter(b => b === i).length}</em>` : ""}<svg viewBox="-38 -76 76 84">${svg}</svg>${n}<small><svg viewBox="0 0 40 40" style="width:16px;height:16px;margin:0"><circle cx="20" cy="20" r="17" fill="#ffd23f" stroke="#c46d00" stroke-width="4"/></svg>${fmt(p)}</small></div>`).join("")}</div><p class="help" style="text-align:center">Gekauftes steht sofort auf deiner Farm – du kannst alles so oft kaufen, wie du willst!</p>`],
   barn: () => { const tot = Object.values(ST.inv).reduce((a, b) => a + b, 0); return ["Scheune", `<div class="cap">Lager ${tot} / 100<div class="bar"><i style="width:${Math.min(100, tot)}%"></i></div></div><div class="inv">${Object.entries(GOODS).map(([k, [n, e, pr]]) => `<div class="slot2${ST.inv[k] ? "" : " empty"}"><i>${e}</i>${n}<em>× ${ST.inv[k] || 0}</em>${ST.inv[k] ? `<button class="btn" type="button" data-sell="${k}">+${fmt(ST.inv[k] * pr)}</button>` : ""}</div>`).join("")}</div><p class="help" style="text-align:center">Ernte Felder, tippe Tiere und die Blasen über den Fabriken an!</p>`]; },
   calendar: () => ["Adventskalender", `<div class="cal-grid">${Array.from({ length: 24 }, (_, i) => { const d = i + 1, op = ST.cal.includes(d), lk = d > today(); return `<button type="button" class="door${op ? " open" : ""}${lk ? " locked" : ""}${d === today() && !op ? " today" : ""}" data-door="${d}">${op ? "✓" : d}</button>`; }).join("")}</div><div class="calmsg" id="calmsg">${today() >= 1 ? "Tippe auf das heutige Türchen!" : "Ab dem 1. Dezember geht's los!"}</div>`],
-  settings: () => ["Einstellungen", `<div class="tog">Nachtmodus<button class="sw" type="button" role="switch" data-sw="night" aria-checked="${document.body.classList.contains("night")}" aria-label="Nachtmodus"></button></div><div class="tog">Ton<button class="sw" type="button" role="switch" data-sw="sound" aria-checked="${!muted}" aria-label="Ton"></button></div><div class="tog">Weihnachtsmusik<button class="sw" type="button" role="switch" data-sw="music" aria-checked="${ST.music !== 0}" aria-label="Weihnachtsmusik"></button></div><div class="tog">Schneefall<button class="sw" type="button" role="switch" data-sw="snow" aria-checked="${$("snow").style.display !== "none"}" aria-label="Schneefall"></button></div><p class="help">Ziehen: Farm verschieben · Zwei Finger: zoomen · Tiere und Gebäude antippen!</p><p class="help" style="text-align:center">Farmazie · mit ♥ gemacht</p>`]
+  settings: () => ["Einstellungen", `<div class="tog">Nachtmodus<button class="sw" type="button" role="switch" data-sw="night" aria-checked="${document.body.classList.contains("night")}" aria-label="Nachtmodus"></button></div><div class="tog">Ton<button class="sw" type="button" role="switch" data-sw="sound" aria-checked="${!muted}" aria-label="Ton"></button></div><div class="tog">Weihnachtsmusik<button class="sw" type="button" role="switch" data-sw="music" aria-checked="${ST.music !== 0}" aria-label="Weihnachtsmusik"></button></div><div class="tog">Schneefall<button class="sw" type="button" role="switch" data-sw="snow" aria-checked="${$("snow").style.display !== "none"}" aria-label="Schneefall"></button></div><p class="help">Ziehen: Farm verschieben · Zwei Finger: zoomen · Tiere und Gebäude antippen!</p><p class="help" style="text-align:center">Farmazie · mit ♥ gemacht</p><button class="btn red reset" type="button" data-open2="reset">Spiel neu starten</button>`]
 };
 const GOODS = { wheat: ["Weizen", "🌾", 6], carrot: ["Karotten", "🥕", 8], egg: ["Eier", "🥚", 12], milk: ["Milch", "🥛", 18], wool: ["Wolle", "🧶", 24], goatmilk: ["Ziegenmilch", "🍼", 20], truffle: ["Trüffel", "🍄", 30], feather: ["Federn", "🪶", 10], bread: ["Brot", "🍞", 35], feed: ["Futter", "🌽", 15], butter: ["Butter", "🧈", 40], sugar: ["Zucker", "🍬", 28], honey: ["Honig", "🍯", 45], apple: ["Äpfel", "🍎", 9], cherry: ["Kirschen", "🍒", 11], lemon: ["Zitronen", "🍋", 10], plum: ["Pflaumen", "🫐", 12], cookie: ["Lebkuchen", "🍪", 25], gift: ["Überraschungen", "🎁", 60] };
 const PROD = { bread: "bread", feed: "feed", milk: "butter", sugar: "sugar", honey: "honey" };
 const ANIPROD = { chicken: "egg", cow: "milk", sheep: "wool", goat: "goatmilk", pig: "truffle", duck: "feather" };
 const LV = l => 6000 + (l - 74) * 1000;
-const ST = Object.assign({ coins: 300000, gems: 3, xp: 5600, lvl: 74, inv: {}, bought: [], cal: [], got: 0, sold: 0, sawWheel: 0 }, (() => { try { return JSON.parse(localStorage.getItem("giftday1")) || {}; } catch (e) { return {}; } })());
-if (!ST.rich) { ST.coins = Math.max(ST.coins, 300000); ST.rich = 1; try { localStorage.setItem("giftday1", JSON.stringify(ST)); } catch (e) {} }
+try { localStorage.removeItem("giftday1"); } catch (e) {}
+const ST = Object.assign({ coins: 300000, gems: 3, xp: 5600, lvl: 74, inv: {}, bought: [], cal: [], got: 0, sold: 0, sawWheel: 0 }, (() => { try { return JSON.parse(localStorage.getItem("giftday2")) || {}; } catch (e) { return {}; } })());
+if (!ST.rich) { ST.coins = Math.max(ST.coins, 300000); ST.rich = 1; try { localStorage.setItem("giftday2", JSON.stringify(ST)); } catch (e) {} }
 ST.music = 1; if (!ST.gold) ST.gold = []; if (!ST.read) ST.read = []; if (!ST.unl) ST.unl = ["start"];
-function save() { try { localStorage.setItem("giftday1", JSON.stringify(ST)); } catch (e) {} }
+function save() { try { localStorage.setItem("giftday2", JSON.stringify(ST)); } catch (e) {} }
 const fmt = n => Math.round(n).toLocaleString("de-DE").replace(/\./g, " ");
 function today() { const d = new Date(); return d.getMonth() === 11 ? d.getDate() : d.getMonth() < 11 && d.getFullYear() <= 2026 ? 0 : 24; }
 let shown = ST.coins;
@@ -1322,6 +1346,33 @@ function showPhoto(i) { const [src, cap] = PHOTOS[i]; $("photo").querySelector("
 $("photo").addEventListener("click", () => $("photo").classList.remove("show"));
 const SBMAN = `<svg viewBox="-30 -70 60 76"><ellipse cx="0" cy="3" rx="22" ry="6" fill="#0002"/><circle cx="0" cy="-14" r="18" fill="#fff" stroke="#c9d8e0" stroke-width="2"/><circle cx="0" cy="-42" r="13" fill="#fff" stroke="#c9d8e0" stroke-width="2"/><circle cx="-4" cy="-45" r="2" fill="#222"/><circle cx="5" cy="-45" r="2" fill="#222"/><path d="M0 -41 l11 3 l-11 2z" fill="#ff8a00"/><path d="M-10 -32 q10 6 20 0" stroke="#e0393e" stroke-width="5" fill="none"/><rect x="-11" y="-66" width="22" height="12" rx="2" fill="#2a2a30"/><rect x="-15" y="-56" width="30" height="4" rx="2" fill="#2a2a30"/></svg>`;
 let SB = null;
+function flakeGo() {
+  if (document.body.classList.contains("paused") || document.hidden) return;
+  const f = $("flake"); if (f.classList.contains("fly")) return;
+  f.style.setProperty("--x0", (60 + Math.random() * (innerWidth - 180)) + "px"); f.classList.remove("fly"); void f.offsetWidth; f.classList.add("fly"); tone(1760, 0, .08, "sine", .04); tone(2093, .08, .1, "sine", .04);
+}
+$("flake").addEventListener("animationend", e => { if (e.animationName === "flk") $("flake").classList.remove("fly"); });
+$("flake").addEventListener("pointerdown", e => { e.stopPropagation(); const f = $("flake"); if (!f.classList.contains("fly")) return; f.classList.remove("fly");
+  const n = Math.random() < .25 ? 2 : 1; ST.gems += n; save(); hud(); chime(); burst(e.clientX, e.clientY, 40, ["#fff", "#bfe8fb", "#7fd0ff", "#ffd23f"]); floatText(e.clientX, e.clientY, "+" + n + (n > 1 ? " Diamanten" : " Diamant")); note("Glitzerflocke gefangen!", 1800); });
+setInterval(() => { if (Math.random() < .5) flakeGo(); }, 40000);
+setTimeout(flakeGo, 45000);
+// Endszene mit Feuerwerk
+let FW = null;
+function finale() {
+  const fin = $("finale"), a = (window.ALBUM || [])[5]; $("panel").classList.remove("show");
+  fin.querySelector(".pol").style.display = a ? "" : "none"; if (a) { fin.querySelector(".pol img").src = a[0]; fin.querySelector(".pol span").textContent = "Wir zwei ♥"; }
+  fin.classList.add("show"); fanfare();
+  const cv = $("fw"), d = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * d; cv.height = innerHeight * d; const g = cv.getContext("2d"); g.scale(d, d);
+  const P = [], cols = ["#ffd23f", "#e0393e", "#43b02a", "#4fb6ff", "#ff7ad9", "#fff"]; let last = 0;
+  const boom = () => { const x = innerWidth * (.15 + Math.random() * .7), y = innerHeight * (.12 + Math.random() * .4), c = cols[Math.floor(Math.random() * cols.length)], n = 60;
+    for (let i = 0; i < n; i++) { const an = i / n * Math.PI * 2, v = 2 + Math.random() * 3.5; P.push({ x, y, vx: Math.cos(an) * v, vy: Math.sin(an) * v, l: 1, c }); } tone(110 + Math.random() * 60, 0, .25, "sawtooth", .03); };
+  const step = t => { if (!FW) return; g.fillStyle = "rgba(5,6,26,.22)"; g.fillRect(0, 0, innerWidth, innerHeight);
+    if (t - last > 650) { last = t; boom(); if (Math.random() < .4) boom(); }
+    g.globalCompositeOperation = "lighter"; for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; p.x += p.vx; p.y += p.vy; p.vy += .05; p.vx *= .985; p.l -= .012; if (p.l <= 0) { P.splice(i, 1); continue; } g.globalAlpha = p.l; g.fillStyle = p.c; g.beginPath(); g.arc(p.x, p.y, 2.4, 0, 7); g.fill(); }
+    g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; FW = requestAnimationFrame(step); };
+  FW = requestAnimationFrame(step);
+}
+$("finx").addEventListener("click", () => { cancelAnimationFrame(FW); FW = null; $("finale").classList.remove("show"); });
 function startSnowball() {
   audio(); const f = $("sbf"); f.innerHTML = ""; $("sbend").classList.remove("show"); $("sb").classList.add("show");
   SB = { hits: 0, end: performance.now() + 30000, timer: 0, tick: 0 };
@@ -1363,6 +1414,8 @@ $("panel").addEventListener("click", e => {
   const o2 = e.target.closest("[data-open2]"); if (o2) { openPanel(o2.dataset.open2); return; }
   if (e.target.closest("[data-vouch]")) { openPanel("vouchers"); return; }
   const ph = e.target.closest("[data-photo]"); if (ph) { showPhoto(+ph.dataset.photo); return; }
+  if (e.target.closest("#resetyes")) { try { localStorage.removeItem("giftday2"); } catch (er) {} ST.reset = 1; save = () => {}; location.reload(); return; }
+  if (e.target.closest("#fingo")) { finale(); return; }
   if (e.target.closest("#sbgo")) { $("panel").classList.remove("show"); startSnowball(); return; }
   const sw = e.target.closest("[data-sw]");
   if (sw) {
@@ -1390,8 +1443,8 @@ function clockTick() {
   for (const [v, notMv] of CLOCK.svgs) if (!notMv) v.setCurrentTime(t / 1000);
 }
 requestAnimationFrame(() => collectAnims());
-{ const upd = () => { const on = ["game", "panel", "jack", "sb", "photo"].some(id => $(id) && $(id).classList.contains("show")); document.body.classList.toggle("paused", on);  };
-  const mo = new MutationObserver(upd); ["game", "panel", "jack", "sb", "photo"].forEach(id => $(id) && mo.observe($(id), { attributes: true, attributeFilter: ["class"] })); }
+{ const upd = () => { const on = ["game", "panel", "jack", "sb", "photo", "finale"].some(id => $(id) && $(id).classList.contains("show")); document.body.classList.toggle("paused", on);  };
+  const mo = new MutationObserver(upd); ["game", "panel", "jack", "sb", "photo", "finale"].forEach(id => $(id) && mo.observe($(id), { attributes: true, attributeFilter: ["class"] })); }
 hud();
 // Feste Farm einmal in Bilder umwandeln: beim Verschieben muss dann nichts mehr neu gemalt werden
 
@@ -1470,7 +1523,7 @@ async function buildScene() {
   HUNT = ST.hunt.map(([x, y]) => { const [X, Y] = iso(x, y); return [X - VB.x, Y - VB.y]; });
   ST.bought.forEach((i, k) => placeBought(i, k)); save(); goldHud(); mailBadge(); cartState();
   sizeScene(); addEventListener("resize", sizeScene);
-  setInterval(() => { const p = sleighPos(), night = document.body.classList.contains("night") && !document.body.classList.contains("paused") && !document.hidden; if (p || sleighWas || night || SLEIGHS.length || (HUNT.length && ST.gold.length < 5)) { sleighWas = !!p; redraw(); } }, 33);
+  setInterval(() => { const p = sleighPos(), night = document.body.classList.contains("night") && !document.body.classList.contains("paused") && !document.hidden; if (p || sleighWas || night || SLEIGHS.length || DROPS.length || (HUNT.length && ST.gold.length < 5)) { sleighWas = !!p; redraw(); } }, 33);
 }
 function extraSleigh(k, t) {
   const T = 22 + k * 4, a = (t / T + k * .37) * Math.PI * 2, cx = 2400, cy = 1080 + (k % 3) * 90, rx = 950 + (k % 2) * 250, ry = 380 + (k % 3) * 50;
@@ -1504,7 +1557,33 @@ function drawScene() {
   if (document.body.classList.contains("night")) drawNight(g, x0, y0, x1, y1);
   const p = sleighPos(); if (p) { const s = SCENE.sleigh; g.drawImage(s.bm, p[0] + s.ox, p[1] + s.oy, s.w, s.h); }
   drawSleighs(g);
-  drawGold(g);
+  drawGold(g); drawDrops(g);
+}
+// Geschenke, die der Weihnachtsmann fallen lässt
+const DROPS = [], DROPMSG = ["Ein Geschenk vom Weihnachtsmann!", "Ho ho ho – für dich, Leonie!", "Der Weihnachtsmann hat was verloren …", "Überraschung aus dem Schlitten!", "Für die beste Bäuerin der Welt!"];
+let GIFTSPR = null;
+function giftSprite() { if (GIFTSPR) return GIFTSPR; const c = document.createElement("canvas"); c.width = 120; c.height = 150; const x = c.getContext("2d");
+  x.fillStyle = "#0003"; x.beginPath(); x.ellipse(60, 140, 40, 9, 0, 0, 7); x.fill();
+  x.fillStyle = "#e0393e"; x.fillRect(22, 72, 76, 64); x.fillStyle = "#c22a30"; x.fillRect(22, 72, 76, 10);
+  x.fillStyle = "#ffd23f"; x.fillRect(53, 62, 14, 74); x.fillRect(16, 60, 88, 16); x.strokeStyle = "#8a1418"; x.lineWidth = 3; x.strokeRect(22, 76, 76, 60);
+  x.fillStyle = "#ffd23f"; x.beginPath(); x.ellipse(46, 52, 16, 10, -.5, 0, 7); x.ellipse(74, 52, 16, 10, .5, 0, 7); x.fill(); x.fillStyle = "#e0a000"; x.beginPath(); x.arc(60, 58, 7, 0, 7); x.fill();
+  return GIFTSPR = c; }
+function dropGift() {
+  if (DROPS.length >= 2 || document.body.classList.contains("paused") || document.hidden || !FREE.length) return;
+  const cx = (innerWidth / 2 - tx) / z + VB.x, cy = (innerHeight / 2 - ty) / z + VB.y;
+  const vis = FREE.map(([x, y]) => iso(x, y)).filter(([X, Y]) => Math.abs(X - cx) < innerWidth / z * .4 && Math.abs(Y - cy) < innerHeight / z * .35);
+  const pool = vis.length ? vis : FREE.map(([x, y]) => iso(x, y)); const [X, Y] = pool[Math.floor(Math.random() * pool.length)];
+  DROPS.push({ X: X - VB.x, Y: Y - VB.y, t0: performance.now() }); tone(1318, 0, .1, "triangle", .06); tone(1568, .1, .14, "triangle", .06); redraw();
+}
+setInterval(() => { if (Math.random() < .6) dropGift(); }, 35000);
+setTimeout(dropGift, 25000);
+function drawDrops(g) {
+  const now = performance.now();
+  DROPS.forEach(d => { const k = Math.min(1, (now - d.t0) / 2200), e = 1 - Math.pow(1 - k, 2), y = d.Y - 520 * (1 - e), sway = (1 - k) * Math.sin(now / 260) * 30;
+    if (k < 1) { g.strokeStyle = "#fff"; g.lineWidth = 2; g.beginPath(); g.moveTo(d.X + sway - 34, y - 110); g.lineTo(d.X + sway - 20, y - 40); g.moveTo(d.X + sway + 34, y - 110); g.lineTo(d.X + sway + 20, y - 40); g.stroke();
+      g.fillStyle = "#e0393e"; g.beginPath(); g.arc(d.X + sway, y - 110, 40, Math.PI, 0); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.arc(d.X + sway, y - 110, 40, Math.PI * 1.33, Math.PI * 1.66); g.lineTo(d.X + sway, y - 110); g.fill(); }
+    else { g.globalCompositeOperation = "lighter"; g.globalAlpha = .5 + .3 * Math.sin(now / 300); g.drawImage(glowSprite("rgba(255,220,90,.9)", 1), d.X - 70, d.Y - 120, 140, 140); g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; }
+    const b = k < 1 ? 0 : Math.abs(Math.sin(now / 350)) * 8; g.drawImage(giftSprite(), d.X + sway - 36, y - 88 - b, 72, 90); });
 }
 let GOLDSPR = null;
 function drawGold(g) {
