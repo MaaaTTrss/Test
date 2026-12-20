@@ -52,7 +52,7 @@ body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;
 #juck svg{width:100%;height:100%;display:block;overflow:visible}
 @keyframes jbob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-3px)}}
 #juck .jbub{position:absolute;right:-14px;top:-10px;width:34px;height:34px;border-radius:50%;background:#ffd23f;border:3px solid #fff;font:400 22px/28px "Lilita One",sans-serif;color:#7a4a00;box-shadow:0 2px 6px #0004;animation:jpulse 1.2s ease-in-out infinite}
-#juck.calm .jbub{display:none}
+#juck .jbub{display:none}
 @keyframes jpulse{50%{transform:scale(1.18)}}
 #cart{position:absolute;width:380px;height:330px;padding:0;border:0;background:none;cursor:pointer}
 #cart svg{width:100%;height:100%;display:block;overflow:visible}
@@ -1143,29 +1143,14 @@ function findGold(i, e) {
   else note(`Goldener Stern gefunden! ${ST.gold.length}/5`);
   redraw();
 }
-let juckN = 0, juckLast = -1;
-function juckArea(x, y) {
-  if (x > 15 && y > 18) return "bei den Schweinen und Schafen";
-  if (x < 12.5 && y > 15) return "im Wintergarten bei den Eisbrunnen";
-  if (x < 12.5 && y < 12) return "bei den Hühnern und Ziegen am Fluss";
-  if (x > 15 && y < 10) return "bei den Kühen und Pferden";
-  if (x > 18) return "beim Farmhaus";
-  return "ganz in der Nähe der Kreuzung";
-}
+const JUCK = ["Was guckst du? Ich bin nur ein Schneemann.", "Sterne? Keine Ahnung. Ich bin hier nur Deko.", "Ich würd dir ja helfen, aber ich hab keine Arme. Okay, Äste.", "Du findest die Sterne eh nie. Juck glaubt nicht an dich.", "Mein Hut ist schöner als deiner. Fakt.", "Ich schmelze nur für Matthias.", "Schneller suchen, Leonie! Ich werd hier nicht jünger.", "Ich hab genau gesehen, wie du die Kuh angeguckt hast …", "Bester Schneemann der ganzen Farm. Keine Diskussion.", "Der Wagen ist kaputt? Nicht mein Problem.", "Tipp mich noch einmal an und ich werd zur Pfütze.", "Psst … ich weiß, wo ein Stern ist. Sag ich aber nicht.", "Bei der Schneeballschlacht hättest du gegen mich null Chance.", "Ich steh hier seit Stunden. Und du so?", "Karottennase, Strohhut, Ausstrahlung. Ich hab einfach alles.", "Kalt? Ich? Niemals.", "Wenn ich Beine hätte, wär ich längst im Urlaub."];
+const JUCKDONE = ["Okay, okay. Respekt, du hast's geschafft.", "Ich hab nie an dir gezweifelt. Na gut, ein bisschen.", "Frohe Weihnachten, Leonie! Trotzdem bin ich schöner.", "Jetzt bin ich nur noch Deko. Wie immer eigentlich."];
+let juckPrev = -1;
 function juckTap() {
   audio(); tone(660, 0, .08, "triangle", .08); tone(880, .08, .1, "triangle", .08);
-  const r = $("juck").getBoundingClientRect(), bx = r.left + r.width / 2, by = r.top;
-  if (ST.gold.length >= 5) { bubble(bx, by, stars >= 3 ? "Frohe Weihnachten, Leonie! ☃" : "Der Wagen läuft wieder! Tipp ihn an!"); return; }
-  const left = ST.hunt.map((p, i) => i).filter(i => !ST.gold.includes(i));
-  const [jx, jy] = [15.9, 17.6], d = i => Math.hypot(ST.hunt[i][0] - jx, ST.hunt[i][1] - jy);
-  const i = left.sort((a, b) => d(a) - d(b))[0], [x, y] = ST.hunt[i];
-  if (i !== juckLast) { juckLast = i; juckN = 0; }
-  juckN++;
-  const sx = (x - y) - (jx - jy), sy = (x + y) - (jx + jy);
-  const dir = [sy < -4 ? "oben" : sy > 4 ? "unten" : "", sx > 4 ? "rechts" : sx < -4 ? "links" : ""].filter(Boolean).join(" ") || "gleich hier";
-  if (juckN === 1) { bubble(bx, by, "Psst, Leonie!"); note(`Juck: „Ich hab einen Stern gesehen – ${juckArea(x, y)}, ${dir === "gleich hier" ? "ganz in meiner Nähe" : dir + " von mir"}!“`, 5000); }
-  else if (juckN === 2) { bubble(bx, by, "Ich zeig's dir!"); note("Juck: „Komm, ich bring dich hin. Schau genau hin, er funkelt!“", 4000); const [X, Y] = iso(x, y); flyTo(X, Y + 20); }
-  else { bubble(bx, by, "Da, da, da! ☃"); note(`Juck: „Noch ${left.length} ${left.length === 1 ? "Stern" : "Sterne"}! Der funkelnde da – tipp ihn an!“`, 4000); const [X, Y] = iso(x, y); flyTo(X, Y + 20); }
+  const r = $("juck").getBoundingClientRect(), L = ST.gold.length >= 5 ? JUCKDONE : JUCK;
+  let k; do { k = Math.floor(Math.random() * L.length); } while (k === juckPrev && L.length > 1); juckPrev = k;
+  bubble(r.left + r.width / 2, r.top, "☃"); note("Juck: „" + L[k] + "“", 3200);
 }
 function cartState() { const br = ST.gold.length < 5, c = $("cart"); c.classList.toggle("broken", br); c.querySelector(".cfix").setAttribute("filter", br ? "url(#rusty)" : ""); c.setAttribute("aria-label", br ? "Kaputter alter Wagen" : "Glücksrad öffnen"); }
 function repairCart() {
