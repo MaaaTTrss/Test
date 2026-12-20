@@ -289,7 +289,7 @@ struct FarmView: UIViewRepresentable {
         let web = WKWebView(frame: .zero, configuration: config)
         web.navigationDelegate = context.coordinator
         web.isOpaque = true
-        web.backgroundColor = UIColor(red: 0.31, green: 0.54, blue: 0.23, alpha: 1)
+        web.backgroundColor = UIColor(red: 0.86, green: 0.90, blue: 0.93, alpha: 1)
         web.scrollView.isScrollEnabled = false
         web.scrollView.bounces = false
         web.scrollView.contentInsetAdjustmentBehavior = .never

@@ -11,7 +11,7 @@
 :root{color-scheme:light;--red:#e0393e;--go:#43b02a;--go2:#2c7d17;--ink:#3b2210}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;background:#5d9e3c;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;background:#dbe6ec;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #view{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab}
 #view.drag{cursor:grabbing}
 #map{position:absolute;left:0;top:0;width:4560px;height:2540px}
@@ -118,9 +118,11 @@ body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;
 #note.show{opacity:1;transform:translate(-50%,0)}
 #world .hop{transform-box:fill-box;transform-origin:50% 100%;animation:hop .55s ease-out}
 @keyframes hop{30%{transform:translateY(-14px) scale(1.06)}60%{transform:translateY(0) scale(1,.92)}}
-#cart{transform:scale(.9);transform-origin:50% 88%}
+#cart{transform:scale(.8);transform-origin:50% 88%}
 .side-r{position:fixed;z-index:10;right:max(10px,env(safe-area-inset-right));top:max(78px,calc(env(safe-area-inset-top) + 70px));display:flex;flex-direction:column;gap:24px}
 .rb.cal{background:linear-gradient(#ff8a8a,#d8282e);box-shadow:0 4px 0 #8a1418,0 6px 10px #0004}
+.rb.mus{background:linear-gradient(#6fe08a,#22a447);box-shadow:0 4px 0 #136b2c,0 6px 10px #0004}
+.rb.mus .off{display:none}.rb.mus.muted .off{display:block}.rb.mus.muted{filter:saturate(.35)}
 .rb.moon{background:linear-gradient(#7d7fe0,#3b3fa8);box-shadow:0 4px 0 #23266e,0 6px 10px #0004}
 body.night .rb.moon{background:linear-gradient(#ffe27a,#ffaf1a);box-shadow:0 4px 0 #a35a00,0 6px 10px #0004}
 #barnbtn{position:fixed;z-index:10;right:calc(max(10px,env(safe-area-inset-right)) + 76px);bottom:max(16px,env(safe-area-inset-bottom));background:linear-gradient(#ff7a6a,#c8282e);box-shadow:0 4px 0 #7a1418,0 6px 10px #0004}
@@ -325,6 +327,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <div class="side-r">
   <button class="rb cal" type="button" data-open="calendar"><svg viewBox="0 0 40 40"><rect x="4" y="8" width="32" height="28" rx="4" fill="#fff" stroke="#8a2226" stroke-width="2.5"/><rect x="4" y="8" width="32" height="9" rx="3" fill="#e0393e"/><rect x="11" y="4" width="4" height="8" rx="2" fill="#5a3410"/><rect x="25" y="4" width="4" height="8" rx="2" fill="#5a3410"/><text x="20" y="32" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="14" fill="#8a2226" id="calday">19</text></svg><b class="badge" id="calbadge" hidden>!</b><span>Kalender</span></button>
   <button class="rb moon" id="nightbtn" type="button" aria-label="Tag oder Nacht"><svg viewBox="0 0 40 40" id="nighticon"></svg><span id="nightlbl">Nacht</span></button>
+  <button class="rb mus" id="musbtn" type="button" aria-label="Musik an oder aus" aria-pressed="true"><svg viewBox="0 0 40 40"><path d="M15 29 V9 L33 5 V25" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="11" cy="29" rx="5.5" ry="4.5" fill="#fff"/><ellipse cx="29" cy="25" rx="5.5" ry="4.5" fill="#fff"/><path class="off" d="M6 6 L34 34" stroke="#e0393e" stroke-width="4.5" stroke-linecap="round"/></svg><span>Musik</span></button>
 </div>
 <button class="rb barn" id="barnbtn" type="button" data-open="barn"><svg viewBox="0 0 40 40"><path d="M4 18 L20 6 L36 18 V36 H4Z" fill="#d6363b" stroke="#7a1418" stroke-width="2.5" stroke-linejoin="round"/><path d="M2 19 L20 5 L38 19" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="13" y="22" width="14" height="14" fill="#fff"/><path d="M13 22 L27 36 M27 22 L13 36" stroke="#d6363b" stroke-width="2.5"/><circle cx="20" cy="15" r="3" fill="#fff"/></svg><b class="badge" id="barnbadge" hidden>0</b><span>Scheune</span></button>
 <button class="rb shop" id="shopbtn" type="button" data-open="shop"><svg viewBox="0 0 40 40"><path d="M5 16 H35 V34 H5Z" fill="#fff3d6" stroke="#8a5a2b" stroke-width="2.5"/><path d="M3 9 H37 L35 17 H5Z" fill="#e0393e" stroke="#8a2226" stroke-width="2"/><path d="M10 9 L9 17 M17 9 V17 M23 9 V17 M30 9 L31 17" stroke="#fff" stroke-width="3"/><rect x="15" y="22" width="10" height="12" fill="#8a5a2b"/></svg><span>Laden</span></button>
@@ -731,7 +734,9 @@ function buildWorld() {
   const AN = new Set(); for (const sh of document.styleSheets) { try { for (const r of sh.cssRules) { const m = (r.selectorText || "").match(/^#world \.([\w-]+)/); if (m) AN.add(m[1]); } } catch (e) {} }
   ["crop", "prod", "ani"].forEach(c => AN.add(c));
   const isDyn = str => { if (str.includes("<animate")) return true; for (const m of str.matchAll(/class="([^"]+)"/g)) for (const c of m[1].split(/\s+/)) if (AN.has(c)) return true; return false; };
-  w0.innerHTML = g.join("") + ground.join("") + `<g id="it0">${items.map(i => `<g>${i.s}</g>`).join("")}</g>`;
+  const SNOW = { "#4f8a3a": "#dbe6ec", "#5d9e3c": "#c5d5de", "#7dc843": "#eef4f8", "#8fd650": "#ffffff", "#9ccf5a": "#dfe8ee", "#a9dc6a": "#f4f8fb", "#5fae33": "#aebfca" };
+  const snowy = a => a.map(t => t.replace(/#(4f8a3a|5d9e3c|7dc843|8fd650|9ccf5a|a9dc6a|5fae33)/g, m => SNOW[m]));
+  w0.innerHTML = snowy(g).join("") + snowy(ground).join("") + `<g id="it0">${items.map(i => `<g>${i.s}</g>`).join("")}</g>`;
   const nodes = [...$("it0").children], dyn = items.map(i => isDyn(i.s));
   const bb = nodes.map(n => { try { const b = n.getBBox(); return [b.x, b.y, b.x + b.width, b.y + b.height]; } catch (e) { return [0, 0, 0, 0]; } });
   const M = 34, occ = new Array(nodes.length).fill(false), dynIdx = [];
@@ -1123,6 +1128,9 @@ const MOON = '<path d="M26 6 A15 15 0 1 0 34 26 A12 12 0 1 1 26 6Z" fill="#fff6c
 function setNight(on) { document.body.classList.toggle("night", on); redraw(); $("nighticon").innerHTML = on ? SUN : MOON; $("nightlbl").textContent = on ? "Tag" : "Nacht"; }
 $("nightbtn").addEventListener("click", () => { audio(); tone(on2() ? 523 : 392, 0, .15, "sine", .1); setNight(!document.body.classList.contains("night")); });
 const on2 = () => document.body.classList.contains("night");
+function musBtn() { const off = ST.music === 0 || muted; $("musbtn").classList.toggle("muted", off); $("musbtn").setAttribute("aria-pressed", !off); }
+$("musbtn").addEventListener("click", () => { const off = ST.music === 0 || muted; ST.music = off ? 1 : 0; if (off) muted = false; save(); audio(); music(); musBtn(); });
+musBtn();
 function openPanel(k) {
   audio(); tone(880, 0, .05, "triangle", .08);
   const [title, html, after] = PANELS[k]();
@@ -1141,7 +1149,7 @@ $("panel").addEventListener("click", e => {
   const sw = e.target.closest("[data-sw]");
   if (sw) {
     const on = sw.getAttribute("aria-checked") !== "true"; sw.setAttribute("aria-checked", on);
-    if (sw.dataset.sw === "sound") { muted = !on; music(); } else if (sw.dataset.sw === "music") { ST.music = on ? 1 : 0; save(); music(); } else if (sw.dataset.sw === "night") setNight(on); else $("snow").style.display = on ? "" : "none";
+    if (sw.dataset.sw === "sound") { muted = !on; music(); musBtn(); } else if (sw.dataset.sw === "music") { ST.music = on ? 1 : 0; save(); music(); musBtn(); } else if (sw.dataset.sw === "night") setNight(on); else $("snow").style.display = on ? "" : "none";
   }
 });
 buildWorld(); placeCart(); drawWheel(); startCam();
@@ -1239,7 +1247,7 @@ function sleighPos() {
 let sleighWas = false;
 function drawScene() {
   drawQ = false; const cv = $("scene"), g = cv.getContext("2d"), d = SCENE.d;
-  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "#4f8a3a"; g.fillRect(0, 0, cv.width, cv.height);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "#dbe6ec"; g.fillRect(0, 0, cv.width, cv.height);
   g.setTransform(d * z, 0, 0, d * z, d * tx, d * ty); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "medium";
   const x0 = -tx / z, y0 = -ty / z, x1 = x0 + innerWidth / z, y1 = y0 + innerHeight / z;
   const draw = t => { if (t.x > x1 || t.y > y1 || t.x + t.w < x0 || t.y + t.h < y0) return; g.drawImage(t.bm, t.x, t.y, t.w, t.h); };
