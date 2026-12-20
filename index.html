@@ -95,6 +95,36 @@ body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;
 .btn{display:inline-block;font:400 20px/1 "Lilita One",sans-serif;color:#fff;background:linear-gradient(#7ad85a,#43b02a);border:3px solid #2c7d17;border-radius:14px;padding:9px 18px 11px;box-shadow:0 4px 0 #2c7d17;text-shadow:0 2px 0 #2c7d17;cursor:pointer;min-height:44px}
 .btn.blue{background:linear-gradient(#6fc8f5,#2c86c8);border-color:#1b5a8a;box-shadow:0 4px 0 #1b5a8a;text-shadow:0 2px 0 #1b5a8a}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #2c7d17}
+.mlist{display:flex;flex-direction:column;gap:8px}
+.mrow{display:flex;align-items:center;gap:12px;background:#fff8e6;border:3px solid #e0a000;border-radius:14px;padding:10px 12px;font:400 17px/1.1 "Lilita One",sans-serif;color:var(--ink);text-align:left;cursor:pointer}
+.mrow span{font-size:22px}.mrow.new{border-color:#e0393e;background:#fff0ee}.mrow.new b::after{content:" · NEU";color:#e0393e}.mrow.gold{border-color:#43b02a;background:#effbe9}
+.back{display:block;margin:12px auto 0}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.ph{background:#fff;border:3px solid #e0a000;border-radius:12px;padding:6px;cursor:pointer;transform:rotate(-1.5deg)}.ph:nth-child(2n){transform:rotate(1.5deg)}
+.ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}.ph span{display:block;font:700 12px/1.2 Nunito,sans-serif;margin-top:4px;color:var(--ink)}
+#photo{position:fixed;inset:0;z-index:80;background:#000d;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#photo.show{display:flex}#photo img{max-width:92vw;max-height:78vh;border:6px solid #fff;border-radius:8px;box-shadow:0 10px 40px #000a}#photo p{color:#fff;font:400 20px "Lilita One",sans-serif;margin:0}
+#photo .px,#sb .px{position:absolute;top:12px;right:max(14px,env(safe-area-inset-right))}
+.vlist{display:flex;flex-direction:column;gap:10px}
+.vc{display:flex;gap:12px;align-items:center;background:repeating-linear-gradient(45deg,#fff8e6 0 12px,#fff3d6 12px 24px);border:3px dashed #e0393e;border-radius:16px;padding:10px}
+.vc img{width:78px;height:78px;object-fit:cover;border-radius:10px;border:3px solid #fff;box-shadow:0 2px 6px #0003;flex:none}
+.vc small{font:400 11px/1 "Lilita One",sans-serif;letter-spacing:2px;color:#e0393e}.vc b{display:block;font:400 18px/1.1 "Lilita One",sans-serif;color:var(--ink);margin:2px 0}
+.vc p{margin:2px 0;font:700 13px/1.3 Nunito,sans-serif;color:#5a3410}.vc em{font:700 11px/1.2 Nunito,sans-serif;color:#8a5a2b}
+.vbtn{display:none;margin:6px auto 0}#jack.open .vbtn{display:inline-block}
+.goldhud{display:inline-flex;align-items:center;gap:4px;margin-top:4px;background:#0006;color:#fff;border-radius:10px;padding:2px 10px;font:400 14px/1.2 "Lilita One",sans-serif}
+.goldhud b{color:#ffd23f;font-weight:400}.goldhud.done{display:none}.goldhud{align-self:flex-start;width:auto}
+#sb{position:fixed;inset:0;z-index:70;display:none;background:linear-gradient(#9fd0f5,#e8f4fb 60%,#fff);overflow:hidden;touch-action:none}
+#sb.show{display:block}
+#sb::before{content:"";position:absolute;left:-10%;right:-10%;bottom:0;height:38%;background:radial-gradient(60% 90% at 20% 100%,#fff 60%,transparent 61%),radial-gradient(55% 80% at 75% 100%,#f4f9fc 60%,transparent 61%),radial-gradient(40% 70% at 50% 100%,#e6f1f7 60%,transparent 61%)}
+#sb::after{content:"❄ ❅ ❆ ❄ ❅ ❆ ❄";position:absolute;left:0;right:0;top:64px;text-align:center;font-size:28px;letter-spacing:40px;color:#ffffffaa;pointer-events:none}
+.sbhud{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:18px;font:400 22px/1 "Lilita One",sans-serif;color:#fff;text-shadow:0 2px 0 #1b4a9a}
+.sbhud span{background:#2f8fe0;border:3px solid #fff;border-radius:14px;padding:6px 14px}
+.sbm{position:absolute;width:74px;height:94px;margin:-47px 0 0 -37px;padding:0;border:0;background:none;cursor:pointer;animation:sbpop .2s cubic-bezier(.3,1.6,.5,1)}
+.sbm svg{width:100%;height:100%}.sbm.hit{animation:sbhit .35s forwards}
+@keyframes sbpop{from{transform:scale(0) translateY(30px)}to{transform:none}}
+@keyframes sbhit{to{transform:scale(1.4) rotate(20deg);opacity:0}}
+#sbend{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#fff8}
+#sbend.show{display:flex}#sbend h3{margin:0;font:400 40px/1 "Lilita One",sans-serif;color:#e0393e;text-shadow:0 3px 0 #fff}#sbend p{margin:0 0 8px;font:400 24px "Lilita One",sans-serif;color:#c46d00}
 .prow{display:flex;align-items:center;gap:12px;background:#fff8e6;border:3px solid #e0a000;border-radius:14px;padding:8px 12px;margin-bottom:8px}
 .prow .pav{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:400 24px/1 "Lilita One",sans-serif;color:#fff;border:3px solid #fff;box-shadow:0 0 0 2px #b8834a;flex:none}
 .prow .pt{flex:1;font:800 15px/1.25 Nunito,sans-serif;color:#5a3410}.prow .pt b{display:block;font:400 19px/1.1 "Lilita One",sans-serif;color:var(--ink)}
@@ -310,10 +340,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   </div>
 </div>
 <canvas id="snow"></canvas>
+<div id="photo" role="dialog" aria-modal="true"><img alt=""><p></p><button class="px" type="button" aria-label="Schließen">X</button></div>
+<div id="sb" role="dialog" aria-modal="true"><div class="sbhud"><span id="sbt">30</span><span id="sbs">0 Treffer</span></div><div id="sbf"></div><div id="sbend"><h3></h3><p></p><button class="btn" type="button" id="sbagain">Nochmal</button><button class="btn blue" type="button" id="sbdone">Fertig</button></div><button class="px" type="button" id="sbx" aria-label="Schließen">X</button></div>
 
 <div class="hud" id="hl">
   <div class="ava"><svg class="santa" viewBox="0 0 44 40"><path d="M6 30 Q14 2 34 6 Q40 8 40 20 L30 14 Q24 22 26 30Z" fill="#e0393e" stroke="#8a1418" stroke-width="2"/><rect x="2" y="27" width="30" height="10" rx="5" fill="#fff" stroke="#cfe3ee" stroke-width="1.5"/><circle cx="40" cy="22" r="5" fill="#fff" stroke="#cfe3ee" stroke-width="1.5"/></svg><div class="lvl"><svg viewBox="0 0 40 40"><path d="M20 2 L25.3 13.4 L37.8 14.6 L28.4 23 L31 35.4 L20 29 L9 35.4 L11.6 23 L2.2 14.6 L14.7 13.4Z" fill="#3d9be0" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><b>74</b></div><svg viewBox="0 0 100 100"><path d="M50 88 C20 66 8 50 8 33 C8 20 18 10 30 10 C40 10 46 16 50 24 C54 16 60 10 70 10 C82 10 92 20 92 33 C92 50 80 66 50 88Z" fill="#fff"/></svg></div>
-  <div class="who"><div class="plate">Farmazie</div><div class="xp"><i id="xpbar" style="width:64%"></i><span id="xptxt">3 840 / 6 000 XP</span></div></div>
+  <div class="who"><div class="plate">Farmazie</div><div id="goldhud" class="goldhud"></div><div class="xp"><i id="xpbar" style="width:64%"></i><span id="xptxt">3 840 / 6 000 XP</span></div></div>
 </div>
 <div class="hud" id="hr">
   <div class="pill"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#ffd23f" stroke="#c46d00" stroke-width="4"/><circle cx="20" cy="20" r="9" fill="none" stroke="#e8a000" stroke-width="3"/></svg><b id="coins">56 212</b><button class="plus" type="button" data-note="Münzen gibt's heute nur am Glücksrad!" aria-label="Münzen kaufen">+</button></div>
@@ -379,6 +411,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     </button>
     <div id="prizes"></div>
     <p id="msg"></p>
+    <button class="btn vbtn" id="vbtn" type="button">Deine Gutscheine ansehen</button>
     <button class="small" id="again" type="button">Nochmal von vorne</button>
   </div>
 </div>
@@ -994,7 +1027,8 @@ if (!reduced) {
   })(0);
 }
 
-function openGame() { audio(); if (stars >= 3 && !spinning) { $("jack").classList.add("show"); return; } ST.sawWheel = 1; save(); $("game").classList.add("show"); }
+function openGame() { audio(); if (stars >= 3 && !spinning) { $("jack").classList.add("show"); return; }
+  if (ST.gold.length < 5) { tone(196, 0, .25, "sawtooth", .05); tone(147, .18, .3, "sawtooth", .05); note(`Der Wagen springt noch nicht an … Finde zuerst alle goldenen Sterne! (${ST.gold.length}/5)`); return; } ST.sawWheel = 1; save(); $("game").classList.add("show"); }
 function reset() {
   stars = 0; spinning = false; document.querySelectorAll(".slot").forEach(s => s.classList.remove("got"));
   $("spin").disabled = false; $("spin").textContent = "Drehen!"; $("arrow2").style.visibility = "";
@@ -1007,15 +1041,36 @@ $("gift").addEventListener("click", () => {
   const g = $("gift"); if (g.disabled) return; g.disabled = true; audio();
   g.classList.add("open"); chime();
   const r = g.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 90, ["#ffd23f", "#fff2a8", "#e0393e", "#43b02a"]);
-  setTimeout(() => { $("jack").classList.add("open"); $("jsub").textContent = "Das alles gehört dir!"; fanfare(); rain(); }, 700);
+  setTimeout(() => { $("jack").classList.add("open"); $("jsub").textContent = "Das alles gehört dir!"; fanfare(); rain(); unlock("jackpot"); }, 700);
 });
 $("spin").addEventListener("click", spin);
 $("x").addEventListener("click", () => { if (!spinning) $("game").classList.remove("show"); });
 $("again").addEventListener("click", reset);
+$("vbtn").addEventListener("click", () => { $("jack").classList.remove("show"); openPanel("vouchers"); });
 
 
 // ---------- Interface ----------
 const LETTER = "Liebe Leonie,\n\nauf deiner Farm ist heute richtig was los! Irgendwo auf deiner Farm hat sich ein geheimnisvoller Wagen versteckt. Findest du ihn? Dann versuch dein Glück!\n\nFrohe Weihnachten!";
+// ================= PERSÖNLICHE INHALTE (hier eintragen) =================
+// Fotos fürs Album im Farmhaus: Datei in img/album/ legen und hier eintragen
+const PHOTOS = [
+  // ["img/album/01.jpg", "Unser erster Ausflug"],
+];
+// Briefe in der Post. when: start | gold (alle Sterne gefunden) | jackpot | collect (15x gesammelt) | buy (erster Kauf)
+const LETTERS = [
+  { id: "start", when: "start", title: "Willkommen auf deiner Farm!", text: "Liebe Leonie,\n\nwillkommen auf deiner Farm Farmazie! Irgendwo hier steht ein geheimnisvoller Wagen – aber er springt erst an, wenn du die 5 goldenen Sterne findest, die auf deiner Farm versteckt sind.\n\nSchau genau hin, sie funkeln!\n\nFrohe Weihnachten!" },
+  { id: "buy", when: "buy", title: "Shoppingqueen!", text: "Liebe Leonie,\n\ndeine Farm wird immer schöner! Kauf ruhig noch mehr – Münzen hast du genug.\n\nFrohe Weihnachten!" },
+  { id: "collect", when: "collect", title: "Fleißige Bäuerin", text: "Liebe Leonie,\n\nschon 15 Sachen gesammelt – die Tiere lieben dich!\n\nFrohe Weihnachten!" },
+  { id: "gold", when: "gold", title: "Alle Sterne gefunden!", text: "Liebe Leonie,\n\ndu hast alle 5 goldenen Sterne gefunden! Der geheimnisvolle Wagen ist jetzt startklar. Such ihn auf der Farm und versuch dein Glück am Glücksrad!\n\nFrohe Weihnachten!" },
+  { id: "jackpot", when: "jackpot", title: "Du hast es geschafft!", text: "Liebe Leonie,\n\nJACKPOT! Deine Gutscheine findest du jetzt hier in der Post und beim Wagen.\n\nFrohe Weihnachten!" }
+];
+// Adventskalender: ein Text pro Tag (leer lassen = automatischer Spruch)
+const CALTXT = ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""];
+// Namen für die Tiere
+const NAMES = { cow: ["Bella", "Lotte", "Milka", "Rosi", "Elsa", "Kuni"], sheep: ["Wolke", "Flocke", "Shaun", "Lämmi", "Bärbel"], pig: ["Rosalie", "Speckie", "Peppa", "Trüffel", "Babe"], goat: ["Heidi", "Meckie", "Zicke", "Gerti"], chicken: ["Henriette", "Gackie", "Frieda", "Erna", "Lilo", "Paula"], horse: ["Blitz", "Sternchen", "Fury"], duck: ["Quacki", "Daisy"] };
+// Gutscheine nach dem Jackpot
+const VOUCHERS = { airpods: "Neue AirPods 5 – für deine Lieblingsmusik.", schwarz: "Teveo Jogger Leo in Schwarz – kuschelig und schick.", cream: "Teveo Jogger Leo in Cream – das zweite Lieblingsteil.", f1: "Wir zwei gehen zusammen in die F1-Ausstellung in München!" };
+// =========================================================================
 const SOUNDS = { chicken: ["Gack gack!", 900], cow: ["Muuuh!", 180], sheep: ["Määäh!", 420], pig: ["Oink!", 300], goat: ["Meck meck!", 520], horse: ["Wiiieher!", 640], duck: ["Quak!", 700] };
 const KINDS = Object.keys(SOUNDS);
 const petted = new Set(); let spins = 0, mailRead = false;
@@ -1024,20 +1079,31 @@ let bt = 0;
 function bubble(x, y, text) { const b = $("bubble"); b.textContent = text; b.style.left = x + "px"; b.style.top = (y - 14) + "px"; b.classList.add("show"); clearTimeout(bt); bt = setTimeout(() => b.classList.remove("show"), 1300); }
 let nt = 0;
 function note(text) { const n = $("note"); n.textContent = text; n.classList.add("show"); clearTimeout(nt); nt = setTimeout(() => n.classList.remove("show"), 2200); }
-const PICKCD = new Map();
+const PICKCD = new Map(), ANICNT = {}, ANIMAP = new WeakMap();
+function aniName(o, kind) { if (!ANIMAP.has(o)) { const l = NAMES[kind] || ["Schnuffel"]; ANICNT[kind] = (ANICNT[kind] || 0) + 1; ANIMAP.set(o, l[(ANICNT[kind] - 1) % l.length]); } return ANIMAP.get(o); }
+let HUNT = [];
+function findGold(i, e) {
+  ST.gold.push(i); save(); addXP(30); hud(); goldHud(); chime(); burst(e.clientX, e.clientY, 60, ["#ffd23f", "#fff2a8", "#ffb627", "#fff"]);
+  if (ST.gold.length >= 5) { fanfare(); note("Alle 5 Sterne gefunden! Der geheimnisvolle Wagen ist jetzt startklar!"); unlock("gold"); }
+  else note(`Goldener Stern gefunden! ${ST.gold.length}/5`);
+  redraw();
+}
+function goldHud() { const h = $("goldhud"); h.innerHTML = `<b>★</b> ${ST.gold.length}/5`; h.classList.toggle("done", ST.gold.length >= 5); }
 function pickUp(q, e) {
   const now = Date.now(), k = q[0];
   if (PICKCD.get(q) > now) { bubble(e.clientX, e.clientY, k === "sm" ? "Brrr, kalt!" : "Gleich wieder …"); return; }
-  PICKCD.set(q, now + (k === "gf" ? 30000 : k.startsWith("an:") ? 8000 : 12000)); burst(e.clientX, e.clientY, 22, ["#ffd23f", "#fff", "#e0393e", "#43b02a"]); chime2();
+  PICKCD.set(q, now + (k === "gf" ? 30000 : k === "sm" ? 0 : k.startsWith("an:") ? 8000 : 12000)); burst(e.clientX, e.clientY, 22, ["#ffd23f", "#fff", "#e0393e", "#43b02a"]); chime2();
   if (k === "gf") { const c = 50 + Math.floor(Math.random() * 400); ST.coins += c; floatText(e.clientX, e.clientY, `+${fmt(c)} Münzen`); gain("gift", 1, 15, e.clientX, e.clientY + 30); }
+  else if (k === "sm" && Math.random() < 2) { openPanel("snowball"); }
   else if (k === "sm") { const c = 20 + Math.floor(Math.random() * 60); ST.coins += c; addXP(5); save(); hud(); bubble(e.clientX, e.clientY, ["Hallo Leonie! ☃", "Schneeballschlacht?", "Mir ist gar nicht kalt!", "Frohe Weihnachten!"][Math.floor(Math.random() * 4)]); floatText(e.clientX, e.clientY + 20, `+${c} Münzen`); }
-  else if (k.startsWith("an:")) { const a = k.slice(3), [txt, f] = SOUNDS[a]; tone(f, 0, .12, "triangle", .12); tone(f * 1.25, .1, .16, "triangle", .1); bubble(e.clientX, e.clientY, "♥ " + txt); if (ANIPROD[a]) gain(ANIPROD[a], 1, 5, e.clientX, e.clientY + 30); }
+  else if (k.startsWith("an:")) { const a = k.slice(3), [txt, f] = SOUNDS[a]; tone(f, 0, .12, "triangle", .12); tone(f * 1.25, .1, .16, "triangle", .1); bubble(e.clientX, e.clientY, "♥ " + txt + " Ich bin " + aniName(q, a) + "!"); if (ANIPROD[a]) gain(ANIPROD[a], 1, 5, e.clientX, e.clientY + 30); }
   else if (k === "hv") gain("honey", 1, 8, e.clientX, e.clientY);
   else if (k === "xm") gain("cookie", 1, 10, e.clientX, e.clientY);
   else gain(k.slice(3), 2, 4, e.clientX, e.clientY);
 }
 function tapWorld(e, t) {
   audio();
+  { const mx = (e.clientX - tx) / z, my = (e.clientY - ty) / z; for (let i = 0; i < HUNT.length; i++) { if (ST.gold.includes(i)) continue; const [hx, hy] = HUNT[i]; if (Math.hypot(mx - hx, my - (hy - 40)) < Math.max(55, 26 / z)) { findGold(i, e); return; } } }
   const pr = t && t.closest && t.closest(".prod");
   if (pr && !pr.classList.contains("got")) {
     const k = PROD[pr.dataset.p]; pr.classList.add("got"); gain(k, 1, 10, e.clientX, e.clientY); chime2();
@@ -1054,7 +1120,7 @@ function tapWorld(e, t) {
     const k = a.dataset.a, [txt, f] = SOUNDS[k];
     a.classList.remove("hop"); void a.getBBox(); a.classList.add("hop");
     tone(f, 0, .12, "triangle", .12); tone(f * 1.25, .1, .16, "triangle", .1);
-    bubble(e.clientX, e.clientY, "♥ " + txt);
+    bubble(e.clientX, e.clientY, "♥ " + txt + " Ich bin " + aniName(a, k) + "!");
     const ap = ANIPROD[k], now = Date.now();
     if (ap && !(+a.dataset.cd > now)) { a.dataset.cd = now + 8000; burst(e.clientX, e.clientY, 14, ["#fff", "#ffd23f", "#ff7ad9"]); setTimeout(() => gain(ap, 1, 5, e.clientX, e.clientY + 30), 250); }
     if (!petted.has(k)) { petted.add(k); if (petted.size === KINDS.length) { note("Erfolg: Alle Tiere begrüßt!"); $("goalbadge").hidden = false; } }
@@ -1065,11 +1131,16 @@ function tapWorld(e, t) {
     if (pk) { pickUp(pk, e); return; } }
   let best = null, bd = 1e9;
   for (const [n, x, y, r = 60] of PLACES) { const [X, Y] = iso(x, y), d = Math.hypot(wx - X, wy - (Y - 40)); if (d < r && d < bd) { bd = d; best = n; } }
+  if (best === "Farmhaus") { openPanel("album"); return; }
   if (best) { tone(660, 0, .06, "triangle", .08); bubble(e.clientX, e.clientY, best); }
 }
 const SHOP = [["Schneemann", 450, sp.snowman()], ["Lichterkette", 1200, '<g transform="translate(0 -30)"><path d="M-34 0 Q0 18 34 0" fill="none" stroke="#2a2a30" stroke-width="2"/>' + [-26, -13, 0, 13, 26].map((x, i) => `<ellipse cx="${x}" cy="${8 - Math.abs(x) / 5}" rx="4.5" ry="7" fill="${["#ff4d4d", "#ffd23f", "#3db1ff", "#5be06a", "#ff4d4d"][i]}"/>`).join("") + "</g>"], ["Heuballen", 300, sp.hay()], ["Obstkiste", 800, sp.crate()], ["Weihnachtsbaum", 2500, `<g transform="scale(.55) translate(0 20)">${sp.xmas()}</g>`], ["Windmühle", 9999, `<g transform="scale(.42) translate(0 40)">${sp.windmill()}</g>`], ["Geschenke", 600, sp.gifts()], ["Zuckerstangen", 250, `<g transform="translate(-26 6)">${sp.cane()}</g>${sp.cane()}<g transform="translate(26 6)">${sp.cane()}</g>`], ["Laterne", 700, sp.lamp()], ["Schlitten", 6000, `<g transform="scale(.7)">${sp.sleigh()}</g>`], ["Brunnen", 3500, `<g transform="scale(.6)">${sp.well()}</g>`], ["Bank", 400, sp.bench()], ["Blumen", 350, sp.flowers()], ["Hundehütte", 1800, `<g transform="scale(.8)">${sp.doghouse()}</g>`], ["Bienenstock", 1500, sp.hive()], ["Huhn", 900, sp.chicken(), "chicken"], ["Schaf", 2200, sp.sheep(), "sheep"], ["Kuh", 4000, `<g transform="scale(.85)">${sp.cow()}</g>`, "cow"], ["Schwein", 2600, sp.pig(), "pig"], ["Ziege", 2400, sp.goat(), "goat"]];
 const PANELS = {
-  mail: () => ["Post", `<div class="letter"></div>`, b => { b.querySelector(".letter").textContent = LETTER; mailRead = true; $("mailbadge").hidden = true; }],
+  mail: () => ["Post", `<div class="mlist">${LETTERS.filter(l => ST.unl.includes(l.when)).reverse().map(l => `<button class="mrow${ST.read.includes(l.id) ? "" : " new"}" type="button" data-letter="${l.id}"><span>✉</span><b>${l.title}</b></button>`).join("")}${stars >= 3 ? `<button class="mrow gold" type="button" data-vouch="1"><span>🎁</span><b>Deine Gutscheine</b></button>` : ""}</div>`],
+  letter: id => { const l = LETTERS.find(x => x.id === id); return [l.title, `<div class="letter"></div><button class="btn blue back" type="button" data-open2="mail">Zurück zur Post</button>`, b => { b.querySelector(".letter").textContent = l.text; if (!ST.read.includes(id)) { ST.read.push(id); save(); } mailRead = true; mailBadge(); }]; },
+  album: () => ["Unsere Fotos", PHOTOS.length ? `<div class="album">${PHOTOS.map(([src, cap], i) => `<button class="ph" type="button" data-photo="${i}"><img src="${src}" alt="${cap}"><span>${cap}</span></button>`).join("")}</div>` : `<p class="help" style="text-align:center">Hier kommen bald Fotos hin ♥</p>`],
+  vouchers: () => ["Deine Gutscheine", `<div class="vlist">${JACKPOT.map(k => `<div class="vc"><img src="${P[k].img}" alt=""><div><small>GUTSCHEIN</small><b>${P[k].name}</b><p>${VOUCHERS[k] || ""}</p><em>Einzulösen bei Matthias ♥ · gültig ab 24.12.2026</em></div></div>`).join("")}</div>`],
+  snowball: () => ["Schneeballschlacht", `<p class="help" style="text-align:center;font-size:15px">Triff in 30 Sekunden so viele Schneemänner wie möglich!<br>Jeder Treffer bringt 25 Münzen.</p><p class="help" style="text-align:center">Bestwert: <b>${ST.sbBest || 0}</b> Treffer</p><button class="btn" type="button" id="sbgo" style="display:block;margin:10px auto 0;font-size:20px;padding:10px 28px">Los geht's!</button>`],
   friends: () => ["Freunde", [["M", "#2f8fe0", "Matthias", "Level ∞ · Bester Nachbar", "Seine Farm ist noch im Bau …"], ["W", "#e0393e", "Weihnachtsmann", "Level 99 · Nordpol", "Der hat gerade sehr viel zu tun!"], ["R", "#a0612c", "Rudi Rentier", "Level 12 · Fliegt gern", "Rudi ist gerade unterwegs."]].map(([l, c, n, t, m]) => `<div class="prow"><div class="pav" style="background:${c}">${l}</div><div class="pt"><b>${n}</b>${t}</div><button class="btn blue" type="button" data-note="${m}">Besuchen</button></div>`).join("")],
   goals: () => ["Erfolge", [["Post lesen", mailRead ? 1 : 0, 1], ["Alle Tiere begrüßen (antippen)", petted.size, KINDS.length], ["Am Glücksrad drehen", Math.min(spins, 3), 3], ["10 Sachen ernten oder sammeln", Math.min(ST.got, 10), 10], ["Etwas in der Scheune verkaufen", Math.min(ST.sold, 1), 1], ["Etwas im Laden kaufen", Math.min(ST.bought.length, 1), 1], ["Ein Kalendertürchen öffnen", Math.min(ST.cal.length, 1), 1], ["Den Jackpot knacken", stars >= 3 ? 1 : 0, 1]].map(([n, v, m]) => `<div class="prow"><div class="pav" style="background:${v >= m ? "#43b02a" : "#c9a36a"}">${v >= m ? "✓" : "★"}</div><div class="pt"><b class="${v >= m ? "done" : ""}">${n}</b>${v} / ${m}<div class="bar"><i style="width:${(v / m * 100).toFixed(0)}%"></i></div></div></div>`).join(""), () => { $("goalbadge").hidden = true; }],
   shop: () => ["Laden", `<div class="grid">${SHOP.map(([n, p, svg], i) => `<div class="item${ST.coins < p ? " poor" : ""}" role="button" tabindex="0" data-buy="${i}">${ST.bought.filter(b => b === i).length ? `<em class="cnt">× ${ST.bought.filter(b => b === i).length}</em>` : ""}<svg viewBox="-38 -76 76 84">${svg}</svg>${n}<small><svg viewBox="0 0 40 40" style="width:16px;height:16px;margin:0"><circle cx="20" cy="20" r="17" fill="#ffd23f" stroke="#c46d00" stroke-width="4"/></svg>${fmt(p)}</small></div>`).join("")}</div><p class="help" style="text-align:center">Gekauftes steht sofort auf deiner Farm – du kannst alles so oft kaufen, wie du willst!</p>`],
@@ -1083,6 +1154,7 @@ const ANIPROD = { chicken: "egg", cow: "milk", sheep: "wool", goat: "goatmilk", 
 const LV = l => 6000 + (l - 74) * 1000;
 const ST = Object.assign({ coins: 300000, gems: 3, xp: 5600, lvl: 74, inv: {}, bought: [], cal: [], got: 0, sold: 0, sawWheel: 0 }, (() => { try { return JSON.parse(localStorage.getItem("giftday1")) || {}; } catch (e) { return {}; } })());
 if (!ST.rich) { ST.coins = Math.max(ST.coins, 300000); ST.rich = 1; try { localStorage.setItem("giftday1", JSON.stringify(ST)); } catch (e) {} }
+ST.music = 1; if (!ST.gold) ST.gold = []; if (!ST.read) ST.read = []; if (!ST.unl) ST.unl = ["start"];
 function save() { try { localStorage.setItem("giftday1", JSON.stringify(ST)); } catch (e) {} }
 const fmt = n => Math.round(n).toLocaleString("de-DE").replace(/\./g, " ");
 function today() { const d = new Date(); return d.getMonth() === 11 ? d.getDate() : d.getMonth() < 11 && d.getFullYear() <= 2026 ? 0 : 24; }
@@ -1102,7 +1174,7 @@ function addXP(n) {
   if (ST.xp >= LV(ST.lvl)) { ST.xp -= LV(ST.lvl); ST.lvl++; ST.gems++; $("lvnum").textContent = ST.lvl; $("lvlup").classList.add("show"); fanfare(); burst(innerWidth / 2, innerHeight / 2, 120, ["#ffd23f", "#3d9be0", "#fff", "#e0393e"]); setTimeout(() => $("lvlup").classList.remove("show"), 2600); }
 }
 function gain(k, n, xp, x, y) {
-  ST.inv[k] = (ST.inv[k] || 0) + n; ST.got += n; addXP(xp);
+  ST.inv[k] = (ST.inv[k] || 0) + n; ST.got += n; addXP(xp); if (ST.got >= 15) unlock("collect");
   floatText(x, y, `+${n} ${GOODS[k][1]} ${GOODS[k][0]}`); setTimeout(() => floatText(x + 30, y + 26, `+${xp} XP`), 180);
   save(); hud();
 }
@@ -1154,7 +1226,7 @@ function flyTo(X, Y) {
 function buy(i, e) {
   const [n, p] = SHOP[i];
   if (ST.coins < p) { note("Nicht genug Münzen – verkauf was aus der Scheune!"); return; }
-  ST.coins -= p; ST.bought.push(i); addXP(25); const pos = placeBought(i, ST.bought.length - 1); save(); hud();
+  ST.coins -= p; ST.bought.push(i); addXP(25); const pos = placeBought(i, ST.bought.length - 1); save(); hud(); unlock("buy");
   $("panel").classList.remove("show"); chime2();
   if (pos) { note(`Neu auf deiner Farm: ${n}!`); flyTo(pos[0], pos[1]); }
   else { note("Der Weihnachtsmann dreht jetzt eine Extrarunde über deiner Farm!"); fanfare(); }
@@ -1168,6 +1240,7 @@ function openDoor(d, el) {
   if (d === 24) { ST.gems += 5; ST.coins += 5000; msg = "Frohe Weihnachten! +5 000 Münzen, +5 Diamanten. Und schau mal ins Glücksrad …"; fanfare(); rain && rain(); }
   else if (d % 3 === 0) { ST.gems += 1; msg = "Ein Diamant – weil du ein Schatz bist! +1 Diamant"; }
   else { const c = 500 + (d * 137) % 1500; ST.coins += c; msg = `${CAL[d % CAL.length]} +${fmt(c)} Münzen`; }
+  if (CALTXT[d - 1]) msg = CALTXT[d - 1] + " · " + msg.replace(/^.*?(\+)/, "$1");
   addXP(50); save(); hud(); chime(); const r = el.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 40, ["#ffd23f", "#fff", "#e0393e"]);
   $("pbody").innerHTML = PANELS.calendar()[1]; $("calmsg").textContent = msg;
 }
@@ -1179,9 +1252,35 @@ const on2 = () => document.body.classList.contains("night");
 function musBtn() { const off = ST.music === 0 || muted; $("musbtn").classList.toggle("muted", off); $("musbtn").setAttribute("aria-pressed", !off); }
 $("musbtn").addEventListener("click", () => { const off = ST.music === 0 || muted; ST.music = off ? 1 : 0; if (off) muted = false; save(); audio(); music(); musBtn(); });
 musBtn();
-function openPanel(k) {
+function showPhoto(i) { const [src, cap] = PHOTOS[i]; $("photo").querySelector("img").src = src; $("photo").querySelector("p").textContent = cap; $("photo").classList.add("show"); }
+$("photo").addEventListener("click", () => $("photo").classList.remove("show"));
+const SBMAN = `<svg viewBox="-30 -70 60 76"><ellipse cx="0" cy="3" rx="22" ry="6" fill="#0002"/><circle cx="0" cy="-14" r="18" fill="#fff" stroke="#c9d8e0" stroke-width="2"/><circle cx="0" cy="-42" r="13" fill="#fff" stroke="#c9d8e0" stroke-width="2"/><circle cx="-4" cy="-45" r="2" fill="#222"/><circle cx="5" cy="-45" r="2" fill="#222"/><path d="M0 -41 l11 3 l-11 2z" fill="#ff8a00"/><path d="M-10 -32 q10 6 20 0" stroke="#e0393e" stroke-width="5" fill="none"/><rect x="-11" y="-66" width="22" height="12" rx="2" fill="#2a2a30"/><rect x="-15" y="-56" width="30" height="4" rx="2" fill="#2a2a30"/></svg>`;
+let SB = null;
+function startSnowball() {
+  audio(); const f = $("sbf"); f.innerHTML = ""; $("sbend").classList.remove("show"); $("sb").classList.add("show");
+  SB = { hits: 0, end: performance.now() + 30000, timer: 0, tick: 0 };
+  $("sbs").textContent = "0 Treffer";
+  const spawn = () => { if (!SB) return; const m = document.createElement("button"); m.type = "button"; m.className = "sbm"; m.innerHTML = SBMAN;
+    m.style.left = (6 + Math.random() * 80) + "%"; m.style.top = (18 + Math.random() * 60) + "%"; f.appendChild(m);
+    const life = setTimeout(() => m.remove(), 1100 - Math.min(400, SB.hits * 12));
+    m.addEventListener("pointerdown", ev => { ev.stopPropagation(); if (m.classList.contains("hit")) return; clearTimeout(life); m.classList.add("hit"); SB.hits++; $("sbs").textContent = SB.hits + " Treffer"; tone(300, 0, .08, "square", .06); tone(900, .03, .1, "triangle", .08); burst(ev.clientX, ev.clientY, 14, ["#fff", "#dfefff"]); setTimeout(() => m.remove(), 350); });
+    SB.timer = setTimeout(spawn, 520 + Math.random() * 380); };
+  spawn();
+  SB.tick = setInterval(() => { const left = Math.max(0, Math.ceil((SB.end - performance.now()) / 1000)); $("sbt").textContent = left; if (!left) endSnowball(); }, 200);
+}
+function endSnowball() {
+  if (!SB) return; clearTimeout(SB.timer); clearInterval(SB.tick); const n = SB.hits; SB = null; $("sbf").innerHTML = "";
+  const c = n * 25; ST.coins += c; addXP(n); const best = n > (ST.sbBest || 0); if (best) ST.sbBest = n; save(); hud();
+  $("sbend").querySelector("h3").textContent = n + " Treffer!" + (best ? " Neuer Rekord!" : ""); $("sbend").querySelector("p").textContent = "+" + fmt(c) + " Münzen"; $("sbend").classList.add("show"); fanfare();
+}
+$("sbagain").addEventListener("click", startSnowball);
+$("sbdone").addEventListener("click", () => $("sb").classList.remove("show"));
+$("sbx").addEventListener("click", () => { if (SB) { clearTimeout(SB.timer); clearInterval(SB.tick); SB = null; } $("sb").classList.remove("show"); });
+function mailBadge() { const n = LETTERS.filter(l => ST.unl.includes(l.when) && !ST.read.includes(l.id)).length; $("mailbadge").hidden = !n; $("mailbadge").textContent = n; }
+function unlock(when) { if (ST.unl.includes(when)) return; ST.unl.push(when); save(); mailBadge(); if (LETTERS.some(l => l.when === when)) setTimeout(() => note("Neuer Brief in der Post! ✉"), 1600); }
+function openPanel(k, arg) {
   audio(); tone(880, 0, .05, "triangle", .08);
-  const [title, html, after] = PANELS[k]();
+  const [title, html, after] = PANELS[k](arg);
   $("ptitle").textContent = title; $("pbody").innerHTML = html; $("panel").classList.add("show");
   after && after($("pbody"));
 }
@@ -1194,6 +1293,11 @@ $("panel").addEventListener("click", e => {
   const sl = e.target.closest("[data-sell]"); if (sl) sell(sl.dataset.sell, e);
   const dr = e.target.closest("[data-door]"); if (dr) openDoor(+dr.dataset.door, dr);
   if (e.target.closest("[data-go]")) { $("panel").classList.remove("show"); openGame(); }
+  const lt = e.target.closest("[data-letter]"); if (lt) { openPanel("letter", lt.dataset.letter); return; }
+  const o2 = e.target.closest("[data-open2]"); if (o2) { openPanel(o2.dataset.open2); return; }
+  if (e.target.closest("[data-vouch]")) { openPanel("vouchers"); return; }
+  const ph = e.target.closest("[data-photo]"); if (ph) { showPhoto(+ph.dataset.photo); return; }
+  if (e.target.closest("#sbgo")) { $("panel").classList.remove("show"); startSnowball(); return; }
   const sw = e.target.closest("[data-sw]");
   if (sw) {
     const on = sw.getAttribute("aria-checked") !== "true"; sw.setAttribute("aria-checked", on);
@@ -1220,8 +1324,8 @@ function clockTick() {
   for (const [v, notMv] of CLOCK.svgs) if (!notMv) v.setCurrentTime(t / 1000);
 }
 requestAnimationFrame(() => collectAnims());
-{ const upd = () => { const on = ["game", "panel", "jack"].some(id => $(id) && $(id).classList.contains("show")); document.body.classList.toggle("paused", on);  };
-  const mo = new MutationObserver(upd); ["game", "panel", "jack"].forEach(id => $(id) && mo.observe($(id), { attributes: true, attributeFilter: ["class"] })); }
+{ const upd = () => { const on = ["game", "panel", "jack", "sb", "photo"].some(id => $(id) && $(id).classList.contains("show")); document.body.classList.toggle("paused", on);  };
+  const mo = new MutationObserver(upd); ["game", "panel", "jack", "sb", "photo"].forEach(id => $(id) && mo.observe($(id), { attributes: true, attributeFilter: ["class"] })); }
 hud();
 // Feste Farm einmal in Bilder umwandeln: beim Verschieben muss dann nichts mehr neu gemalt werden
 
@@ -1294,9 +1398,13 @@ async function buildScene() {
     }
     cv.width = cv.height = 0; }
   if (!ST.pos) ST.pos = [];
-  ST.bought.forEach((i, k) => placeBought(i, k)); save();
+  // Goldene Sterne an festen, verstreuten Stellen verstecken
+  if (!ST.hunt) { const T = [[4, 22], [26, 4], [25, 27], [8, 12], [21, 9]], used = [];
+    ST.hunt = T.map(([a, b]) => { let best = null, bd = 1e9; for (const f of FREE) { if (used.includes(f)) continue; const d = Math.hypot(f[0] - a, f[1] - b); if (d < bd) { bd = d; best = f; } } used.push(best); return best || [a, b]; }); }
+  HUNT = ST.hunt.map(([x, y]) => { const [X, Y] = iso(x, y); return [X - VB.x, Y - VB.y]; });
+  ST.bought.forEach((i, k) => placeBought(i, k)); save(); goldHud(); mailBadge();
   sizeScene(); addEventListener("resize", sizeScene);
-  setInterval(() => { const p = sleighPos(), night = document.body.classList.contains("night") && !document.body.classList.contains("paused") && !document.hidden; if (p || sleighWas || night || SLEIGHS.length) { sleighWas = !!p; redraw(); } }, 33);
+  setInterval(() => { const p = sleighPos(), night = document.body.classList.contains("night") && !document.body.classList.contains("paused") && !document.hidden; if (p || sleighWas || night || SLEIGHS.length || (HUNT.length && ST.gold.length < 5)) { sleighWas = !!p; redraw(); } }, 33);
 }
 function extraSleigh(k, t) {
   const T = 22 + k * 4, a = (t / T + k * .37) * Math.PI * 2, cx = 2400, cy = 1080 + (k % 3) * 90, rx = 950 + (k % 2) * 250, ry = 380 + (k % 3) * 50;
@@ -1330,6 +1438,16 @@ function drawScene() {
   if (document.body.classList.contains("night")) drawNight(g, x0, y0, x1, y1);
   const p = sleighPos(); if (p) { const s = SCENE.sleigh; g.drawImage(s.bm, p[0] + s.ox, p[1] + s.oy, s.w, s.h); }
   drawSleighs(g);
+  drawGold(g);
+}
+let GOLDSPR = null;
+function drawGold(g) {
+  if (!HUNT.length || ST.gold.length >= 5) return;
+  if (!GOLDSPR) { const c = document.createElement("canvas"); c.width = c.height = 96; const x = c.getContext("2d"); x.translate(48, 48); x.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 15 : 34, a = -Math.PI / 2 + i * Math.PI / 5; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.closePath(); const gr = x.createLinearGradient(0, -34, 0, 34); gr.addColorStop(0, "#fff3a0"); gr.addColorStop(.5, "#ffd23f"); gr.addColorStop(1, "#e09a00"); x.fillStyle = gr; x.fill(); x.lineWidth = 4; x.strokeStyle = "#a36a00"; x.stroke(); x.fillStyle = "#fff8"; x.beginPath(); x.arc(-8, -10, 5, 0, 7); x.fill(); GOLDSPR = c; }
+  const t = performance.now() / 1000;
+  HUNT.forEach(([X, Y], i) => { if (ST.gold.includes(i)) return; const b = Math.sin(t * 2.2 + i) * 6, sc = .9 + .1 * Math.sin(t * 3 + i);
+    g.globalCompositeOperation = "lighter"; g.globalAlpha = .55 + .25 * Math.sin(t * 2.6 + i); g.drawImage(glowSprite("rgba(255,215,80,.9)", 1), X - 46, Y - 86 + b, 92, 92); g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
+    g.save(); g.translate(X, Y - 40 + b); g.rotate(Math.sin(t * 1.5 + i) * .15); g.scale(sc * .5, .5); g.drawImage(GOLDSPR, -48, -48); g.restore(); });
 }
 // ---------- Weihnachtliche Nachtbeleuchtung ----------
 const GSPR = {};
@@ -1368,7 +1486,7 @@ function hitTest(x, y) {
   for (const h of HIT) if (mx >= h[1] && mx <= h[3] && my >= h[2] && my <= h[4]) best = h[0];
   return best;
 }
-buildScene().then(() => requestAnimationFrame(() => requestAnimationFrame(() => { try { window.webkit.messageHandlers.ready.postMessage(1); } catch (e) {} })));
+buildScene().then(() => { audio(); }).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { try { window.webkit.messageHandlers.ready.postMessage(1); } catch (e) {} })));
 }
 </script>
 </body>
