@@ -1357,8 +1357,7 @@ function flakeGo() {
 $("flake").addEventListener("animationend", e => { if (e.animationName === "flk") $("flake").classList.remove("fly"); });
 $("flake").addEventListener("pointerdown", e => { e.stopPropagation(); const f = $("flake"); if (!f.classList.contains("fly")) return; f.classList.remove("fly");
   const n = Math.random() < .25 ? 2 : 1; ST.gems += n; save(); hud(); chime(); burst(e.clientX, e.clientY, 40, ["#fff", "#bfe8fb", "#7fd0ff", "#ffd23f"]); floatText(e.clientX, e.clientY, "+" + n + (n > 1 ? " Diamanten" : " Diamant")); note("Glitzerflocke gefangen!", 1800); });
-setInterval(() => { if (Math.random() < .5) flakeGo(); }, 40000);
-setTimeout(flakeGo, 45000);
+setInterval(flakeGo, 60000);
 // Endszene mit Feuerwerk
 let FW = null;
 function finale() {
