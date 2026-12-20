@@ -16,7 +16,8 @@ body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;
 #view.drag{cursor:grabbing}
 #map{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 #world0,#world{display:block;position:absolute;left:0;top:0}
-#world0,#world{will-change:transform}
+#stat{position:absolute;left:0;top:0;width:4560px;height:2540px;pointer-events:none}#stat canvas{position:absolute;display:block}
+#world{will-change:transform}
 #world{width:4560px;height:2540px;pointer-events:none}
 #world .dz{position:absolute;display:block;pointer-events:none}#world .dz>*{pointer-events:visiblePainted}
 #world .blades{transform-box:fill-box;transform-origin:center;animation:spinIdle 8s linear infinite}
@@ -221,7 +222,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <body>
 <div id="view">
   <div id="map">
-    <svg id="world0" aria-hidden="true"></svg><div id="world" aria-hidden="true"></div>
+    <div id="stat" aria-hidden="true"></div><svg id="world0" aria-hidden="true"></svg><div id="world" aria-hidden="true"></div>
     <div id="night"></div><svg id="lights"></svg>
     <button id="cart" type="button" aria-label="Glücksrad öffnen">
       <svg viewBox="0 0 380 330">
@@ -760,6 +761,7 @@ function placeCart() {
 
 // ---------- Kamera: ziehen + zoomen ----------
 let z = 1, tx = 0, ty = 0, cullQ = false, DZ = [];
+const ZMAX = .95;
 function cull() {
   cullQ = false; const x0 = -tx / z - 150, y0 = -ty / z - 150, x1 = x0 + innerWidth / z + 300, y1 = y0 + innerHeight / z + 300;
   DZ.forEach(([v, l, t, r, b]) => { const off = l > x1 || t > y1 || r < x0 || b < y0;
@@ -767,7 +769,7 @@ function cull() {
 }
 const zMin = () => Math.max(innerWidth / VB.w, innerHeight / VB.h);
 function clamp() {
-  z = Math.min(1.3, Math.max(zMin(), z));
+  z = Math.min(ZMAX, Math.max(zMin(), z));
   tx = Math.min(0, Math.max(innerWidth - VB.w * z, tx));
   ty = Math.min(0, Math.max(innerHeight - VB.h * z, ty));
   $("map").style.transform = `translate(${tx}px,${ty}px) scale(${z})`;
@@ -791,7 +793,7 @@ view.addEventListener("pointermove", e => {
   if (ptrs.size === 1) { tx += cur[0] - prev[0]; ty += cur[1] - prev[1]; moved += Math.abs(cur[0] - prev[0]) + Math.abs(cur[1] - prev[1]); clamp(); }
   else if (ptrs.size === 2 && pinch) {
     const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
-    const nz = Math.min(1.3, Math.max(zMin(), pinch.z * d / pinch.d)); tx = mx - (mx - tx) * nz / z; ty = my - (my - ty) * nz / z; z = nz; moved += 99; clamp();
+    const nz = Math.min(ZMAX, Math.max(zMin(), pinch.z * d / pinch.d)); tx = mx - (mx - tx) * nz / z; ty = my - (my - ty) * nz / z; z = nz; moved += 99; clamp();
   }
 });
 const up = e => {
@@ -800,7 +802,7 @@ const up = e => {
   if (ptrs.size === 0) { view.classList.remove("drag"); if (downOnCart && moved < 12) openGame(); else if (moved < 12) tapWorld(e, downT); }
 };
 view.addEventListener("pointerup", up); view.addEventListener("pointercancel", up);
-view.addEventListener("wheel", e => { e.preventDefault(); const nz = Math.min(1.3, Math.max(zMin(), z * (e.deltaY < 0 ? 1.1 : .9))); tx = e.clientX - (e.clientX - tx) * nz / z; ty = e.clientY - (e.clientY - ty) * nz / z; z = nz; clamp(); }, { passive: false });
+view.addEventListener("wheel", e => { e.preventDefault(); const nz = Math.min(ZMAX, Math.max(zMin(), z * (e.deltaY < 0 ? 1.1 : .9))); tx = e.clientX - (e.clientX - tx) * nz / z; ty = e.clientY - (e.clientY - ty) * nz / z; z = nz; clamp(); }, { passive: false });
 $("cart").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openGame(); } });
 addEventListener("resize", clamp);
 
@@ -1026,7 +1028,10 @@ function sell(k, e) {
 const SLOTS = [[16.1, 11], [19.7, 11.2], [16.2, 12.8], [19.9, 13.1], [1.3, 15.3], [3.2, 15.6], [6.3, 15.4], [24.6, 9], [22.2, 15.3], [18.3, 10.6]];
 function placeBought(i) {
   const [x, y] = SLOTS[ST.bought.indexOf(i) % SLOTS.length], [X, Y] = iso(x, y), g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-  g.setAttribute("transform", `translate(${X} ${Y})`); g.innerHTML = SHOP[i][2]; $("it0").appendChild(g); return [X, Y];
+  g.setAttribute("transform", `translate(${X} ${Y})`); g.innerHTML = SHOP[i][2];
+  if ($("it0")) $("it0").appendChild(g);
+  else { let v = $("buyl"); if (!v) { v = document.createElementNS(NS, "svg"); v.id = "buyl"; v.setAttribute("class", "dz"); v.setAttribute("viewBox", `${VB.x} ${VB.y} ${VB.w} ${VB.h}`); v.setAttribute("width", VB.w); v.setAttribute("height", VB.h); v.style.left = v.style.top = "0px"; $("world").appendChild(v); } v.appendChild(g); }
+  return [X, Y];
 }
 function buy(i, e) {
   const [n, p] = SHOP[i];
@@ -1096,7 +1101,23 @@ requestAnimationFrame(() => { collectAnims(); setInterval(clockTick, CLOCK.hz); 
 { const upd = () => { const on = ["game", "panel", "jack"].some(id => $(id) && $(id).classList.contains("show")); document.body.classList.toggle("paused", on);  };
   const mo = new MutationObserver(upd); ["game", "panel", "jack"].forEach(id => $(id) && mo.observe($(id), { attributes: true, attributeFilter: ["class"] })); }
 hud();
-requestAnimationFrame(() => requestAnimationFrame(() => { try { window.webkit.messageHandlers.ready.postMessage(1); } catch (e) {} }));
+// Feste Farm einmal in Bilder umwandeln: beim Verschieben muss dann nichts mehr neu gemalt werden
+async function rasterizeStatic() {
+  const w0 = $("world0");
+  try {
+    const xml = new XMLSerializer().serializeToString(w0), url = URL.createObjectURL(new Blob([xml], { type: "image/svg+xml" }));
+    const img = new Image(); img.src = url; await img.decode();
+    const S = 1.5, C = 2, Rw = 2, tw = VB.w / C, th = VB.h / Rw, host = $("stat");
+    for (let r = 0; r < Rw; r++) for (let c = 0; c < C; c++) {
+      const cv = document.createElement("canvas"); cv.width = Math.round(tw * S); cv.height = Math.round(th * S);
+      Object.assign(cv.style, { left: c * tw + "px", top: r * th + "px", width: tw + "px", height: th + "px" });
+      cv.getContext("2d").drawImage(img, c * tw, r * th, tw, th, 0, 0, cv.width, cv.height); host.appendChild(cv);
+      await new Promise(res => setTimeout(res, 0));
+    }
+    URL.revokeObjectURL(url); w0.remove();
+  } catch (e) { console.warn("raster failed", e); }
+}
+rasterizeStatic().then(() => requestAnimationFrame(() => requestAnimationFrame(() => { try { window.webkit.messageHandlers.ready.postMessage(1); } catch (e) {} })));
 }
 </script>
 </body>
