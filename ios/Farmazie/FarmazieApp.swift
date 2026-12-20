@@ -287,6 +287,7 @@ struct FarmView: UIViewRepresentable {
         config.userContentController.add(context.coordinator, name: "ready")
 
         let web = WKWebView(frame: .zero, configuration: config)
+        web.navigationDelegate = context.coordinator
         web.isOpaque = true
         web.backgroundColor = UIColor(red: 0.31, green: 0.54, blue: 0.23, alpha: 1)
         web.scrollView.isScrollEnabled = false
@@ -305,12 +306,17 @@ struct FarmView: UIViewRepresentable {
 
     func updateUIView(_ web: WKWebView, context: Context) {}
 
-    final class Coordinator: NSObject, WKScriptMessageHandler {
+    final class Coordinator: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
         let onReady: () -> Void
         init(onReady: @escaping () -> Void) { self.onReady = onReady }
 
         func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
             DispatchQueue.main.async { self.onReady() }
+        }
+
+        // Falls iOS den Web-Prozess beendet (z. B. Speicher), Farm einfach neu laden – der Spielstand bleibt erhalten
+        func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+            webView.reload()
         }
     }
 }

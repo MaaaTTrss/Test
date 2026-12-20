@@ -14,9 +14,10 @@ html,body{height:100%;margin:0}
 body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;background:#5d9e3c;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #view{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab}
 #view.drag{cursor:grabbing}
-#map,#map2{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#map{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 #world0,#world{display:block;position:absolute;left:0;top:0}
-#world0,#world .dz{will-change:transform}
+#world0,#world{will-change:transform}
+#world{width:4560px;height:2540px;pointer-events:none}
 #world .dz{position:absolute;display:block;pointer-events:none}#world .dz>*{pointer-events:visiblePainted}
 #world .blades{transform-box:fill-box;transform-origin:center;animation:spinIdle 8s linear infinite}
 #world .puff{transform-box:fill-box;transform-origin:center;animation:puff 3s linear infinite;opacity:0}
@@ -119,9 +120,8 @@ body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;
 body.night .rb.moon{background:linear-gradient(#ffe27a,#ffaf1a);box-shadow:0 4px 0 #a35a00,0 6px 10px #0004}
 #barnbtn{position:fixed;z-index:10;right:calc(max(10px,env(safe-area-inset-right)) + 76px);bottom:max(16px,env(safe-area-inset-bottom));background:linear-gradient(#ff7a6a,#c8282e);box-shadow:0 4px 0 #7a1418,0 6px 10px #0004}
 @media(max-height:360px){.side-r{gap:18px;top:64px}}
-#night{position:absolute;inset:0;pointer-events:none;background:#0d1640;opacity:0;transition:opacity 1.2s;display:none}
+#night{position:absolute;left:0;top:0;width:4560px;height:2540px;pointer-events:none;background:#0d1640;opacity:0;transition:opacity 1.2s;display:none}
 #lights{position:absolute;left:0;top:0;width:4560px;height:2540px;pointer-events:none;opacity:0;transition:opacity 1.2s;display:none}
-#lights,#cart{will-change:transform}
 body.night #night{display:block;opacity:.5}body.night #lights{display:block;opacity:1}
 body.night #snow{opacity:.6}
 #world .crop{transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .3s;transform-box:fill-box;transform-origin:50% 100%}
@@ -222,10 +222,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <div id="view">
   <div id="map">
     <svg id="world0" aria-hidden="true"></svg><div id="world" aria-hidden="true"></div>
-  </div>
-  <div id="night"></div>
-  <div id="map2">
-    <svg id="lights"></svg>
+    <div id="night"></div><svg id="lights"></svg>
     <button id="cart" type="button" aria-label="Glücksrad öffnen">
       <svg viewBox="0 0 380 330">
         <defs>
@@ -773,7 +770,7 @@ function clamp() {
   z = Math.min(1.3, Math.max(zMin(), z));
   tx = Math.min(0, Math.max(innerWidth - VB.w * z, tx));
   ty = Math.min(0, Math.max(innerHeight - VB.h * z, ty));
-  $("map").style.transform = $("map2").style.transform = `translate(${tx}px,${ty}px) scale(${z})`;
+  $("map").style.transform = `translate(${tx}px,${ty}px) scale(${z})`;
   if (!cullQ) { cullQ = true; requestAnimationFrame(cull); }
 }
 function startCam() {
