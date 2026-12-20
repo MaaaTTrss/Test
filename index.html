@@ -164,6 +164,9 @@ body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;
 #codehint{flex-basis:100%;margin:0;text-align:center;font:400 15px "Lilita One",sans-serif;color:#c0392b;min-height:0}#codehint:empty{display:none}
 .secret{display:flex;flex-direction:column;align-items:center;gap:8px}.secret img{display:block;max-width:100%;height:min(36vh,190px);width:auto;object-fit:contain;border-radius:12px;border:4px solid #fff;box-shadow:0 4px 14px #0004}
 .secret p{font:400 17px/1.25 "Lilita One",sans-serif;color:var(--ink);margin:0;text-align:center}
+.flymail{position:fixed;left:0;top:0;z-index:60;width:44px;height:44px;font-size:38px;line-height:44px;text-align:center;pointer-events:none;filter:drop-shadow(0 3px 4px #0006)}
+.rb.ping{animation:ping .6s}
+@keyframes ping{30%{transform:scale(1.3) rotate(-8deg)}60%{transform:scale(.95) rotate(5deg)}}
 .prow{display:flex;align-items:center;gap:12px;background:#fff8e6;border:3px solid #e0a000;border-radius:14px;padding:8px 12px;margin-bottom:8px}
 .prow .pav{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:400 24px/1 "Lilita One",sans-serif;color:#fff;border:3px solid #fff;box-shadow:0 0 0 2px #b8834a;flex:none}
 .prow .pt{flex:1;font:800 15px/1.25 Nunito,sans-serif;color:#5a3410}.prow .pt b{display:block;font:400 19px/1.1 "Lilita One",sans-serif;color:var(--ink)}.prow .pt b small{display:block;font:700 13px/1.2 Nunito,sans-serif;color:#8a6a3a;margin:2px 0 3px}
@@ -1131,7 +1134,19 @@ const LETTERS = [
   { id: "code", when: "buy", title: "Psst … ein Geheimnis", text: "Liebe Leonie,\n\noben im Laden gibt es ein geheimes Feld. Der Code dazu ist ein Datum, das nur wir zwei kennen: der Tag, an dem aus uns ein Uns wurde.\n\nTag und Monat, 4 Ziffern. Viel Glück!\n\n♥" },
   { id: "collect", when: "collect", title: "Fleißige Bäuerin", text: "Liebe Leonie,\n\nschon 15 Sachen gesammelt – die Tiere lieben dich!\n\nFrohe Weihnachten!" },
   { id: "gold", when: "gold", title: "Alle Sterne gefunden!", text: "Liebe Leonie,\n\ndu hast alle 5 goldenen Sterne gefunden! Der alte Wagen ist wieder wie neu! Schau ihn dir mal genauer an …\n\nFrohe Weihnachten!" },
-  { id: "jackpot", when: "jackpot", title: "Du hast es geschafft!", text: "Liebe Leonie,\n\nJACKPOT! Deine Gutscheine findest du jetzt hier in der Post und beim Wagen.\n\nFrohe Weihnachten!" }
+  { id: "gold1", when: "gold1", title: "Der erste Stern!", text: "Liebe Leonie,\n\nda funkelt er – dein erster goldener Stern! Noch 4, dann läuft der alte Wagen wieder.\n\nIch wusste, dass du gute Augen hast.\n\nMatthias ♥" },
+  { id: "gold3", when: "gold3", title: "Schon 3 von 5!", text: "Liebe Leonie,\n\ndrei Sterne hast du schon! Juck behauptet zwar, du schaffst das nie, aber Juck ist ein Schneemann. Was weiß der schon.\n\nNur noch zwei!\n\nMatthias" },
+  { id: "drop", when: "drop", title: "Post vom Nordpol", text: "Ho ho ho, Leonie!\n\nHast du mein Geschenk gefunden? Ich fliege jeden Tag über deine Farm und werfe ab und zu noch eins ab. Schau einfach mal nach oben!\n\nDein Weihnachtsmann 🎅" },
+  { id: "animals", when: "animals", title: "Die Tiere haben abgestimmt", text: "Liebe Leonie,\n\nalle Tiere haben sich beraten und sind sich einig: Du bist offiziell die beste Bäuerin der Welt. Bella die Kuh hat vor Rührung geweint.\n\nIch auch ein bisschen.\n\nMatthias" },
+  { id: "album", when: "album", title: "Unsere Fotos", text: "Liebe Leonie,\n\nhast du dir unsere Fotos angeschaut? Ich hätte noch hundert mehr reinpacken können – mit dir wird einfach jedes Foto schön.\n\nAuf noch ganz viele mehr ♥\n\nMatthias" },
+  { id: "day", when: "day", title: "Guten Morgen, Farm!", text: "Guten Morgen, Leonie!\n\nDie Hühner sind wach, die Kühe auch, und der Kaffee wäre fertig, wenn es hier einen gäbe.\n\nSchönen Tag auf deiner Farm!\n\nMatthias ☀" },
+  { id: "sb", when: "sb", title: "Revanche!", text: "Leonie,\n\ndas war pures Glück. Nächstes Mal treffe ICH DICH. Mit einem riesigen Schneeball. Mitten ins Gesicht.\n\nOkay, ich hab keine Arme. Aber trotzdem.\n\nJuck ☃" },
+  { id: "beatM", when: "beatM", title: "Offizielle Beschwerde", text: "Liebe Leonie,\n\nhiermit lege ich offiziell Beschwerde ein. Das war Betrug. Juck hat dir bestimmt geholfen.\n\n… Okay. Du bist besser. Gratuliere.\n\nMatthias (beleidigt)" },
+  { id: "lvl", when: "lvl", title: "Level 75!", text: "Liebe Leonie,\n\nLevel 75! Deine Farm wird langsam zur Legende. Bald kennt dich jeder Bauer im ganzen Land.\n\nIch bin stolz auf dich ♥\n\nMatthias" },
+  { id: "secret", when: "secret", title: "Natürlich weißt du's noch", text: "Liebe Leonie,\n\nnatürlich hast du unseren Tag nicht vergessen. Ich auch nicht – und ich werd ihn nie vergessen.\n\nDanke für jeden einzelnen Tag seitdem ♥\n\nMatthias" },
+  { id: "x24", when: "x24", title: "Heiligabend!", text: "Liebe Leonie,\n\nheute ist Heiligabend! Das letzte Türchen ist offen – und ich freu mich so sehr, diesen Abend mit dir zu verbringen.\n\nFrohe Weihnachten, mein Schatz ♥\n\nMatthias" },
+  { id: "jackpot", when: "jackpot", title: "Du hast es geschafft!", text: "Liebe Leonie,\n\nJACKPOT! Deine Gutscheine findest du jetzt hier in der Post und beim Wagen.\n\nFrohe Weihnachten!" },
+  { id: "finale", when: "finale", title: "P.S.", text: "Liebe Leonie,\n\nP.S.: Ich hab dich lieb. Und Juck auch, auch wenn er das niemals zugeben würde.\n\nMatthias ♥" }
 ];
 // Adventskalender: ein Text pro Tag (leer lassen = automatischer Spruch)
 const CALTXT = ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""];
@@ -1157,6 +1172,7 @@ function aniName(o, kind) { if (!ANIMAP.has(o)) { const l = NAMES[kind] || ["Sch
 let HUNT = [];
 function findGold(i, e) {
   ST.gold.push(i); save(); addXP(30); hud(); goldHud(); chime(); burst(e.clientX, e.clientY, 60, ["#ffd23f", "#fff2a8", "#ffb627", "#fff"]);
+  if (ST.gold.length === 1) unlock("gold1"); if (ST.gold.length === 3) unlock("gold3");
   if (ST.gold.length >= 5) { unlock("gold"); setTimeout(repairCart, 1200); note("Alle 5 Sterne gefunden! Jetzt wird repariert …"); }
   else note(`Goldener Stern gefunden! ${ST.gold.length}/5`);
   redraw();
@@ -1196,7 +1212,7 @@ function tapWorld(e, t) {
   audio();
   { const mx = (e.clientX - tx) / z, my = (e.clientY - ty) / z, now = performance.now();
     const di = DROPS.findIndex(d => now - d.t0 > 2200 && Math.hypot(mx - d.X, my - (d.Y - 45)) < Math.max(60, 30 / z));
-    if (di >= 0) { q("drop"); DROPS.splice(di, 1); const c = 150 + Math.floor(Math.random() * 350); ST.coins += c; addXP(15); save(); hud(); chime(); burst(e.clientX, e.clientY, 50, ["#e0393e", "#ffd23f", "#fff", "#43b02a"]); floatText(e.clientX, e.clientY - 20, "+" + fmt(c) + " Münzen"); note(DROPMSG[Math.floor(Math.random() * DROPMSG.length)], 2600); redraw(); return; } }
+    if (di >= 0) { q("drop"); setTimeout(() => unlock("drop"), 1500); DROPS.splice(di, 1); const c = 150 + Math.floor(Math.random() * 350); ST.coins += c; addXP(15); save(); hud(); chime(); burst(e.clientX, e.clientY, 50, ["#e0393e", "#ffd23f", "#fff", "#43b02a"]); floatText(e.clientX, e.clientY - 20, "+" + fmt(c) + " Münzen"); note(DROPMSG[Math.floor(Math.random() * DROPMSG.length)], 2600); redraw(); return; } }
   { const mx = (e.clientX - tx) / z, my = (e.clientY - ty) / z; for (let i = 0; i < HUNT.length; i++) { if (ST.gold.includes(i)) continue; const [hx, hy] = HUNT[i]; if (Math.hypot(mx - hx, my - (hy - 40)) < Math.max(55, 26 / z)) { findGold(i, e); return; } } }
   const pr = t && t.closest && t.closest(".prod");
   if (pr && !pr.classList.contains("got")) {
@@ -1217,7 +1233,7 @@ function tapWorld(e, t) {
     bubble(e.clientX, e.clientY, "♥ " + txt + " Ich bin " + aniName(a, k) + "!");
     const ap = ANIPROD[k], now = Date.now();
     if (ap && !(+a.dataset.cd > now)) { a.dataset.cd = now + 8000; burst(e.clientX, e.clientY, 14, ["#fff", "#ffd23f", "#ff7ad9"]); setTimeout(() => gain(ap, 1, 5, e.clientX, e.clientY + 30), 250); }
-    if (!ST.pet) ST.pet = []; if (!ST.pet.includes(k)) { ST.pet.push(k); save(); } if (!petted.has(k)) { petted.add(k); if (petted.size === KINDS.length) { note("Erfolg: Alle Tiere begrüßt!"); $("goalbadge").hidden = false; } }
+    if (!ST.pet) ST.pet = []; if (!ST.pet.includes(k)) { ST.pet.push(k); save(); } if (!petted.has(k)) { petted.add(k); if (petted.size === KINDS.length || ST.pet.length === KINDS.length) unlock("animals"); if (petted.size === KINDS.length) { note("Erfolg: Alle Tiere begrüßt!"); $("goalbadge").hidden = false; } }
     return;
   }
   const wx = (e.clientX - tx) / z + VB.x, wy = (e.clientY - ty) / z + VB.y;
@@ -1288,7 +1304,7 @@ function hud() {
 function floatText(x, y, txt) { const f = document.createElement("div"); f.className = "float"; f.textContent = txt; f.style.left = x + "px"; f.style.top = y + "px"; document.body.appendChild(f); setTimeout(() => f.remove(), 1500); }
 function addXP(n) {
   ST.xp += n;
-  if (ST.xp >= LV(ST.lvl)) { ST.xp -= LV(ST.lvl); ST.lvl++; ST.gems++; $("lvnum").textContent = ST.lvl; $("lvlup").classList.add("show"); fanfare(); burst(innerWidth / 2, innerHeight / 2, 120, ["#ffd23f", "#3d9be0", "#fff", "#e0393e"]); setTimeout(() => $("lvlup").classList.remove("show"), 2600); }
+  if (ST.xp >= LV(ST.lvl)) { ST.xp -= LV(ST.lvl); ST.lvl++; ST.gems++; if (ST.lvl >= 75) setTimeout(() => unlock("lvl"), 2800); $("lvnum").textContent = ST.lvl; $("lvlup").classList.add("show"); fanfare(); burst(innerWidth / 2, innerHeight / 2, 120, ["#ffd23f", "#3d9be0", "#fff", "#e0393e"]); setTimeout(() => $("lvlup").classList.remove("show"), 2600); }
 }
 function gain(k, n, xp, x, y) {
   ST.inv[k] = (ST.inv[k] || 0) + n; ST.got += n; addXP(xp); if (ST.got >= 15) unlock("collect");
@@ -1352,7 +1368,7 @@ const CAL = ["Heute gibt's extra Münzen für dich!", "Kuschelzeit mit den Kühe
 function openDoor(d, el) {
   if (d > today()) { $("calmsg").textContent = `Noch ${d - today()} Tag${d - today() > 1 ? "e" : ""} warten!`; return; }
   if (ST.cal.includes(d)) { $("calmsg").textContent = "Das Türchen ist schon offen."; return; }
-  ST.cal.push(d);
+  ST.cal.push(d); if (d === 24) setTimeout(() => unlock("x24"), 3000);
   let msg;
   if (d === 24) { ST.gems += 5; ST.coins += 5000; msg = "Frohe Weihnachten! +5 000 Münzen, +5 Diamanten. Und schau mal ins Glücksrad …"; fanfare(); rain && rain(); }
   else if (d % 3 === 0) { ST.gems += 1; msg = "Ein Diamant – weil du ein Schatz bist! +1 Diamant"; }
@@ -1364,7 +1380,7 @@ function openDoor(d, el) {
 const SUN = '<circle cx="20" cy="20" r="8" fill="#ffd23f" stroke="#c46d00" stroke-width="2"/><g stroke="#ffd23f" stroke-width="3" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M8 32l3.5-3.5M28.5 11.5L32 8"/></g>';
 const MOON = '<path d="M26 6 A15 15 0 1 0 34 26 A12 12 0 1 1 26 6Z" fill="#fff6c8" stroke="#c9b25a" stroke-width="2"/><circle cx="10" cy="9" r="1.6" fill="#fff"/><circle cx="33" cy="12" r="1.2" fill="#fff"/>';
 function setNight(on) { if (on !== document.body.classList.contains("night") && typeof ST !== "undefined" && ST.q) q("night"); document.body.classList.toggle("night", on); redraw(); $("nighticon").innerHTML = on ? SUN : MOON; $("nightlbl").textContent = on ? "Tag" : "Nacht"; }
-$("nightbtn").addEventListener("click", () => { audio(); tone(on2() ? 523 : 392, 0, .15, "sine", .1); setNight(!document.body.classList.contains("night")); });
+$("nightbtn").addEventListener("click", () => { audio(); tone(on2() ? 523 : 392, 0, .15, "sine", .1); setNight(!document.body.classList.contains("night")); if (!document.body.classList.contains("night")) unlock("day"); });
 const on2 = () => document.body.classList.contains("night");
 function musBtn() { const off = ST.music === 0 || muted; $("musbtn").classList.toggle("muted", off); $("musbtn").setAttribute("aria-pressed", !off); }
 $("musbtn").addEventListener("click", () => { const off = ST.music === 0 || muted; ST.music = off ? 1 : 0; if (off) muted = false; save(); audio(); music(); musBtn(); });
@@ -1398,7 +1414,7 @@ function finale() { q("finale");
     g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; FW = requestAnimationFrame(step); };
   FW = requestAnimationFrame(step);
 }
-$("finx").addEventListener("click", () => { cancelAnimationFrame(FW); FW = null; $("finale").classList.remove("show"); });
+$("finx").addEventListener("click", () => { cancelAnimationFrame(FW); FW = null; $("finale").classList.remove("show"); setTimeout(() => unlock("finale"), 1500); });
 function startSnowball() {
   audio(); const f = $("sbf"); f.innerHTML = ""; $("sbend").classList.remove("show"); $("sb").classList.add("show");
   SB = { hits: 0, end: 0, timer: 0, tick: 0, cd: 0 };
@@ -1418,10 +1434,10 @@ function startSnowball() {
   SB.tick = setInterval(() => { const left = Math.max(0, Math.ceil((SB.end - performance.now()) / 1000)); $("sbt").textContent = left; if (!left) endSnowball(); }, 200); };
 }
 function endSnowball() {
-  if (SB && SB.end) q("sb");
+  if (SB && SB.end) { q("sb"); setTimeout(() => unlock("sb"), 2500); }
   if (!SB) return; clearTimeout(SB.cd); clearTimeout(SB.timer); clearInterval(SB.tick); const n = SB.hits; SB = null; $("sbf").innerHTML = "";
   const c = n * 25; ST.coins += c; addXP(n); const best = n > (ST.sbBest || 0); if (best) ST.sbBest = n; save(); hud();
-  const beat = n > MREC && !ST.beatM; if (beat) { ST.beatM = 1; save(); rain(); }
+  const beat = n > MREC && !ST.beatM; if (beat) { ST.beatM = 1; save(); setTimeout(() => unlock("beatM"), 2500); rain(); }
   const MEAN = ["Matthias ist offiziell schlechter als du. Peinlich für ihn.", "Ich hab's immer gewusst: Matthias kann nur reden.", "Matthias muss jetzt eine Woche lang abspülen. Juck hat gesprochen.", "Rekord gebrochen! Matthias, setz dich."];
   $("sbend").querySelector("h3").textContent = n + " Treffer!" + (beat ? " Rekord von Matthias geknackt!" : best ? " Neuer Bestwert!" : "");
   $("sbend").querySelector("p").textContent = "+" + fmt(c) + " Münzen" + (beat ? " · Juck: „" + MEAN[Math.floor(Math.random() * MEAN.length)] + "“" : n <= MREC ? " · Noch " + (MREC + 1 - n) + " bis zum Rekord von Matthias" : ""); $("sbend").classList.add("show"); fanfare();
@@ -1431,13 +1447,21 @@ $("sbdone").addEventListener("click", () => $("sb").classList.remove("show"));
 $("sbx").addEventListener("click", () => { if (SB) { clearTimeout(SB.cd); clearTimeout(SB.timer); clearInterval(SB.tick); SB = null; } $("sb").classList.remove("show"); });
 function tryCode() {
   const v = ($("codein").value || "").replace(/\D/g, ""), S = window.SECRET;
-  if (S && v === S.code) { $("note").classList.remove("show"); ST.secret = 1; save(); chime(); fanfare(); rain(); openPanel("secret"); return; }
+  if (S && v === S.code) { $("note").classList.remove("show"); ST.secret = 1; setTimeout(() => unlock("secret"), 4000); save(); chime(); fanfare(); rain(); openPanel("secret"); return; }
   const inp = $("codein"); inp.classList.remove("bad"); void inp.offsetWidth; inp.classList.add("bad"); tone(196, 0, .2, "sawtooth", .05); tryCode.n = (tryCode.n || 0) + (v ? 1 : 0); const H = ["Falscher Code … Tipp: ein ganz besonderes Datum.", "Immer noch falsch! Denk an unseren Jahrestag ♥", "Fast … unser Jahrestag als Tag und Monat, also 4 Ziffern (TTMM)."]; $("codehint").textContent = v ? H[Math.min(H.length, tryCode.n) - 1] : "Gib einen Code ein!";
 }
 document.addEventListener("keydown", e => { if (e.key === "Enter" && document.activeElement && document.activeElement.id === "codein") tryCode(); });
 function mailBadge() { const n = LETTERS.filter(l => ST.unl.includes(l.when) && !ST.read.includes(l.id)).length; $("mailbadge").hidden = !n; $("mailbadge").textContent = n; }
-function unlock(when) { if (ST.unl.includes(when)) return; ST.unl.push(when); save(); mailBadge(); if (LETTERS.some(l => l.when === when)) setTimeout(() => note("Neuer Brief in der Post! ✉"), 1600); }
+function unlock(when) { if (ST.unl.includes(when)) return; ST.unl.push(when); save(); if (!LETTERS.some(l => l.when === when)) { mailBadge(); return; } flyMail(() => { mailBadge(); note("Neuer Brief in der Post! ✉"); }); }
+function flyMail(done) {
+  const t = document.querySelector('[data-open="mail"]').getBoundingClientRect(), m = document.createElement("div");
+  m.className = "flymail"; m.textContent = "✉"; document.body.appendChild(m);
+  const x0 = innerWidth * .62, y0 = -60, x1 = t.left + t.width / 2 - 22, y1 = t.top + t.height / 2 - 22;
+  tone(1046, .2, .1, "sine", .06); tone(1318, .3, .12, "sine", .06);
+  m.animate([{ transform: `translate(${x0}px,${y0}px) rotate(-20deg) scale(1.4)` }, { transform: `translate(${(x0 + x1) / 2}px,${innerHeight * .35}px) rotate(15deg) scale(1.6)`, offset: .5 }, { transform: `translate(${x1}px,${y1}px) rotate(0) scale(.6)`, opacity: 1, offset: .92 }, { transform: `translate(${x1}px,${y1}px) scale(.2)`, opacity: 0 }], { duration: 1700, easing: "ease-in-out", fill: "forwards" }).onfinish = () => { m.remove(); const b = document.querySelector('[data-open="mail"]'); b.classList.remove("ping"); void b.offsetWidth; b.classList.add("ping"); chime(); done(); };
+}
 function openPanel(k, arg) {
+  if (k === "album") setTimeout(() => unlock("album"), 20000);
   if (k !== "goals") q("p_" + k);
   audio(); tone(880, 0, .05, "triangle", .08);
   const [title, html, after] = PANELS[k](arg);
@@ -1464,7 +1488,7 @@ $("panel").addEventListener("click", e => {
   const sw = e.target.closest("[data-sw]");
   if (sw) {
     const on = sw.getAttribute("aria-checked") !== "true"; sw.setAttribute("aria-checked", on);
-    if (sw.dataset.sw === "sound") { muted = !on; music(); musBtn(); } else if (sw.dataset.sw === "music") { ST.music = on ? 1 : 0; save(); music(); musBtn(); } else if (sw.dataset.sw === "night") setNight(on); else $("snow").style.display = on ? "" : "none";
+    if (sw.dataset.sw === "sound") { muted = !on; music(); musBtn(); } else if (sw.dataset.sw === "music") { ST.music = on ? 1 : 0; save(); music(); musBtn(); } else if (sw.dataset.sw === "night") { setNight(on); if (!on) unlock("day"); } else $("snow").style.display = on ? "" : "none";
   }
 });
 buildWorld(); placeCart(); drawWheel(); startCam();
