@@ -99,9 +99,9 @@ body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;
 .mrow{display:flex;align-items:center;gap:12px;background:#fff8e6;border:3px solid #e0a000;border-radius:14px;padding:10px 12px;font:400 17px/1.1 "Lilita One",sans-serif;color:var(--ink);text-align:left;cursor:pointer}
 .mrow span{font-size:22px}.mrow.new{border-color:#e0393e;background:#fff0ee}.mrow.new b::after{content:" · NEU";color:#e0393e}.mrow.gold{border-color:#43b02a;background:#effbe9}
 .back{display:block;margin:12px auto 0}
-.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}
 .ph{background:#fff;border:3px solid #e0a000;border-radius:12px;padding:6px;cursor:pointer;transform:rotate(-1.5deg)}.ph:nth-child(2n){transform:rotate(1.5deg)}
-.ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}.ph span{display:block;font:700 12px/1.2 Nunito,sans-serif;margin-top:4px;color:var(--ink)}
+.ph img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 30%;border-radius:6px;display:block}.ph span{display:block;font:700 12px/1.2 Nunito,sans-serif;margin-top:4px;color:var(--ink)}
 #photo{position:fixed;inset:0;z-index:80;background:#000d;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 #photo.show{display:flex}#photo img{max-width:92vw;max-height:78vh;border:6px solid #fff;border-radius:8px;box-shadow:0 10px 40px #000a}#photo p{color:#fff;font:400 20px "Lilita One",sans-serif;margin:0}
 #photo .px,#sb .px{position:absolute;top:12px;right:max(14px,env(safe-area-inset-right))}
@@ -150,6 +150,12 @@ body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;
 #world .hop{transform-box:fill-box;transform-origin:50% 100%;animation:hop .55s ease-out}
 @keyframes hop{30%{transform:translateY(-14px) scale(1.06)}60%{transform:translateY(0) scale(1,.92)}}
 #cart{transform:scale(.8);transform-origin:50% 88%}
+#cart .wreck{display:none}#cart.broken .wreck{display:inline}
+#cart.broken svg{transform:rotate(-3deg);transform-origin:50% 90%}
+#cart.fixing svg{animation:fixshake .12s linear infinite}
+@keyframes fixshake{0%{transform:translate(-3px,1px) rotate(-1deg)}50%{transform:translate(3px,-1px) rotate(1deg)}100%{transform:translate(-3px,1px) rotate(-1deg)}}
+#cart.fixed svg{animation:fixpop .6s cubic-bezier(.3,1.7,.5,1)}
+@keyframes fixpop{0%{transform:scale(.85)}100%{transform:scale(1)}}
 .side-r{position:fixed;z-index:10;right:max(10px,env(safe-area-inset-right));top:max(78px,calc(env(safe-area-inset-top) + 70px));display:flex;flex-direction:column;gap:24px}
 .rb.cal{background:linear-gradient(#ff8a8a,#d8282e);box-shadow:0 4px 0 #8a1418,0 6px 10px #0004}
 .rb.mus{background:linear-gradient(#6fe08a,#22a447);box-shadow:0 4px 0 #136b2c,0 6px 10px #0004}
@@ -267,6 +273,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   <div id="cw">
     <button id="cart" type="button" aria-label="Glücksrad öffnen">
       <svg viewBox="0 0 380 330">
+        <g class="cfix">
         <defs>
           <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fd1bd"/><stop offset=".55" stop-color="#22a690"/><stop offset="1" stop-color="#16806f"/></linearGradient>
           <linearGradient id="tealS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8e7d"/><stop offset="1" stop-color="#0f5f53"/></linearGradient>
@@ -335,10 +342,29 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
         <path d="M22 232 Q22 194 60 194 Q98 194 98 232" fill="#f7f3ea" stroke="#9aa1a8" stroke-width="3"/>
         <path d="M144 232 Q144 194 182 194 Q220 194 220 232" fill="#f7f3ea" stroke="#9aa1a8" stroke-width="3"/>
         <g><circle cx="60" cy="248" r="27" fill="#24262c"/><circle cx="60" cy="248" r="19.4" fill="#f7f3ea"/><circle cx="60" cy="248" r="14.9" fill="url(#chrome)"/><path d="M60 248 l13.5 0.0" stroke="#8a8f99" stroke-width="2"/><path d="M60 248 l9.5 9.5" stroke="#8a8f99" stroke-width="2"/><path d="M60 248 l0.0 13.5" stroke="#8a8f99" stroke-width="2"/><path d="M60 248 l-9.5 9.6" stroke="#8a8f99" stroke-width="2"/><path d="M60 248 l-13.5 0.0" stroke="#8a8f99" stroke-width="2"/><path d="M60 248 l-9.6 -9.5" stroke="#8a8f99" stroke-width="2"/><path d="M60 248 l-0.0 -13.5" stroke="#8a8f99" stroke-width="2"/><path d="M60 248 l9.5 -9.6" stroke="#8a8f99" stroke-width="2"/><circle cx="60" cy="248" r="4.9" fill="#e0393e"/><path d="M43.8 233.2 a27 27 0 0 1 13.5 -8.1" stroke="#fff6" stroke-width="3" fill="none"/></g><g><circle cx="182" cy="248" r="27" fill="#24262c"/><circle cx="182" cy="248" r="19.4" fill="#f7f3ea"/><circle cx="182" cy="248" r="14.9" fill="url(#chrome)"/><path d="M182 248 l13.5 0.0" stroke="#8a8f99" stroke-width="2"/><path d="M182 248 l9.5 9.5" stroke="#8a8f99" stroke-width="2"/><path d="M182 248 l0.0 13.5" stroke="#8a8f99" stroke-width="2"/><path d="M182 248 l-9.5 9.6" stroke="#8a8f99" stroke-width="2"/><path d="M182 248 l-13.5 0.0" stroke="#8a8f99" stroke-width="2"/><path d="M182 248 l-9.6 -9.5" stroke="#8a8f99" stroke-width="2"/><path d="M182 248 l-0.0 -13.5" stroke="#8a8f99" stroke-width="2"/><path d="M182 248 l9.5 -9.6" stroke="#8a8f99" stroke-width="2"/><circle cx="182" cy="248" r="4.9" fill="#e0393e"/><path d="M165.8 233.2 a27 27 0 0 1 13.5 -8.1" stroke="#fff6" stroke-width="3" fill="none"/></g>
+      </g>
+        <defs><filter id="rusty" x="-10%" y="-10%" width="120%" height="120%"><feColorMatrix type="matrix" values=".42 .34 .12 0 .02  .30 .26 .09 0 0  .18 .15 .06 0 0  0 0 0 1 0"/></filter></defs>
+        <g class="wreck">
+          <path d="M196 70 Q206 20 250 14 Q296 4 342 18 Q392 34 398 92 Q404 150 392 214 L380 206 L370 220 L356 208 L344 222 L330 210 L316 224 L304 210 L290 222 L278 208 L264 220 L252 206 L240 218 L230 204 L218 214 Q200 150 196 70Z" fill="#7a5a3a" stroke="#3e2a16" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M226 52 Q260 80 250 150 M300 22 Q318 90 300 200 M352 34 Q372 110 360 196" fill="none" stroke="#5e4228" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+          <rect x="262" y="104" width="30" height="24" fill="#a07a4e" stroke="#3e2a16" stroke-width="2.5" transform="rotate(-8 277 116)"/><path d="M264 108 l26 -4 M265 124 l26 -4" stroke="#3e2a16" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <rect x="330" y="150" width="24" height="20" fill="#8c6a40" stroke="#3e2a16" stroke-width="2.5" transform="rotate(10 342 160)"/>
+          <path d="M200 96 Q300 120 396 98 M206 170 Q300 192 392 172" fill="none" stroke="#c9a86a" stroke-width="4"/>
+          <g fill="#8a4a1c" opacity=".85"><ellipse cx="96" cy="186" rx="9" ry="6"/><ellipse cx="132" cy="168" rx="6" ry="8"/><ellipse cx="44" cy="206" rx="11" ry="6"/><ellipse cx="176" cy="200" rx="8" ry="5"/><ellipse cx="226" cy="236" rx="12" ry="5"/></g>
+          <g fill="#b0642a" opacity=".7"><circle cx="99" cy="184" r="3"/><circle cx="46" cy="204" r="4"/><circle cx="224" cy="235" r="3"/></g>
+          <path d="M112 112 L106 124 L114 130 L100 142 M106 124 L96 120 M114 130 L128 126 M114 130 L120 142" fill="none" stroke="#2b2b2b" stroke-width="1.8" stroke-linecap="round"/>
+          <g transform="rotate(-14 112 176)"><rect x="88" y="168" width="52" height="10" rx="2" fill="#a77b4a" stroke="#4b3018" stroke-width="2"/><circle cx="94" cy="173" r="1.8" fill="#333"/><circle cx="134" cy="173" r="1.8" fill="#333"/></g>
+          <ellipse cx="60" cy="270" rx="34" ry="8" fill="#24262c"/><ellipse cx="182" cy="270" rx="34" ry="8" fill="#24262c"/><ellipse cx="330" cy="272" rx="24" ry="6" fill="#24262c"/>
+          <path d="M150 86 L172 86 M150 86 L150 108 M150 86 L168 104 M156 86 Q156 92 150 92 M162 86 Q162 98 150 98 M168 86 Q166 102 150 104" fill="none" stroke="#e8e8e8" stroke-width="1.2" opacity=".9"/>
+          <g transform="rotate(-9 40 120)"><rect x="6" y="104" width="70" height="30" rx="3" fill="#d9b27a" stroke="#5a3a18" stroke-width="3"/><text x="41" y="125" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="17" fill="#8a1a1a">KAPUTT</text><path d="M20 104 L30 84 M62 104 L52 84" stroke="#5a3a18" stroke-width="2.5"/></g>
+          <g transform="translate(250 286) rotate(20)"><rect x="-22" y="-3" width="36" height="6" rx="3" fill="#8f949c"/><path d="M14 -9 a9 9 0 1 1 0 18 l-3 -5 a4 4 0 0 0 0 -8z" fill="#8f949c"/></g>
+          <circle class="puffc" cx="104" cy="50" r="10" fill="#555" opacity=".7"/><circle class="puffc" style="animation-delay:-1.2s" cx="112" cy="40" r="8" fill="#666" opacity=".6"/>
+        </g>
       </svg>
     </button>
   </div>
 </div>
+<script src="img/album/album.js"></script>
 <canvas id="snow"></canvas>
 <div id="photo" role="dialog" aria-modal="true"><img alt=""><p></p><button class="px" type="button" aria-label="Schließen">X</button></div>
 <div id="sb" role="dialog" aria-modal="true"><div class="sbhud"><span id="sbt">30</span><span id="sbs">0 Treffer</span></div><div id="sbf"></div><div id="sbend"><h3></h3><p></p><button class="btn" type="button" id="sbagain">Nochmal</button><button class="btn blue" type="button" id="sbdone">Fertig</button></div><button class="px" type="button" id="sbx" aria-label="Schließen">X</button></div>
@@ -1028,7 +1054,7 @@ if (!reduced) {
 }
 
 function openGame() { audio(); if (stars >= 3 && !spinning) { $("jack").classList.add("show"); return; }
-  if (ST.gold.length < 5) { tone(196, 0, .25, "sawtooth", .05); tone(147, .18, .3, "sawtooth", .05); note(`Der Wagen springt noch nicht an … Finde zuerst alle goldenen Sterne! (${ST.gold.length}/5)`); return; } ST.sawWheel = 1; save(); $("game").classList.add("show"); }
+  if (ST.gold.length < 5) { tone(196, 0, .25, "sawtooth", .05); tone(147, .18, .3, "sawtooth", .05); note(`Der alte Wagen ist kaputt … Finde die 5 goldenen Sterne, um ihn zu reparieren! (${ST.gold.length}/5)`); return; } ST.sawWheel = 1; save(); $("game").classList.add("show"); }
 function reset() {
   stars = 0; spinning = false; document.querySelectorAll(".slot").forEach(s => s.classList.remove("got"));
   $("spin").disabled = false; $("spin").textContent = "Drehen!"; $("arrow2").style.visibility = "";
@@ -1053,15 +1079,13 @@ $("vbtn").addEventListener("click", () => { $("jack").classList.remove("show"); 
 const LETTER = "Liebe Leonie,\n\nauf deiner Farm ist heute richtig was los! Irgendwo auf deiner Farm hat sich ein geheimnisvoller Wagen versteckt. Findest du ihn? Dann versuch dein Glück!\n\nFrohe Weihnachten!";
 // ================= PERSÖNLICHE INHALTE (hier eintragen) =================
 // Fotos fürs Album im Farmhaus: Datei in img/album/ legen und hier eintragen
-const PHOTOS = [
-  // ["img/album/01.jpg", "Unser erster Ausflug"],
-];
+const PHOTOS = window.ALBUM || []; // Fotos + Texte stehen in img/album/album.js (nicht bei GitHub)
 // Briefe in der Post. when: start | gold (alle Sterne gefunden) | jackpot | collect (15x gesammelt) | buy (erster Kauf)
 const LETTERS = [
-  { id: "start", when: "start", title: "Willkommen auf deiner Farm!", text: "Liebe Leonie,\n\nwillkommen auf deiner Farm Farmazie! Irgendwo hier steht ein geheimnisvoller Wagen – aber er springt erst an, wenn du die 5 goldenen Sterne findest, die auf deiner Farm versteckt sind.\n\nSchau genau hin, sie funkeln!\n\nFrohe Weihnachten!" },
+  { id: "start", when: "start", title: "Willkommen auf deiner Farm!", text: "Liebe Leonie,\n\nwillkommen auf deiner Farm Farmazie! Irgendwo hier steht ein alter, kaputter Wagen. Wenn du die 5 goldenen Sterne findest, die auf deiner Farm versteckt sind, wird er wieder repariert – und dann wartet eine Überraschung auf dich.\n\nSchau genau hin, sie funkeln!\n\nFrohe Weihnachten!" },
   { id: "buy", when: "buy", title: "Shoppingqueen!", text: "Liebe Leonie,\n\ndeine Farm wird immer schöner! Kauf ruhig noch mehr – Münzen hast du genug.\n\nFrohe Weihnachten!" },
   { id: "collect", when: "collect", title: "Fleißige Bäuerin", text: "Liebe Leonie,\n\nschon 15 Sachen gesammelt – die Tiere lieben dich!\n\nFrohe Weihnachten!" },
-  { id: "gold", when: "gold", title: "Alle Sterne gefunden!", text: "Liebe Leonie,\n\ndu hast alle 5 goldenen Sterne gefunden! Der geheimnisvolle Wagen ist jetzt startklar. Such ihn auf der Farm und versuch dein Glück am Glücksrad!\n\nFrohe Weihnachten!" },
+  { id: "gold", when: "gold", title: "Alle Sterne gefunden!", text: "Liebe Leonie,\n\ndu hast alle 5 goldenen Sterne gefunden! Der alte Wagen ist wieder wie neu! Schau ihn dir mal genauer an …\n\nFrohe Weihnachten!" },
   { id: "jackpot", when: "jackpot", title: "Du hast es geschafft!", text: "Liebe Leonie,\n\nJACKPOT! Deine Gutscheine findest du jetzt hier in der Post und beim Wagen.\n\nFrohe Weihnachten!" }
 ];
 // Adventskalender: ein Text pro Tag (leer lassen = automatischer Spruch)
@@ -1084,9 +1108,18 @@ function aniName(o, kind) { if (!ANIMAP.has(o)) { const l = NAMES[kind] || ["Sch
 let HUNT = [];
 function findGold(i, e) {
   ST.gold.push(i); save(); addXP(30); hud(); goldHud(); chime(); burst(e.clientX, e.clientY, 60, ["#ffd23f", "#fff2a8", "#ffb627", "#fff"]);
-  if (ST.gold.length >= 5) { fanfare(); note("Alle 5 Sterne gefunden! Der geheimnisvolle Wagen ist jetzt startklar!"); unlock("gold"); }
+  if (ST.gold.length >= 5) { unlock("gold"); setTimeout(repairCart, 1200); note("Alle 5 Sterne gefunden! Jetzt wird repariert …"); }
   else note(`Goldener Stern gefunden! ${ST.gold.length}/5`);
   redraw();
+}
+function cartState() { const br = ST.gold.length < 5, c = $("cart"); c.classList.toggle("broken", br); c.querySelector(".cfix").setAttribute("filter", br ? "url(#rusty)" : ""); c.setAttribute("aria-label", br ? "Kaputter alter Wagen" : "Glücksrad öffnen"); }
+function repairCart() {
+  const [X, Y] = CART; flyTo(X, Y + 60);
+  setTimeout(() => { const c = $("cart"); c.classList.add("fixing");
+    [0, 260, 520, 780, 1040, 1300].forEach((d, k) => setTimeout(() => { tone(180 + k * 40, 0, .06, "square", .07); tone(1200, .02, .05, "triangle", .05); const r = c.getBoundingClientRect(); burst(r.left + r.width * (.2 + Math.random() * .6), r.top + r.height * (.3 + Math.random() * .5), 12, ["#ffd23f", "#fff", "#c9c9c9"]); }, d));
+    setTimeout(() => { c.classList.remove("fixing"); save(); cartState(); c.classList.add("fixed"); setTimeout(() => c.classList.remove("fixed"), 700);
+      const r = c.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 90, ["#ffd23f", "#fff2a8", "#e0393e", "#43b02a", "#4fb6ff"]); fanfare();
+      note("Der Wagen ist repariert! Tipp ihn an …"); }, 1600); }, 900);
 }
 function goldHud() { const h = $("goldhud"); h.innerHTML = `<b>★</b> ${ST.gold.length}/5`; h.classList.toggle("done", ST.gold.length >= 5); }
 function pickUp(q, e) {
@@ -1402,7 +1435,7 @@ async function buildScene() {
   if (!ST.hunt) { const T = [[4, 22], [26, 4], [25, 27], [8, 12], [21, 9]], used = [];
     ST.hunt = T.map(([a, b]) => { let best = null, bd = 1e9; for (const f of FREE) { if (used.includes(f)) continue; const d = Math.hypot(f[0] - a, f[1] - b); if (d < bd) { bd = d; best = f; } } used.push(best); return best || [a, b]; }); }
   HUNT = ST.hunt.map(([x, y]) => { const [X, Y] = iso(x, y); return [X - VB.x, Y - VB.y]; });
-  ST.bought.forEach((i, k) => placeBought(i, k)); save(); goldHud(); mailBadge();
+  ST.bought.forEach((i, k) => placeBought(i, k)); save(); goldHud(); mailBadge(); cartState();
   sizeScene(); addEventListener("resize", sizeScene);
   setInterval(() => { const p = sleighPos(), night = document.body.classList.contains("night") && !document.body.classList.contains("paused") && !document.hidden; if (p || sleighWas || night || SLEIGHS.length || (HUNT.length && ST.gold.length < 5)) { sleighWas = !!p; redraw(); } }, 33);
 }
@@ -1477,7 +1510,7 @@ function drawNight(g, x0, y0, x1, y1) {
     const a = .4 + .45 * (.5 + .5 * Math.sin(t * 2.4 + i * 1.7)) + (((i - Math.floor(t * 8)) % 24 + 24) % 24 === 0 ? .6 : 0);
     g.globalAlpha = Math.min(1, a); g.drawImage(glowSprite(c), x - 18, y - 18, 36, 36); });
   // Laster: bunt wechselnder Schein
-  { const X = CART[0] + ox, Y = CART[1] + oy - 90; if (vis(X, Y, 260)) { const cols = ["rgba(255,70,70,.8)", "rgba(80,220,110,.8)", "rgba(255,210,70,.8)", "rgba(90,170,255,.8)"], k = Math.floor(t * 1.2) % 4, f = (t * 1.2) % 1;
+  { const X = CART[0] + ox, Y = CART[1] + oy - 90; if (ST.gold.length >= 5 && vis(X, Y, 260)) { const cols = ["rgba(255,70,70,.8)", "rgba(80,220,110,.8)", "rgba(255,210,70,.8)", "rgba(90,170,255,.8)"], k = Math.floor(t * 1.2) % 4, f = (t * 1.2) % 1;
     g.globalAlpha = .45 * (1 - f); g.drawImage(glowSprite(cols[k], 1), X - 220, Y - 160, 440, 320); g.globalAlpha = .45 * f; g.drawImage(glowSprite(cols[(k + 1) % 4], 1), X - 220, Y - 160, 440, 320); } }
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
 }
