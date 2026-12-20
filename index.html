@@ -166,7 +166,7 @@ body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;
 .secret p{font:400 17px/1.25 "Lilita One",sans-serif;color:var(--ink);margin:0;text-align:center}
 .prow{display:flex;align-items:center;gap:12px;background:#fff8e6;border:3px solid #e0a000;border-radius:14px;padding:8px 12px;margin-bottom:8px}
 .prow .pav{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:400 24px/1 "Lilita One",sans-serif;color:#fff;border:3px solid #fff;box-shadow:0 0 0 2px #b8834a;flex:none}
-.prow .pt{flex:1;font:800 15px/1.25 Nunito,sans-serif;color:#5a3410}.prow .pt b{display:block;font:400 19px/1.1 "Lilita One",sans-serif;color:var(--ink)}
+.prow .pt{flex:1;font:800 15px/1.25 Nunito,sans-serif;color:#5a3410}.prow .pt b{display:block;font:400 19px/1.1 "Lilita One",sans-serif;color:var(--ink)}.prow .pt b small{display:block;font:700 13px/1.2 Nunito,sans-serif;color:#8a6a3a;margin:2px 0 3px}
 .bar{height:12px;border-radius:7px;background:#0002;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:linear-gradient(#9cf06a,#43b02a)}
 .done{color:#2c7d17!important}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -1017,7 +1017,7 @@ const fanfare = () => { [523, 659, 784, 1047, 784, 1047, 1319, 1568].forEach((f,
 const segAt = r => Math.floor(((((-r + S / 2) % 360) + 360) % 360) / S);
 function spin() {
   if (spinning || stars >= 3) return;
-  audio(); spinning = true; spins++; $("spin").disabled = true; $("arrow2").style.visibility = "hidden";
+  audio(); spinning = true; spins++; q("spin"); $("spin").disabled = true; $("arrow2").style.visibility = "hidden";
   const [tgt, frac] = PLAN[stars];
   const a = (tgt - .5 + frac) * S, want = ((360 - a) % 360 + 360) % 360, cur = ((rot % 360) + 360) % 360;
   const delta = ((want - cur) + 360) % 360 + 360 * (reduced ? 2 : 6 + stars);
@@ -1145,6 +1145,8 @@ const MREC = 38;
 const SOUNDS = { chicken: ["Gack gack!", 900], cow: ["Muuuh!", 180], sheep: ["Määäh!", 420], pig: ["Oink!", 300], goat: ["Meck meck!", 520], horse: ["Wiiieher!", 640], duck: ["Quak!", 700] };
 const KINDS = Object.keys(SOUNDS);
 const petted = new Set(); let spins = 0, mailRead = false;
+function q(k, n) { if (!ST.q) ST.q = {}; ST.q[k] = (ST.q[k] || 0) + (n || 1); save(); }
+const qv = k => (ST.q && ST.q[k]) || 0;
 const PLACES = [["Farmhaus", 22.7, 12, 90], ["Hühnerstall", 1.9, 1.9], ["Hühnerstall", 5.9, 1.9], ["Hühnerstall", 9.9, 1.9], ["Windmühle", 8.2, 13.6, 110], ["Raddampfer „Farmazie“", -3.9, 6.4, 120], ["Alte Mine", 25.5, -.4, 90], ["Pavillon", 24.8, 5.4, 70], ["Pferdestall", 28.2, 2.3, 60], ["Marktstand", 2.2, 13.6], ["Saftpresse", 25.8, 12.2], ["Saftpresse", 27.2, 12.9], ["Weihnachtsbaum", 11.2, 13.8, 70], ["Schneemann", 17.2, 28.9], ["Schneemann", 13.9, 28.6], ["Eisbrunnen", 2.4, 20.65], ["Eisbrunnen", 6.4, 24.35], ["Eisbrunnen", 10.4, 28], ["Schwarzes Brett", 4.4, 14.4], ["Schwarzes Brett", 24.3, 14.6], ["Briefkasten", 12.4, 12.4]];
 let bt = 0;
 function bubble(x, y, text) { const b = $("bubble"); b.textContent = text; b.style.left = x + "px"; b.style.top = (y - 14) + "px"; b.classList.add("show"); clearTimeout(bt); bt = setTimeout(() => b.classList.remove("show"), 1300); }
@@ -1162,7 +1164,7 @@ function findGold(i, e) {
 const JUCK = ["Was guckst du? Ich bin nur ein Schneemann.", "Sterne? Keine Ahnung. Ich bin hier nur Deko.", "Ich würd dir ja helfen, aber ich hab keine Arme. Okay, Äste.", "Du findest die Sterne eh nie. Juck glaubt nicht an dich.", "Mein Hut ist schöner als deiner. Fakt.", "Ich schmelze nur für Matthias.", "Schneller suchen, Leonie! Ich werd hier nicht jünger.", "Ich hab genau gesehen, wie du die Kuh angeguckt hast …", "Bester Schneemann der ganzen Farm. Keine Diskussion.", "Der Wagen ist kaputt? Nicht mein Problem.", "Tipp mich noch einmal an und ich werd zur Pfütze.", "Psst … ich weiß, wo ein Stern ist. Sag ich aber nicht.", "Bei der Schneeballschlacht hättest du gegen mich null Chance.", "Ich steh hier seit Stunden. Und du so?", "Karottennase, Strohhut, Ausstrahlung. Ich hab einfach alles.", "Kalt? Ich? Niemals.", "Wenn ich Beine hätte, wär ich längst im Urlaub.", "Ich kenn den Geheimcode im Laden. Ist euer Jahrestag. Mehr sag ich nicht.", "Du hast den Code im Laden noch nicht? Peinlich. Es ist doch euer Jahrestag!"];
 const JUCKDONE = ["Okay, okay. Respekt, du hast's geschafft.", "Ich hab nie an dir gezweifelt. Na gut, ein bisschen.", "Frohe Weihnachten, Leonie! Trotzdem bin ich schöner.", "Jetzt bin ich nur noch Deko. Wie immer eigentlich."];
 let juckPrev = -1;
-function juckTap() {
+function juckTap() { q("juck");
   audio(); tone(660, 0, .08, "triangle", .08); tone(880, .08, .1, "triangle", .08);
   const r = $("juck").getBoundingClientRect(), L = ST.gold.length >= 5 ? JUCKDONE : JUCK;
   let k; do { k = Math.floor(Math.random() * L.length); } while (k === juckPrev && L.length > 1); juckPrev = k;
@@ -1194,7 +1196,7 @@ function tapWorld(e, t) {
   audio();
   { const mx = (e.clientX - tx) / z, my = (e.clientY - ty) / z, now = performance.now();
     const di = DROPS.findIndex(d => now - d.t0 > 2200 && Math.hypot(mx - d.X, my - (d.Y - 45)) < Math.max(60, 30 / z));
-    if (di >= 0) { DROPS.splice(di, 1); const c = 150 + Math.floor(Math.random() * 350); ST.coins += c; addXP(15); save(); hud(); chime(); burst(e.clientX, e.clientY, 50, ["#e0393e", "#ffd23f", "#fff", "#43b02a"]); floatText(e.clientX, e.clientY - 20, "+" + fmt(c) + " Münzen"); note(DROPMSG[Math.floor(Math.random() * DROPMSG.length)], 2600); redraw(); return; } }
+    if (di >= 0) { q("drop"); DROPS.splice(di, 1); const c = 150 + Math.floor(Math.random() * 350); ST.coins += c; addXP(15); save(); hud(); chime(); burst(e.clientX, e.clientY, 50, ["#e0393e", "#ffd23f", "#fff", "#43b02a"]); floatText(e.clientX, e.clientY - 20, "+" + fmt(c) + " Münzen"); note(DROPMSG[Math.floor(Math.random() * DROPMSG.length)], 2600); redraw(); return; } }
   { const mx = (e.clientX - tx) / z, my = (e.clientY - ty) / z; for (let i = 0; i < HUNT.length; i++) { if (ST.gold.includes(i)) continue; const [hx, hy] = HUNT[i]; if (Math.hypot(mx - hx, my - (hy - 40)) < Math.max(55, 26 / z)) { findGold(i, e); return; } } }
   const pr = t && t.closest && t.closest(".prod");
   if (pr && !pr.classList.contains("got")) {
@@ -1215,7 +1217,7 @@ function tapWorld(e, t) {
     bubble(e.clientX, e.clientY, "♥ " + txt + " Ich bin " + aniName(a, k) + "!");
     const ap = ANIPROD[k], now = Date.now();
     if (ap && !(+a.dataset.cd > now)) { a.dataset.cd = now + 8000; burst(e.clientX, e.clientY, 14, ["#fff", "#ffd23f", "#ff7ad9"]); setTimeout(() => gain(ap, 1, 5, e.clientX, e.clientY + 30), 250); }
-    if (!petted.has(k)) { petted.add(k); if (petted.size === KINDS.length) { note("Erfolg: Alle Tiere begrüßt!"); $("goalbadge").hidden = false; } }
+    if (!ST.pet) ST.pet = []; if (!ST.pet.includes(k)) { ST.pet.push(k); save(); } if (!petted.has(k)) { petted.add(k); if (petted.size === KINDS.length) { note("Erfolg: Alle Tiere begrüßt!"); $("goalbadge").hidden = false; } }
     return;
   }
   const wx = (e.clientX - tx) / z + VB.x, wy = (e.clientY - ty) / z + VB.y;
@@ -1236,7 +1238,27 @@ const PANELS = {
   secret: () => { const S = window.SECRET || {}; return [S.title || "Geheim!", `<div class="secret">${S.img ? `<img src="${S.img}" alt="">` : ""}<p>${S.text || ""}</p></div>`]; },
   snowball: () => ["Juck ☃", `<p class="help" style="text-align:center;font-size:16px"><b>Hey Leonie, ich bin Juck!</b><br>Lust auf eine Schneeballschlacht? Triff in 30 Sekunden so viele Jucks wie möglich – jeder Treffer bringt 25 Münzen.</p><div class="lboard"><div class="${(ST.sbBest || 0) > MREC ? "" : "top"}"><span>🏆 Matthias</span><b>${MREC}</b></div><div class="${(ST.sbBest || 0) > MREC ? "top" : ""}"><span>${(ST.sbBest || 0) > MREC ? "🏆 " : ""}Leonie</span><b>${ST.sbBest || 0}</b></div></div><p class="help" style="text-align:center">${(ST.sbBest || 0) > MREC ? "Du bist die Juck-Königin!" : "Schlag den Rekord von Matthias!"}</p><button class="btn" type="button" id="sbgo" style="display:block;margin:10px auto 0;font-size:20px;padding:10px 28px">Los geht's!</button>`],
   friends: () => ["Freunde", [["M", "#2f8fe0", "Matthias", "Level ∞ · Bester Nachbar", "Seine Farm ist noch im Bau …"], ["W", "#e0393e", "Weihnachtsmann", "Level 99 · Nordpol", "Der hat gerade sehr viel zu tun!"], ["R", "#a0612c", "Rudi Rentier", "Level 12 · Fliegt gern", "Rudi ist gerade unterwegs."]].map(([l, c, n, t, m]) => `<div class="prow"><div class="pav" style="background:${c}">${l}</div><div class="pt"><b>${n}</b>${t}</div><button class="btn blue" type="button" data-note="${m}">Besuchen</button></div>`).join("")],
-  goals: () => ["Erfolge", [["Post lesen", mailRead ? 1 : 0, 1], ["Alle Tiere begrüßen (antippen)", petted.size, KINDS.length], ["Am Glücksrad drehen", Math.min(spins, 3), 3], ["10 Sachen ernten oder sammeln", Math.min(ST.got, 10), 10], ["Etwas in der Scheune verkaufen", Math.min(ST.sold, 1), 1], ["Etwas im Laden kaufen", Math.min(ST.bought.length, 1), 1], ["Ein Kalendertürchen öffnen", Math.min(ST.cal.length, 1), 1], ["Den Jackpot knacken", stars >= 3 ? 1 : 0, 1]].map(([n, v, m]) => `<div class="prow"><div class="pav" style="background:${v >= m ? "#43b02a" : "#c9a36a"}">${v >= m ? "✓" : "★"}</div><div class="pt"><b class="${v >= m ? "done" : ""}">${n}</b>${v} / ${m}<div class="bar"><i style="width:${(v / m * 100).toFixed(0)}%"></i></div></div></div>`).join(""), () => { $("goalbadge").hidden = true; }],
+  goals: () => ["Erfolge", `<p class="help" style="text-align:center;margin:0 0 8px">Hier siehst du alles, was du auf deiner Farm machen kannst!</p>` + [
+    ["Lies deine Post", "Oben links beim Briefumschlag", Math.min(qv("p_letter"), 1), 1],
+    ["Begrüße alle Tiere", "Tippe Hühner, Kühe, Schafe, Schweine, Ziegen, Pferde und Enten an", (ST.pet || []).length, KINDS.length],
+    ["Ernte oder sammle 25 Sachen", "Felder, Tiere, Fabriken, Bäume und Bienenstöcke antippen", Math.min(ST.got, 25), 25],
+    ["Verkaufe etwas in der Scheune", "Unten rechts bei der Scheune", Math.min(ST.sold, 1), 1],
+    ["Kauf 5 Sachen im Laden", "Unten rechts – alles erscheint auf deiner Farm", Math.min(ST.bought.length, 5), 5],
+    ["Öffne ein Türchen im Adventskalender", "Oben rechts beim Kalender", Math.min(ST.cal.length, 1), 1],
+    ["Schau dir das Fotoalbum an", "Tippe auf das weiße Farmhaus", Math.min(qv("p_album"), 1), 1],
+    ["Quatsch mit Juck", "Der Schneemann neben dem alten Wagen", Math.min(qv("juck"), 3), 3],
+    ["Spiel eine Schneeballschlacht", "Tippe einen Schneemann auf der Farm an", Math.min(qv("sb"), 1), 1],
+    ["Schlag den Rekord von Matthias", "Mehr als " + MREC + " Treffer in der Schneeballschlacht", ST.beatM ? 1 : 0, 1],
+    ["Fang ein Geschenk vom Weihnachtsmann", "Ab und zu fällt eins an einem Fallschirm herunter", Math.min(qv("drop"), 1), 1],
+    ["Fang eine Glitzerflocke", "Sie fliegt etwa einmal pro Minute über den Bildschirm", Math.min(qv("flake"), 1), 1],
+    ["Schalte zwischen Tag und Nacht um", "Mit dem Knopf rechts", Math.min(qv("night"), 1), 1],
+    ["Erreiche Level 75", "Für alles, was du machst, gibt es XP", ST.lvl >= 75 ? 1 : 0, 1],
+    ["Knack den Geheimcode", "Im Laden ganz oben – ein ganz besonderes Datum", ST.secret ? 1 : 0, 1],
+    ["Finde die 5 goldenen Sterne", "Sie funkeln irgendwo auf deiner Farm", ST.gold.length, 5],
+    ["Dreh am Glücksrad", "Erst, wenn der alte Wagen repariert ist", Math.min(qv("spin"), 1), 1],
+    ["Knack den Jackpot", "Drei Sterne am Glücksrad", ST.unl.includes("jackpot") ? 1 : 0, 1],
+    ["Sieh dir deine Gutscheine an", "Nach dem Jackpot", Math.min(qv("p_vouchers"), 1), 1]
+  ].map(([n, h, v, m]) => [n + `<small>${h}</small>`, v, m]).map(([n, v, m]) => `<div class="prow"><div class="pav" style="background:${v >= m ? "#43b02a" : "#c9a36a"}">${v >= m ? "✓" : "★"}</div><div class="pt"><b class="${v >= m ? "done" : ""}">${n}</b>${v} / ${m}<div class="bar"><i style="width:${(v / m * 100).toFixed(0)}%"></i></div></div></div>`).join(""), () => { $("goalbadge").hidden = true; }],
   shop: () => ["Laden", `<div class="code"><span>Geheimcode?</span><input id="codein" type="text" inputmode="numeric" maxlength="12" placeholder="····" autocomplete="off"><button class="btn" type="button" id="codego">Einlösen</button><p id="codehint"></p></div><div class="grid">${SHOP.map(([n, p, svg], i) => `<div class="item${ST.coins < p ? " poor" : ""}" role="button" tabindex="0" data-buy="${i}">${ST.bought.filter(b => b === i).length ? `<em class="cnt">× ${ST.bought.filter(b => b === i).length}</em>` : ""}<svg viewBox="-38 -76 76 84">${svg}</svg>${n}<small><svg viewBox="0 0 40 40" style="width:16px;height:16px;margin:0"><circle cx="20" cy="20" r="17" fill="#ffd23f" stroke="#c46d00" stroke-width="4"/></svg>${fmt(p)}</small></div>`).join("")}</div><p class="help" style="text-align:center">Gekauftes steht sofort auf deiner Farm – du kannst alles so oft kaufen, wie du willst!</p>`],
   barn: () => { const tot = Object.values(ST.inv).reduce((a, b) => a + b, 0); return ["Scheune", `<div class="cap">Lager ${tot} / 100<div class="bar"><i style="width:${Math.min(100, tot)}%"></i></div></div><div class="inv">${Object.entries(GOODS).map(([k, [n, e, pr]]) => `<div class="slot2${ST.inv[k] ? "" : " empty"}"><i>${e}</i>${n}<em>× ${ST.inv[k] || 0}</em>${ST.inv[k] ? `<button class="btn" type="button" data-sell="${k}">+${fmt(ST.inv[k] * pr)}</button>` : ""}</div>`).join("")}</div><p class="help" style="text-align:center">Ernte Felder, tippe Tiere und die Blasen über den Fabriken an!</p>`]; },
   calendar: () => ["Adventskalender", `<div class="cal-grid">${Array.from({ length: 24 }, (_, i) => { const d = i + 1, op = ST.cal.includes(d), lk = d > today(); return `<button type="button" class="door${op ? " open" : ""}${lk ? " locked" : ""}${d === today() && !op ? " today" : ""}" data-door="${d}">${op ? "✓" : d}</button>`; }).join("")}</div><div class="calmsg" id="calmsg">${today() >= 1 ? "Tippe auf das heutige Türchen!" : "Ab dem 1. Dezember geht's los!"}</div>`],
@@ -1341,7 +1363,7 @@ function openDoor(d, el) {
 }
 const SUN = '<circle cx="20" cy="20" r="8" fill="#ffd23f" stroke="#c46d00" stroke-width="2"/><g stroke="#ffd23f" stroke-width="3" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M8 32l3.5-3.5M28.5 11.5L32 8"/></g>';
 const MOON = '<path d="M26 6 A15 15 0 1 0 34 26 A12 12 0 1 1 26 6Z" fill="#fff6c8" stroke="#c9b25a" stroke-width="2"/><circle cx="10" cy="9" r="1.6" fill="#fff"/><circle cx="33" cy="12" r="1.2" fill="#fff"/>';
-function setNight(on) { document.body.classList.toggle("night", on); redraw(); $("nighticon").innerHTML = on ? SUN : MOON; $("nightlbl").textContent = on ? "Tag" : "Nacht"; }
+function setNight(on) { if (on !== document.body.classList.contains("night") && typeof ST !== "undefined" && ST.q) q("night"); document.body.classList.toggle("night", on); redraw(); $("nighticon").innerHTML = on ? SUN : MOON; $("nightlbl").textContent = on ? "Tag" : "Nacht"; }
 $("nightbtn").addEventListener("click", () => { audio(); tone(on2() ? 523 : 392, 0, .15, "sine", .1); setNight(!document.body.classList.contains("night")); });
 const on2 = () => document.body.classList.contains("night");
 function musBtn() { const off = ST.music === 0 || muted; $("musbtn").classList.toggle("muted", off); $("musbtn").setAttribute("aria-pressed", !off); }
@@ -1358,11 +1380,11 @@ function flakeGo() {
 }
 $("flake").addEventListener("animationend", e => { if (e.animationName === "flk") $("flake").classList.remove("fly"); });
 $("flake").addEventListener("pointerdown", e => { e.stopPropagation(); const f = $("flake"); if (!f.classList.contains("fly")) return; f.classList.remove("fly");
-  const n = Math.random() < .25 ? 2 : 1; ST.gems += n; save(); hud(); chime(); burst(e.clientX, e.clientY, 40, ["#fff", "#bfe8fb", "#7fd0ff", "#ffd23f"]); floatText(e.clientX, e.clientY, "+" + n + (n > 1 ? " Diamanten" : " Diamant")); note("Glitzerflocke gefangen!", 1800); });
+  q("flake"); const n = Math.random() < .25 ? 2 : 1; ST.gems += n; save(); hud(); chime(); burst(e.clientX, e.clientY, 40, ["#fff", "#bfe8fb", "#7fd0ff", "#ffd23f"]); floatText(e.clientX, e.clientY, "+" + n + (n > 1 ? " Diamanten" : " Diamant")); note("Glitzerflocke gefangen!", 1800); });
 setInterval(flakeGo, 60000);
 // Endszene mit Feuerwerk
 let FW = null;
-function finale() {
+function finale() { q("finale");
   const fin = $("finale"), a = (window.ALBUM || [])[5]; $("panel").classList.remove("show");
   fin.querySelector(".pol").style.display = a ? "" : "none"; if (a) { fin.querySelector(".pol img").src = a[0]; fin.querySelector(".pol span").textContent = "Wir zwei ♥"; }
   fin.classList.add("show"); fanfare();
@@ -1396,6 +1418,7 @@ function startSnowball() {
   SB.tick = setInterval(() => { const left = Math.max(0, Math.ceil((SB.end - performance.now()) / 1000)); $("sbt").textContent = left; if (!left) endSnowball(); }, 200); };
 }
 function endSnowball() {
+  if (SB && SB.end) q("sb");
   if (!SB) return; clearTimeout(SB.cd); clearTimeout(SB.timer); clearInterval(SB.tick); const n = SB.hits; SB = null; $("sbf").innerHTML = "";
   const c = n * 25; ST.coins += c; addXP(n); const best = n > (ST.sbBest || 0); if (best) ST.sbBest = n; save(); hud();
   const beat = n > MREC && !ST.beatM; if (beat) { ST.beatM = 1; save(); rain(); }
@@ -1415,6 +1438,7 @@ document.addEventListener("keydown", e => { if (e.key === "Enter" && document.ac
 function mailBadge() { const n = LETTERS.filter(l => ST.unl.includes(l.when) && !ST.read.includes(l.id)).length; $("mailbadge").hidden = !n; $("mailbadge").textContent = n; }
 function unlock(when) { if (ST.unl.includes(when)) return; ST.unl.push(when); save(); mailBadge(); if (LETTERS.some(l => l.when === when)) setTimeout(() => note("Neuer Brief in der Post! ✉"), 1600); }
 function openPanel(k, arg) {
+  if (k !== "goals") q("p_" + k);
   audio(); tone(880, 0, .05, "triangle", .08);
   const [title, html, after] = PANELS[k](arg);
   $("ptitle").textContent = title; $("pbody").innerHTML = html; $("panel").classList.add("show");
