@@ -142,7 +142,10 @@ body{color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;
 #sb::after{content:"❄ ❅ ❆ ❄ ❅ ❆ ❄";position:absolute;left:0;right:0;top:64px;text-align:center;font-size:28px;letter-spacing:40px;color:#ffffffaa;pointer-events:none}
 .sbhud{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:18px;font:400 22px/1 "Lilita One",sans-serif;color:#fff;text-shadow:0 2px 0 #1b4a9a}
 .sbhud span{background:#2f8fe0;border:3px solid #fff;border-radius:14px;padding:6px 14px}
-.sbm{position:absolute;width:74px;height:94px;margin:-47px 0 0 -37px;padding:0;border:0;background:none;cursor:pointer;animation:sbpop .2s cubic-bezier(.3,1.6,.5,1)}
+#sbcd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font:400 120px/1 "Lilita One",sans-serif;color:#fff;text-shadow:0 6px 0 #2f8fe0,0 0 30px #2f8fe0}
+#sbcd.pop{animation:cdpop .7s ease-out}
+@keyframes cdpop{0%{transform:scale(2);opacity:0}30%{transform:scale(1);opacity:1}100%{transform:scale(.8);opacity:.2}}
+.sbm{position:absolute;width:62px;height:80px;margin:-40px 0 0 -31px;padding:0;border:0;background:none;cursor:pointer;animation:sbpop .2s cubic-bezier(.3,1.6,.5,1)}
 .sbm svg{width:100%;height:100%}.sbm.hit{animation:sbhit .35s forwards}
 @keyframes sbpop{from{transform:scale(0) translateY(30px)}to{transform:none}}
 @keyframes sbhit{to{transform:scale(1.4) rotate(20deg);opacity:0}}
@@ -393,7 +396,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <button id="flake" type="button" aria-label="Glitzernde Schneeflocke"><svg viewBox="-50 -50 100 100"><g stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M0 -42 V42 M-36 -21 L36 21 M-36 21 L36 -21"/><path d="M0 -30 l-10 -10 M0 -30 l10 -10 M0 30 l-10 10 M0 30 l10 10 M-26 -15 l-14 -2 M-26 -15 l-4 -13 M26 15 l14 2 M26 15 l4 13 M-26 15 l-4 13 M-26 15 l-14 2 M26 -15 l4 -13 M26 -15 l14 -2"/></g><circle r="9" fill="#bfe8fb"/></svg></button>
 <div id="finale" role="dialog" aria-modal="true"><canvas id="fw"></canvas><div class="fin"><div class="pol"><img alt=""><span></span></div><div><h2>Frohe Weihnachten,<br>Leonie ♥</h2><p>Danke, dass es dich gibt.</p></div></div><button class="px" type="button" id="finx" aria-label="Schließen">X</button></div>
 <div id="photo" role="dialog" aria-modal="true"><img alt=""><p></p><button class="px" type="button" aria-label="Schließen">X</button></div>
-<div id="sb" role="dialog" aria-modal="true"><div class="sbhud"><span id="sbt">30</span><span id="sbs">0 Treffer</span></div><div id="sbf"></div><div id="sbend"><h3></h3><p></p><button class="btn" type="button" id="sbagain">Nochmal</button><button class="btn blue" type="button" id="sbdone">Fertig</button></div><button class="px" type="button" id="sbx" aria-label="Schließen">X</button></div>
+<div id="sb" role="dialog" aria-modal="true"><div class="sbhud"><span id="sbt">30</span><span id="sbs">0 Treffer</span></div><div id="sbf"></div><div id="sbcd"></div><div id="sbend"><h3></h3><p></p><button class="btn" type="button" id="sbagain">Nochmal</button><button class="btn blue" type="button" id="sbdone">Fertig</button></div><button class="px" type="button" id="sbx" aria-label="Schließen">X</button></div>
 
 <div class="hud" id="hl">
   <div class="ava"><svg class="santa" viewBox="0 0 44 40"><path d="M6 30 Q14 2 34 6 Q40 8 40 20 L30 14 Q24 22 26 30Z" fill="#e0393e" stroke="#8a1418" stroke-width="2"/><rect x="2" y="27" width="30" height="10" rx="5" fill="#fff" stroke="#cfe3ee" stroke-width="1.5"/><circle cx="40" cy="22" r="5" fill="#fff" stroke="#cfe3ee" stroke-width="1.5"/></svg><div class="lvl"><svg viewBox="0 0 40 40"><path d="M20 2 L25.3 13.4 L37.8 14.6 L28.4 23 L31 35.4 L20 29 L9 35.4 L11.6 23 L2.2 14.6 L14.7 13.4Z" fill="#3d9be0" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><b>74</b></div><svg viewBox="0 0 100 100"><path d="M50 88 C20 66 8 50 8 33 C8 20 18 10 30 10 C40 10 46 16 50 24 C54 16 60 10 70 10 C82 10 92 20 92 33 C92 50 80 66 50 88Z" fill="#fff"/></svg></div>
@@ -1375,24 +1378,30 @@ function finale() {
 $("finx").addEventListener("click", () => { cancelAnimationFrame(FW); FW = null; $("finale").classList.remove("show"); });
 function startSnowball() {
   audio(); const f = $("sbf"); f.innerHTML = ""; $("sbend").classList.remove("show"); $("sb").classList.add("show");
-  SB = { hits: 0, end: performance.now() + 30000, timer: 0, tick: 0 };
-  $("sbs").textContent = "0 Treffer";
+  SB = { hits: 0, end: 0, timer: 0, tick: 0, cd: 0 };
+  $("sbs").textContent = "0 Treffer"; $("sbt").textContent = "30";
+  const cd = $("sbcd"), go = SB; let n = 3;
+  const count = () => { if (SB !== go) return; cd.textContent = n > 0 ? n : "Los!"; cd.classList.remove("pop"); void cd.offsetWidth; cd.classList.add("pop"); tone(n > 0 ? 660 : 990, 0, n > 0 ? .12 : .3, "triangle", .1);
+    if (n-- > 0) SB.cd = setTimeout(count, 800); else SB.cd = setTimeout(() => { cd.textContent = ""; cd.classList.remove("pop"); begin(); }, 600); };
+  count();
+  const begin = () => { if (SB !== go) return; SB.end = performance.now() + 30000;
   const spawn = () => { if (!SB) return; const m = document.createElement("button"); m.type = "button"; m.className = "sbm"; m.innerHTML = SBMAN;
     m.style.left = (6 + Math.random() * 80) + "%"; m.style.top = (18 + Math.random() * 60) + "%"; f.appendChild(m);
-    const life = setTimeout(() => m.remove(), 1100 - Math.min(400, SB.hits * 12));
+    const life = setTimeout(() => m.remove(), 950 - Math.min(400, SB.hits * 10));
     m.addEventListener("pointerdown", ev => { ev.stopPropagation(); if (m.classList.contains("hit")) return; clearTimeout(life); m.classList.add("hit"); SB.hits++; $("sbs").textContent = SB.hits + " Treffer"; tone(300, 0, .08, "square", .06); tone(900, .03, .1, "triangle", .08); burst(ev.clientX, ev.clientY, 14, ["#fff", "#dfefff"]); setTimeout(() => m.remove(), 350); });
-    SB.timer = setTimeout(spawn, 520 + Math.random() * 380); };
+    SB.timer = setTimeout(() => { spawn(); if (Math.random() < .35 + Math.min(.3, SB.hits * .01)) spawn2(); }, 300 + Math.random() * 260); };
+  const spawn2 = () => { const t = SB.timer; spawn(); clearTimeout(SB.timer); SB.timer = t; };
   spawn();
-  SB.tick = setInterval(() => { const left = Math.max(0, Math.ceil((SB.end - performance.now()) / 1000)); $("sbt").textContent = left; if (!left) endSnowball(); }, 200);
+  SB.tick = setInterval(() => { const left = Math.max(0, Math.ceil((SB.end - performance.now()) / 1000)); $("sbt").textContent = left; if (!left) endSnowball(); }, 200); };
 }
 function endSnowball() {
-  if (!SB) return; clearTimeout(SB.timer); clearInterval(SB.tick); const n = SB.hits; SB = null; $("sbf").innerHTML = "";
+  if (!SB) return; clearTimeout(SB.cd); clearTimeout(SB.timer); clearInterval(SB.tick); const n = SB.hits; SB = null; $("sbf").innerHTML = "";
   const c = n * 25; ST.coins += c; addXP(n); const best = n > (ST.sbBest || 0); if (best) ST.sbBest = n; save(); hud();
   $("sbend").querySelector("h3").textContent = n + " Treffer!" + (best ? " Neuer Rekord!" : ""); $("sbend").querySelector("p").textContent = "+" + fmt(c) + " Münzen"; $("sbend").classList.add("show"); fanfare();
 }
 $("sbagain").addEventListener("click", startSnowball);
 $("sbdone").addEventListener("click", () => $("sb").classList.remove("show"));
-$("sbx").addEventListener("click", () => { if (SB) { clearTimeout(SB.timer); clearInterval(SB.tick); SB = null; } $("sb").classList.remove("show"); });
+$("sbx").addEventListener("click", () => { if (SB) { clearTimeout(SB.cd); clearTimeout(SB.timer); clearInterval(SB.tick); SB = null; } $("sb").classList.remove("show"); });
 function mailBadge() { const n = LETTERS.filter(l => ST.unl.includes(l.when) && !ST.read.includes(l.id)).length; $("mailbadge").hidden = !n; $("mailbadge").textContent = n; }
 function unlock(when) { if (ST.unl.includes(when)) return; ST.unl.push(when); save(); mailBadge(); if (LETTERS.some(l => l.when === when)) setTimeout(() => note("Neuer Brief in der Post! ✉"), 1600); }
 function openPanel(k, arg) {
