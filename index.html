@@ -442,7 +442,7 @@ const pts = a => a.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
 const tile = (x, y, w = 1, h = 1) => pts([iso(x, y), iso(x + w, y), iso(x + w, y + h), iso(x, y + h)]);
 let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 const ground = [], items = [];
-const LAMPS = [], GLOWS = [], TREES = [], PICK = [], BCOL = ["#ff4d4d", "#ffd23f", "#4fb6ff", "#5ee06a", "#ff7ad9"];
+const LAMPS = [], GLOWS = [], TREES = [], PICK = [], PENS = {}, ITEMBB = [], BCOL = ["#ff4d4d", "#ffd23f", "#4fb6ff", "#5ee06a", "#ff7ad9"];
 const put = (x, y, svg) => { if (svg.includes('class="glow"')) LAMPS.push(iso(x, y)); if (svg.includes('<!--xm-->')) TREES.push(iso(x, y)); { const m = svg.match(/<!--(gf|sm|hv|xm|fr:\w+)-->/); if (m) PICK.push([m[1], ...iso(x, y)]); } const [X, Y] = iso(x, y); items.push({ d: x + y, s: `<g transform="translate(${X.toFixed(1)} ${Y.toFixed(1)})">${svg}</g>` }); };
 const isRoad = (x, y) => (x >= 13 && x < 15) || (y >= 16 && y < 18);
 
@@ -575,6 +575,7 @@ function wall(x1, y1, x2, y2) {
   }
 }
 function penPlus(x0, y0, w, d, animal, count, floor, col) {
+  (PENS[animal] = PENS[animal] || []).push([x0, y0, w, d]);
   ground.push(`<polygon points="${tile(x0, y0, w, d)}" fill="${floor}"/>`);
   for (let i = 0; i < 6; i++) { const [X, Y] = iso(x0 + .4 + rnd() * (w - .8), y0 + .4 + rnd() * (d - .8)); ground.push(`<ellipse cx="${X.toFixed(0)}" cy="${Y.toFixed(0)}" rx="${(10 + rnd() * 16).toFixed(0)}" ry="5" fill="#0001"/>`); }
   for (let i = 0; i < count; i++) { const x = x0 + .7 + rnd() * (w - 1.4), y = y0 + .9 + rnd() * (d - 1.6); put(x, y, `<g class="ani" data-a="${animal}"><g class="${animal === "chicken" ? "" : "wd"}" style="animation-duration:${(9 + rnd() * 8).toFixed(1)}s;animation-delay:-${(rnd() * 10).toFixed(1)}s"><g transform="scale(${rnd() < .5 ? -1 : 1} 1)">${sp[animal]()}</g></g></g>`); }
@@ -740,15 +741,7 @@ function buildWorld() {
   w0.innerHTML = snowy(g).join("") + `<g id="gr">${snowy(ground).join("")}</g>` + `<g id="it0">${items.map(i => `<g>${i.s}</g>`).join("")}</g>`;
   const nodes = [...$("it0").children], dyn = items.map(i => isDyn(i.s));
   const bb = nodes.map(n => { try { const b = n.getBBox(); return [b.x, b.y, b.x + b.width, b.y + b.height]; } catch (e) { return [0, 0, 0, 0]; } });
-  { const grEls = [...w0.querySelectorAll("#gr polygon, #gr rect, #gr path, #gr ellipse")], P = w0.createSVGPoint(), free = [];
-    const nearRoad = (x, y) => (x > 12.2 && x < 15.8) || (y > 15.2 && y < 18.8);
-    for (let y = .8; y < 29.6; y += 1.05) for (let x = .8; x < 29.6; x += 1.05) {
-      if (nearRoad(x, y) || Math.hypot(x - 17.6, y - 14.2) < 2.6) continue; const [X, Y] = iso(x, y); P.x = X; P.y = Y;
-      if (grEls.some(e => { try { return e.isPointInFill(P); } catch (er) { return false; } })) continue;
-      if (bb.some(b => X + 30 > b[0] && X - 30 < b[2] && Y > b[1] - 6 && Y - 60 < b[3])) continue;
-      free.push([x, y]);
-    }
-    free.sort((a, b) => Math.hypot(a[0] - 15, a[1] - 16) - Math.hypot(b[0] - 15, b[1] - 16)); FREE.push(...free); }
+  ITEMBB.push(...bb);
   const M = 34, occ = new Array(nodes.length).fill(false), dynIdx = [];
   nodes.forEach((n, j) => {
     if (dyn[j]) { dynIdx.push(j); return; }
@@ -1074,7 +1067,7 @@ function tapWorld(e, t) {
   for (const [n, x, y, r = 60] of PLACES) { const [X, Y] = iso(x, y), d = Math.hypot(wx - X, wy - (Y - 40)); if (d < r && d < bd) { bd = d; best = n; } }
   if (best) { tone(660, 0, .06, "triangle", .08); bubble(e.clientX, e.clientY, best); }
 }
-const SHOP = [["Schneemann", 450, sp.snowman()], ["Lichterkette", 1200, '<g transform="translate(0 -30)"><path d="M-34 0 Q0 18 34 0" fill="none" stroke="#2a2a30" stroke-width="2"/>' + [-26, -13, 0, 13, 26].map((x, i) => `<ellipse cx="${x}" cy="${8 - Math.abs(x) / 5}" rx="4.5" ry="7" fill="${["#ff4d4d", "#ffd23f", "#3db1ff", "#5be06a", "#ff4d4d"][i]}"/>`).join("") + "</g>"], ["Heuballen", 300, sp.hay()], ["Obstkiste", 800, sp.crate()], ["Weihnachtsbaum", 2500, `<g transform="scale(.55) translate(0 20)">${sp.xmas()}</g>`], ["Windmühle", 9999, `<g transform="scale(.42) translate(0 40)">${sp.windmill()}</g>`], ["Geschenke", 600, sp.gifts()], ["Zuckerstangen", 250, `<g transform="translate(-26 6)">${sp.cane()}</g>${sp.cane()}<g transform="translate(26 6)">${sp.cane()}</g><path d="M-18 -34 Q-13 -22 8 -36 Q18 -22 34 -30" fill="none" stroke="#2a2a30" stroke-width="1.5"/>` + [[-14, -28, 0], [-4, -27, 1], [14, -28, 2], [24, -27, 3]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="3.5" fill="${BCOL[c]}"/>`).join("")], ["Laterne", 700, sp.lamp()], ["Schlitten", 6000, `<g transform="scale(.7)">${sp.sleigh()}</g>`], ["Brunnen", 3500, `<g transform="scale(.6)">${sp.well()}</g>`], ["Bank", 400, sp.bench()], ["Blumen", 350, sp.flowers()], ["Hundehütte", 1800, `<g transform="scale(.8)">${sp.doghouse()}</g>`], ["Bienenstock", 1500, sp.hive()], ["Huhn", 900, sp.chicken(), "chicken"], ["Schaf", 2200, sp.sheep(), "sheep"], ["Kuh", 4000, `<g transform="scale(.85)">${sp.cow()}</g>`, "cow"]];
+const SHOP = [["Schneemann", 450, sp.snowman()], ["Lichterkette", 1200, '<g transform="translate(0 -30)"><path d="M-34 0 Q0 18 34 0" fill="none" stroke="#2a2a30" stroke-width="2"/>' + [-26, -13, 0, 13, 26].map((x, i) => `<ellipse cx="${x}" cy="${8 - Math.abs(x) / 5}" rx="4.5" ry="7" fill="${["#ff4d4d", "#ffd23f", "#3db1ff", "#5be06a", "#ff4d4d"][i]}"/>`).join("") + "</g>"], ["Heuballen", 300, sp.hay()], ["Obstkiste", 800, sp.crate()], ["Weihnachtsbaum", 2500, `<g transform="scale(.55) translate(0 20)">${sp.xmas()}</g>`], ["Windmühle", 9999, `<g transform="scale(.42) translate(0 40)">${sp.windmill()}</g>`], ["Geschenke", 600, sp.gifts()], ["Zuckerstangen", 250, `<g transform="translate(-26 6)">${sp.cane()}</g>${sp.cane()}<g transform="translate(26 6)">${sp.cane()}</g>`], ["Laterne", 700, sp.lamp()], ["Schlitten", 6000, `<g transform="scale(.7)">${sp.sleigh()}</g>`], ["Brunnen", 3500, `<g transform="scale(.6)">${sp.well()}</g>`], ["Bank", 400, sp.bench()], ["Blumen", 350, sp.flowers()], ["Hundehütte", 1800, `<g transform="scale(.8)">${sp.doghouse()}</g>`], ["Bienenstock", 1500, sp.hive()], ["Huhn", 900, sp.chicken(), "chicken"], ["Schaf", 2200, sp.sheep(), "sheep"], ["Kuh", 4000, `<g transform="scale(.85)">${sp.cow()}</g>`, "cow"], ["Schwein", 2600, sp.pig(), "pig"], ["Ziege", 2400, sp.goat(), "goat"]];
 const PANELS = {
   mail: () => ["Post", `<div class="letter"></div>`, b => { b.querySelector(".letter").textContent = LETTER; mailRead = true; $("mailbadge").hidden = true; }],
   friends: () => ["Freunde", [["M", "#2f8fe0", "Matthias", "Level ∞ · Bester Nachbar", "Seine Farm ist noch im Bau …"], ["W", "#e0393e", "Weihnachtsmann", "Level 99 · Nordpol", "Der hat gerade sehr viel zu tun!"], ["R", "#a0612c", "Rudi Rentier", "Level 12 · Fliegt gern", "Rudi ist gerade unterwegs."]].map(([l, c, n, t, m]) => `<div class="prow"><div class="pav" style="background:${c}">${l}</div><div class="pt"><b>${n}</b>${t}</div><button class="btn blue" type="button" data-note="${m}">Besuchen</button></div>`).join("")],
@@ -1125,10 +1118,21 @@ const SLOTS = [[16.1, 11], [19.7, 11.2], [16.2, 12.8], [19.9, 13.1], [1.3, 15.3]
 function placeBought(i, k) {
   const nm = SHOP[i][0];
   if (nm === "Schlitten") { SLEIGHS.push(SLEIGHS.length); return null; }
-  const spots = FREE.length ? FREE : SLOTS, [x, y] = spots[k % spots.length], [X, Y] = iso(x, y), g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  if (!ST.pos) ST.pos = [];
+  let pos = ST.pos[k];
+  if (!pos) {
+    const kind = SHOP[i][3], pens = kind && PENS[kind];
+    if (pens && pens.length) { const [x0, y0, w, d] = pens[Math.floor(Math.random() * pens.length)]; pos = [x0 + .7 + Math.random() * (w - 1.4), y0 + .9 + Math.random() * (d - 1.6)]; }
+    else {
+      const used = ST.pos.filter(Boolean), spots = FREE.length ? FREE : SLOTS;
+      const open = spots.filter(([x, y]) => used.every(([u, v]) => Math.hypot(u - x, v - y) > 1.05));
+      const pool = open.length ? open : spots; pos = pool[Math.floor(Math.random() * pool.length)];
+    }
+    ST.pos[k] = pos;
+  }
+  const [x, y] = pos, [X, Y] = iso(x, y), g = document.createElementNS("http://www.w3.org/2000/svg", "g");
   if (nm === "Weihnachtsbaum") TREES.push([X, Y, .55, -54]);
   if (nm === "Lichterkette") [-26, -13, 0, 13, 26].forEach((dx, j) => GLOWS.push([X + dx, Y - 22 - Math.abs(dx) / 5, ["#ff4d4d", "#ffd23f", "#3db1ff", "#5be06a", "#ff4d4d"][j]]));
-  if (nm === "Zuckerstangen") [[-14, -28, 0], [-4, -27, 1], [14, -28, 2], [24, -27, 3]].forEach(([dx, dy, c]) => GLOWS.push([X + dx, Y + dy, BCOL[c]]));
   if (nm === "Laterne") BLAMPS.push([X, Y - 66]);
   if (SHOP[i][3]) PICK.push(["an:" + SHOP[i][3], X, Y]);
   g.setAttribute("transform", `translate(${X.toFixed(1)} ${Y.toFixed(1)})`); g.innerHTML = SHOP[i][2]; { const m = SHOP[i][2].match(/<!--(gf|sm|hv|xm)-->/); if (m) PICK.push([m[1], X, Y]); }
@@ -1150,7 +1154,7 @@ function flyTo(X, Y) {
 function buy(i, e) {
   const [n, p] = SHOP[i];
   if (ST.coins < p) { note("Nicht genug Münzen – verkauf was aus der Scheune!"); return; }
-  ST.coins -= p; ST.bought.push(i); addXP(25); save(); hud(); const pos = placeBought(i, ST.bought.length - 1);
+  ST.coins -= p; ST.bought.push(i); addXP(25); const pos = placeBought(i, ST.bought.length - 1); save(); hud();
   $("panel").classList.remove("show"); chime2();
   if (pos) { note(`Neu auf deiner Farm: ${n}!`); flyTo(pos[0], pos[1]); }
   else { note("Der Weihnachtsmann dreht jetzt eine Extrarunde über deiner Farm!"); fanfare(); }
@@ -1199,7 +1203,6 @@ $("panel").addEventListener("click", e => {
 buildWorld(); placeCart(); drawWheel(); startCam();
 $("lights").setAttribute("viewBox", `${VB.x} ${VB.y} ${VB.w} ${VB.h}`);
 $("lights").innerHTML = '<defs><radialGradient id="lg"><stop offset="0" stop-color="#ffd98a" stop-opacity=".95"/><stop offset=".4" stop-color="#ffb84a" stop-opacity=".45"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></radialGradient></defs>' + LAMPS.map(([X, Y]) => `<ellipse cx="${X}" cy="${Y - 40}" rx="170" ry="120" fill="url(#lg)"/>`).join("") + `<ellipse cx="${CART[0]}" cy="${CART[1] - 100}" rx="240" ry="180" fill="url(#lg)"/>`;
-ST.bought.forEach(placeBought);
 setNight(true);
 // Eigener Takt für die Farm-Animationen: ~24 Bilder pro Sekunde, beim Ziehen kurz angehalten, außerhalb des Bildes gar nicht
 const TINY = /\b(bee|fly|flap|wag|peck|splash|fish|spray|bub|glow|walk)\b/;
@@ -1278,6 +1281,20 @@ async function buildScene() {
   new MutationObserver(ms => { for (const m of ms) { const t = m.target; if (t.classList && (t.classList.contains("crop") || t.classList.contains("prod"))) refreshTile(t.closest(".dz")); } })
     .observe($("world"), { attributes: true, attributeFilter: ["class"], subtree: true });
   SCENE = { stat, tiles, lights, sleigh, t0: performance.now() };
+  // Freie Schneeflächen direkt im fertigen Bild suchen
+  { const k = .25, cv = document.createElement("canvas"); cv.width = Math.round(VB.w * k); cv.height = Math.round(VB.h * k);
+    const c2 = cv.getContext("2d"); c2.drawImage(big, 0, 0, cv.width, cv.height); const px = c2.getImageData(0, 0, cv.width, cv.height).data;
+    const snowAt = (X, Y) => { const xi = Math.round((X - VB.x) * k), yi = Math.round((Y - VB.y) * k); if (xi < 0 || yi < 0 || xi >= cv.width || yi >= cv.height) return false; const o = (yi * cv.width + xi) * 4, r = px[o], g2 = px[o + 1], b = px[o + 2]; return r > 185 && g2 > 195 && b > 205 && b - r < 45; };
+    for (let y = .6; y < 29.6; y += .75) for (let x = .6; x < 29.6; x += .75) {
+      if ((x > 12.3 && x < 15.7) || (y > 15.3 && y < 18.7) || Math.hypot(x - 17.6, y - 14.2) < 2.6) continue;
+      const [X, Y] = iso(x, y);
+      if (![[0, 0], [-20, 0], [20, 0], [0, -10], [0, 8]].every(([dx, dy]) => snowAt(X + dx, Y + dy))) continue;
+      if (ITEMBB.some(b => (b[2] - b[0]) * (b[3] - b[1]) < 400000 && X + 16 > b[0] && X - 16 < b[2] && Y + 2 > b[1] && Y - 36 < b[3])) continue;
+      FREE.push([x, y]);
+    }
+    cv.width = cv.height = 0; }
+  if (!ST.pos) ST.pos = [];
+  ST.bought.forEach((i, k) => placeBought(i, k)); save();
   sizeScene(); addEventListener("resize", sizeScene);
   setInterval(() => { const p = sleighPos(), night = document.body.classList.contains("night") && !document.body.classList.contains("paused") && !document.hidden; if (p || sleighWas || night || SLEIGHS.length) { sleighWas = !!p; redraw(); } }, 33);
 }
@@ -1334,7 +1351,9 @@ function drawNight(g, x0, y0, x1, y1) {
     g.globalAlpha = .35 + .2 * p; g.drawImage(glowSprite("rgba(255,190,80,.9)", 1), X - 150 * s, Y - 210 * s, 300 * s, 260 * s);
     for (let k = 0; k < 7; k++) { const a = .45 + .55 * Math.max(0, Math.sin(t * 3 + k * 2.1 + i)); g.globalAlpha = a; const bx = X + Math.sin(k * 2.4 + i) * (12 + k * 3) * s, by = Y + (-30 - k * 12) * s; g.drawImage(glowSprite(BCOL[(k + i) % 5]), bx - 12, by - 12, 24, 24); }
     g.globalAlpha = .7 + .3 * p; g.drawImage(glowSprite("#ffd23f"), X - 34 * Math.sqrt(s), Y + sd - 34 * Math.sqrt(s), 68 * Math.sqrt(s), 68 * Math.sqrt(s)); });
-  BLAMPS.forEach(([X, Y], i) => { X += ox; Y += oy; if (!vis(X, Y, 180)) return; g.globalAlpha = .55 + .08 * Math.sin(t * 5 + i); g.drawImage(glowSprite("rgba(255,200,110,.9)", 1), X - 170, Y - 110, 340, 230); g.globalAlpha = .9; g.drawImage(glowSprite("#ffe27a"), X - 16, Y - 16, 32, 32); });
+  g.globalCompositeOperation = "source-over";
+  BLAMPS.forEach(([X, Y]) => { X += ox; Y += oy; if (!vis(X, Y, 180)) return; g.globalAlpha = 1; g.drawImage(glowSprite("rgba(255,190,90,.8)", 1), X - 170, Y - 80, 340, 240); });
+  g.globalCompositeOperation = "lighter";
   // Lichterketten: jedes Birnchen funkelt in seinem eigenen Takt, dazu ein Lauflicht
   GLOWS.forEach(([x, y, c], i) => { x += ox; y += oy; if (!vis(x, y, 30)) return;
     const a = .4 + .45 * (.5 + .5 * Math.sin(t * 2.4 + i * 1.7)) + (((i - Math.floor(t * 8)) % 24 + 24) % 24 === 0 ? .6 : 0);
